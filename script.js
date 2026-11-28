@@ -494,7 +494,7 @@ function seleccionarDiaJuego(dia) {
     document.getElementById("alerta-victoria").style.display = "none";
     document.getElementById("contenedor-buscador-juego").style.display = "block";
 document.getElementById("instrucciones-juego").innerText = `⚽ Nivel ${dia} activado. ¡Intenta adivinarlo!`;
-
+}
 window.onload = function() {
        generarRetosAleatorios();
     inicializarCalendarioDias();

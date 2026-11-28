@@ -414,7 +414,7 @@
 
 <!-- CONEXIÓN CON FIREBASE (AUTH + FIRESTORE) -->
 <script type="module">
-    const base = "https://" + "://gstatic.com";
+     const base = ["https:/", "://gstatic.com", "firebasejs", "10.12.2", ""].join("/");
     const { initializeApp } = await import(base + "firebase-app.js");
     const { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } = await import(base + "firebase-auth.js");
     const { getFirestore, doc, setDoc, getDoc } = await import(base + "firebase-firestore.js");

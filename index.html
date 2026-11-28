@@ -399,6 +399,92 @@
         <div id="grid-cromos-equipo" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 12px; max-height: 360px; overflow-y: auto; padding: 5px;"></div>
     </div>
 </div>
+<!-- ZONA DE PERFIL / INICIO DE SESIÓN CON GOOGLE -->
+<div id="zona-perfil-google" style="position: fixed; top: 20px; left: 145px; z-index: 2000; display: flex; align-items: center; gap: 8px;">
+    <button id="btn-login-google" onclick="iniciarSesionGoogle()" style="background: linear-gradient(180deg, #ffffff 0%, #e9ecef 100%); color: #0b132b; border: 2px solid #90e0ef; padding: 7px 14px; border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);">
+        <span>👤</span> Entrar con Google
+    </button>
+
+    <div id="info-usuario-google" style="display: none; align-items: center; gap: 8px; background: rgba(11, 19, 43, 0.92); border: 2px solid #ffb703; padding: 4px 10px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.7);">
+        <img id="foto-perfil-google" src="" alt="Perfil" style="width: 26px; height: 26px; border-radius: 50%; border: 1px solid #ffb703;">
+        <span id="nombre-perfil-google" style="color: #ffffff; font-weight: bold; font-size: 12px; max-width: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;"></span>
+        <button onclick="cerrarSesionGoogle()" title="Cerrar sesión" style="background: #e63946; color: white; border: none; border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: bold; cursor: pointer;">Salir</button>
+    </div>
+</div>
+
+<!-- CONEXIÓN CON FIREBASE (AUTH + FIRESTORE) -->
+<script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://gstatic.com";
+    import { getFirestore, doc, setDoc, getDoc } from "https://gstatic.com";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyDFUv-yDOuaYumX5GR5I1nd7LZlD2r6sw8",
+        authDomain: "://firebaseapp.com",
+        projectId: "caravana-frontier",
+        storageBucket: "caravana-frontier.firebasestorage.app",
+        messagingSenderId: "251039981429",
+        appId: "1:251039981429:web:df8a06ad8bd5e47039fd3c",
+        measurementId: "G-J123GQ2CYJ"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    window.iniciarSesionGoogle = async () => {
+        try {
+            await signInWithPopup(auth, provider);
+        } catch (error) {
+            alert("No se pudo iniciar sesión: " + error.message);
+        }
+    };
+
+    window.cerrarSesionGoogle = async () => {
+        await signOut(auth);
+    };
+
+    window.guardarProgresoNube = async () => {
+        const user = auth.currentUser;
+        if (!user) return;
+        const datos = {
+            coleccion: JSON.parse(localStorage.getItem("caravana_coleccion_adivinados") || "[]"),
+            nivelesCompletados: JSON.parse(localStorage.getItem("caravanaDiasCompletados") || "[]"),
+            historialNiveles: JSON.parse(localStorage.getItem("caravanaHistorialDias") || "{}")
+        };
+        await setDoc(doc(db, "usuarios", user.uid), datos, { merge: true });
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+        const btnLogin = document.getElementById("btn-login-google");
+        const infoUser = document.getElementById("info-usuario-google");
+
+        if (user) {
+            btnLogin.style.display = "none";
+            infoUser.style.display = "flex";
+            document.getElementById("foto-perfil-google").src = user.photoURL || "";
+            document.getElementById("nombre-perfil-google").innerText = user.displayName || "Jugador";
+
+            const ref = doc(db, "usuarios", user.uid);
+            const snap = await getDoc(ref);
+            if (snap.exists()) {
+                const nube = snap.data();
+                const colLocal = JSON.parse(localStorage.getItem("caravana_coleccion_adivinados") || "[]");
+                const colUnida = Array.from(new Set([...colLocal, ...(nube.coleccion || [])]));
+                localStorage.setItem("caravana_coleccion_adivinados", JSON.stringify(colUnida));
+
+                const nivLocal = JSON.parse(localStorage.getItem("caravanaDiasCompletados") || "[]");
+                const nivUnidos = Array.from(new Set([...nivLocal, ...(nube.nivelesCompletados || [])]));
+                localStorage.setItem("caravanaDiasCompletados", JSON.stringify(nivUnidos));
+            }
+            await window.guardarProgresoNube();
+        } else {
+            btnLogin.style.display = "flex";
+            infoUser.style.display = "none";
+        }
+    });
+</script>
 
     <script src="script.js"></script>
 <script src="interfaz.js?v=8"></script>

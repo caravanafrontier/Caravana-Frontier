@@ -414,13 +414,14 @@
 
 <!-- CONEXIÓN CON FIREBASE (AUTH + FIRESTORE) -->
 <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://gstatic.com";
-    import { getFirestore, doc, setDoc, getDoc } from "https://gstatic.com";
+    const base = "https://" + "://gstatic.com";
+    const { initializeApp } = await import(base + "firebase-app.js");
+    const { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } = await import(base + "firebase-auth.js");
+    const { getFirestore, doc, setDoc, getDoc } = await import(base + "firebase-firestore.js");
 
     const firebaseConfig = {
         apiKey: "AIzaSyDFUv-yDOuaYumX5GR5I1nd7LZlD2r6sw8",
-        authDomain: "://firebaseapp.com",
+        authDomain: "caravana-frontier." + "firebaseapp.com",
         projectId: "caravana-frontier",
         storageBucket: "caravana-frontier.firebasestorage.app",
         messagingSenderId: "251039981429",

@@ -181,7 +181,7 @@ const duelosPersonalizados = [
     { jugador1: "Mark Evans", p1: 56, jugador2: "Nelson Rockwell", p2: 44 },
     { jugador1: "Jude Sharp", p1: 58, jugador2: "Caleb Stonewall", p2: 42 },
     { jugador1: "Byron Love", p1: 44, jugador2: "Xavier Foster", p2: 56 },
-    { jugador1: "Claude Beacons", p1: 51, jugador2: "Bryce Whitingale", p2: 49 },
+    { jugador1: "Claude Beacons", p1: 51, jugador2: "Bryce Whittingale", p2: 49 },
     { jugador1: "Dave Quagmire", p1: 57, jugador2: "Joseph King", p2: 43 },
     { jugador1: "Nathan Swift", p1: 54, jugador2: "Hurley Kane", p2: 46 },
     { jugador1: "Jordan Greenway", p1: 43, jugador2: "Erik Eagle", p2: 57 },

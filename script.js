@@ -441,7 +441,7 @@ const JUGADORES_POR_NIVEL = {
     4: "Hector Helio",
     5: "Nathan Swift",
     6: "",               // Reservado Galaxy
-    7: "Torch",
+    7: "Claude Beacons",
     8: "",               // Reservado GO
     9: "Byron Love",
     10: "Mark Evans",

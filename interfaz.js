@@ -403,6 +403,7 @@ function registrarJugadorAdivinado(nombreJugador) {
     if (!adivinados.includes(nombreJugador)) {
         adivinados.push(nombreJugador);
         localStorage.setItem("caravana_coleccion_adivinados", JSON.stringify(adivinados));
+             if (typeof guardarProgresoNube === "function") guardarProgresoNube();
     }
 }
 

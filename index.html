@@ -487,9 +487,16 @@
         });
     }
 
-    function cerrarSesionGoogle() {
-        auth.signOut();
+        function cerrarSesionGoogle() {
+        localStorage.removeItem("caravana_apodo_fijo");
+        localStorage.removeItem("caravana_avatar_actual");
+        localStorage.removeItem("caravana_fondo_actual");
+        localStorage.removeItem("caravana_coleccion_adivinados");
+        localStorage.removeItem("caravanaDiasCompletados");
+        localStorage.removeItem("caravanaHistorialDias");
+        auth.signOut().then(() => location.reload());
     }
+
 
 
     // CONFIGURACIÓN DE FONDOS POR LOGROS (1 NUEVO CADA 15 JUGADORES)
@@ -634,7 +641,7 @@ avatarModal.style.filter = "drop-shadow(0 0 3px #000) drop-shadow(0 4px 8px rgba
         await db.collection("usuarios").doc(user.uid).set(obtenerDatosPerfil(), { merge: true });
     }
 
-    auth.onAuthStateChanged(async (user) => {
+      auth.onAuthStateChanged(async (user) => {
         const btnLogin = document.getElementById("btn-login-google");
         const infoUser = document.getElementById("info-usuario-google");
 
@@ -644,26 +651,33 @@ avatarModal.style.filter = "drop-shadow(0 0 3px #000) drop-shadow(0 4px 8px rgba
 
             const docRef = db.collection("usuarios").doc(user.uid);
             const snap = await docRef.get();
+
             if (snap.exists) {
+                // Cuenta existente: cargar ÚNICAMENTE los datos guardados en esta cuenta
                 const nube = snap.data();
-                if (nube.apodo && !localStorage.getItem("caravana_apodo_fijo")) {
-                    localStorage.setItem("caravana_apodo_fijo", nube.apodo);
-                }
-                if (nube.avatar) localStorage.setItem("caravana_avatar_actual", nube.avatar);
-                if (nube.fondo) localStorage.setItem("caravana_fondo_actual", nube.fondo);
+                if (nube.apodo) localStorage.setItem("caravana_apodo_fijo", nube.apodo);
+                else localStorage.removeItem("caravana_apodo_fijo");
 
-                const colLocal = JSON.parse(localStorage.getItem("caravana_coleccion_adivinados") || "[]");
-                const colUnida = Array.from(new Set([...colLocal, ...(nube.coleccion || [])]));
-                localStorage.setItem("caravana_coleccion_adivinados", JSON.stringify(colUnida));
-
-                const nivLocal = JSON.parse(localStorage.getItem("caravanaDiasCompletados") || "[]");
-                const nivUnidos = Array.from(new Set([...nivLocal, ...(nube.nivelesCompletados || [])]));
-                localStorage.setItem("caravanaDiasCompletados", JSON.stringify(nivUnidos));
+                localStorage.setItem("caravana_avatar_actual", nube.avatar || "mark.webp");
+                localStorage.setItem("caravana_fondo_actual", nube.fondo || "default");
+                localStorage.setItem("caravana_coleccion_adivinados", JSON.stringify(nube.coleccion || []));
+                localStorage.setItem("caravanaDiasCompletados", JSON.stringify(nube.nivelesCompletados || []));
+                localStorage.setItem("caravanaHistorialDias", JSON.stringify(nube.historialNiveles || {}));
+            } else {
+                // Cuenta nueva: empezar totalmente desde cero
+                localStorage.removeItem("caravana_apodo_fijo");
+                localStorage.setItem("caravana_avatar_actual", "mark.webp");
+                localStorage.setItem("caravana_fondo_actual", "default");
+                localStorage.setItem("caravana_coleccion_adivinados", "[]");
+                localStorage.setItem("caravanaDiasCompletados", "[]");
+                localStorage.setItem("caravanaHistorialDias", "{}");
+                await guardarProgresoNube();
             }
-            aplicarEsteticaPerfil();
-            await guardarProgresoNube();
 
-            // Si inicia sesión y aún no tiene apodo, abrir su ficha para que lo elija
+            aplicarEsteticaPerfil();
+            if (typeof renderizarBotonesDias === "function") renderizarBotonesDias();
+
+            // Si aún no tiene apodo, abrir su ficha para que lo elija
             if (!localStorage.getItem("caravana_apodo_fijo")) {
                 abrirModalPerfil();
             }
@@ -673,6 +687,7 @@ avatarModal.style.filter = "drop-shadow(0 0 3px #000) drop-shadow(0 4px 8px rgba
             aplicarEsteticaPerfil();
         }
     });
+
 
     window.addEventListener("DOMContentLoaded", aplicarEsteticaPerfil);
 </script>

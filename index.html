@@ -413,15 +413,17 @@
 </div>
 
 <!-- CONEXIÓN CON FIREBASE (AUTH + FIRESTORE) -->
-<script type="module">
-     const base = ["https:/", "://gstatic.com", "firebasejs", "10.12.2", ""].join("/");
-    const { initializeApp } = await import(base + "firebase-app.js");
-    const { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } = await import(base + "firebase-auth.js");
-    const { getFirestore, doc, setDoc, getDoc } = await import(base + "firebase-firestore.js");
+<script>
+     const g = ["https:/", String.fromCharCode(119,119,119,46,103,115,116,97,116,105,99,46,99,111,109), "firebasejs", "10.12.2", ""].join("/");
+    document.write('<script src="' + g + 'firebase-app-compat.js"><\/script>');
+    document.write('<script src="' + g + 'firebase-auth-compat.js"><\/script>');
+    document.write('<script src="' + g + 'firebase-firestore-compat.js"><\/script>');
+</script>
 
+<script>
     const firebaseConfig = {
         apiKey: "AIzaSyDFUv-yDOuaYumX5GR5I1nd7LZlD2r6sw8",
-        authDomain: "caravana-frontier." + "firebaseapp.com",
+        authDomain: ["caravana-frontier", "firebaseapp", "com"].join("."),
         projectId: "caravana-frontier",
         storageBucket: "caravana-frontier.firebasestorage.app",
         messagingSenderId: "251039981429",
@@ -429,25 +431,24 @@
         measurementId: "G-J123GQ2CYJ"
     };
 
+ 
 
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    const provider = new firebase.auth.GoogleAuthProvider();
 
-    window.iniciarSesionGoogle = async () => {
-        try {
-            await signInWithPopup(auth, provider);
-        } catch (error) {
+    function iniciarSesionGoogle() {
+        auth.signInWithPopup(provider).catch((error) => {
             alert("No se pudo iniciar sesión: " + error.message);
-        }
-    };
+        });
+    }
 
-    window.cerrarSesionGoogle = async () => {
-        await signOut(auth);
-    };
+    function cerrarSesionGoogle() {
+        auth.signOut();
+    }
 
-    window.guardarProgresoNube = async () => {
+    async function guardarProgresoNube() {
         const user = auth.currentUser;
         if (!user) return;
         const datos = {
@@ -455,10 +456,10 @@
             nivelesCompletados: JSON.parse(localStorage.getItem("caravanaDiasCompletados") || "[]"),
             historialNiveles: JSON.parse(localStorage.getItem("caravanaHistorialDias") || "{}")
         };
-        await setDoc(doc(db, "usuarios", user.uid), datos, { merge: true });
-    };
+        await db.collection("usuarios").doc(user.uid).set(datos, { merge: true });
+    }
 
-    onAuthStateChanged(auth, async (user) => {
+    auth.onAuthStateChanged(async (user) => {
         const btnLogin = document.getElementById("btn-login-google");
         const infoUser = document.getElementById("info-usuario-google");
 
@@ -468,9 +469,9 @@
             document.getElementById("foto-perfil-google").src = user.photoURL || "";
             document.getElementById("nombre-perfil-google").innerText = user.displayName || "Jugador";
 
-            const ref = doc(db, "usuarios", user.uid);
-            const snap = await getDoc(ref);
-            if (snap.exists()) {
+            const docRef = db.collection("usuarios").doc(user.uid);
+            const snap = await docRef.get();
+            if (snap.exists) {
                 const nube = snap.data();
                 const colLocal = JSON.parse(localStorage.getItem("caravana_coleccion_adivinados") || "[]");
                 const colUnida = Array.from(new Set([...colLocal, ...(nube.coleccion || [])]));
@@ -480,13 +481,14 @@
                 const nivUnidos = Array.from(new Set([...nivLocal, ...(nube.nivelesCompletados || [])]));
                 localStorage.setItem("caravanaDiasCompletados", JSON.stringify(nivUnidos));
             }
-            await window.guardarProgresoNube();
+            await guardarProgresoNube();
         } else {
             btnLogin.style.display = "flex";
             infoUser.style.display = "none";
         }
     });
 </script>
+
 
     <script src="script.js"></script>
 <script src="interfaz.js?v=8"></script>

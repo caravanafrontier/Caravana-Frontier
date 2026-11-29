@@ -425,7 +425,7 @@
                     <div style="font-size: 12px; color: #ffccd5; margin-bottom: 6px;">⚠️ <b>Elige tu apodo definitivo</b> (no podrás cambiarlo después):</div>
                     <div style="display: flex; gap: 6px;">
                         <input id="input-apodo-definitivo" type="text" maxlength="16" placeholder="Tu apodo..." style="flex: 1; padding: 6px 10px; border-radius: 8px; border: 2px solid #ffb703; background: #0b132b; color: white; font-weight: bold;">
-                        <button onclick="guardarApodoDefinitivo()" style="background: #ffb703; color: #0b132b; border: none; border-radius: 8px; padding: 6px 12px; font-weight: bold; cursor: pointer;">Fijar</button>
+                        <button onclick="guardarApodoDefinitivo()" style="background: #ffb703; color: #0b132b; border: none; border-radius: 8px; padding: 6px 12px; font-weight: bold; cursor: pointer;">Guardar</button>
                     </div>
                 </div>
 
@@ -602,7 +602,7 @@ avatarModal.style.filter = "drop-shadow(0 0 3px #000) drop-shadow(0 4px 8px rgba
         if (typeof jugadores !== "undefined") {
             p.coleccion.forEach(nombre => {
                 const j = jugadores.find(x => x.nombre.toLowerCase() === nombre.toLowerCase());
-                if (j && j.imagen) listaImgs.add(j.imagen);
+               if (j && j.foto) listaImgs.add(j.foto);
             });
         }
 

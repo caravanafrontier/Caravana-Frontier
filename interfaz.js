@@ -226,7 +226,7 @@ function iniciarDuelos() {
 
 function obtenerDatosJugadorDuelo(nombre) {
     if (typeof jugadores !== "undefined" && Array.isArray(jugadores)) {
-  const enLista = jugadores.find(j => coincideConAlias(j.nombre, nombre));
+ const enLista = jugadores.find(j => coincideConAlias(j.nombre, nombre));
         if (enLista) return enLista;
     }
     return { nombre: nombre, posicion: "Jugador", equipo: "Inazuma Eleven", foto: "" };

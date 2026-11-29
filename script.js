@@ -434,41 +434,75 @@ let jugadorSecreto = null;
 let diaSeleccionado = null;
 let diasCompletados = JSON.parse(localStorage.getItem("caravanaDiasCompletados")) || [];
 let historialPorDia = JSON.parse(localStorage.getItem("caravanaHistorialDias")) || {};
-function generarRetosAleatorios() {
-    let copiaJugadores = [...jugadores];
-    listaDesordenadaPorDia = [];
-    let semilla = 12345; 
-    
-    for (let i = 0; i < jugadores.length; i++) {
-        semilla = (semilla * 9301 + 49297) % 233280;
-        let porcentaje = semilla / 233280;
-        let indiceAleatorio = Math.floor(porcentaje * copiaJugadores.length);
-        listaDesordenadaPorDia.push(copiaJugadores[indiceAleatorio]);
-        copiaJugadores.splice(indiceAleatorio, 1);
-    }
-}
+const JUGADORES_POR_NIVEL = {
+    1: "Jordan Greenway",
+    2: "",               // Reservado GO
+    3: "",               // Reservado Chrono Stones
+    4: "Hector Helio",
+    5: "Nathan Swift",
+    6: "",               // Reservado Galaxy
+    7: "Torch",
+    8: "",               // Reservado GO
+    9: "Byron Love",
+    10: "Mark Evans",
+    11: "",              // Reservado Chrono Stones
+    12: "",              // Reservado Galaxy
+    13: "Caleb Stonewall",
+    14: "Shawn Froste",
+    15: "",              // Reservado GO
+    16: "Erik Eagle",
+    17: "",              // Reservado Chrono Stones
+    18: "Xavier Foster",
+    19: "",              // Reservado Galaxy
+    20: "David Samford",
+    21: "",              // Reservado GO
+    22: "Gazelle",
+    23: "Axel Blaze",
+    24: "",              // Reservado Chrono Stones
+    25: "",              // Reservado Galaxy
+    26: "Paolo Bianchi",
+    27: "",              // Reservado GO
+    28: "Jude Sharp",
+    29: "",              // Reservado Chrono Stones
+    30: ""               // Reservado Galaxy
+};
 function inicializarCalendarioDias() {
     const grid = document.getElementById("grid-dias-calendario");
     if (!grid) return;
     grid.innerHTML = "";
 
-
     for (let i = 1; i <= 30; i++) {
+        const nombreAsignado = (JUGADORES_POR_NIVEL[i] || "").trim();
+        const jugadorExiste = nombreAsignado && jugadores.some(j => j.nombre.toLowerCase() === nombreAsignado.toLowerCase());
+
         const btn = document.createElement("button");
         btn.className = "btn-dia";
-        btn.innerText = `Nivel ${i}`;
-               if (diasCompletados.includes(i)) btn.classList.add("completado");
         btn.id = `btn-dia-${i}`;
-        btn.addEventListener("click", () => {
-            seleccionarDiaJuego(i);
-        });
+
+        if (!jugadorExiste) {
+            btn.innerText = `🔒 Nivel ${i}`;
+            btn.disabled = true;
+            btn.style.opacity = "0.45";
+            btn.style.cursor = "not-allowed";
+            btn.title = "Próximamente (Inazuma Eleven GO / Chrono Stones / Galaxy)";
+        } else {
+            btn.innerText = `Nivel ${i}`;
+            if (diasCompletados.includes(i)) btn.classList.add("completado");
+            btn.addEventListener("click", () => {
+                seleccionarDiaJuego(i);
+            });
+        }
         grid.appendChild(btn);
     }
 }
 
 function seleccionarDiaJuego(dia) {
+    const nombreAsignado = (JUGADORES_POR_NIVEL[dia] || "").trim();
+    const encontrado = jugadores.find(j => j.nombre.toLowerCase() === nombreAsignado.toLowerCase());
+    if (!encontrado) return;
+
     diaSeleccionado = dia;
-    jugadorSecreto = listaDesordenadaPorDia[dia - 1];
+    jugadorSecreto = encontrado;
     jugadoresIntentados = [];
     document.getElementById("lista-intentos").innerHTML = "";
 
@@ -479,7 +513,7 @@ function seleccionarDiaJuego(dia) {
     if (diasCompletados.includes(dia)) {
         document.getElementById("alerta-victoria").style.display = "block";
         document.getElementById("contenedor-buscador-juego").style.display = "none";
-       document.getElementById("instrucciones-juego").innerText = `✅ Nivel ${dia} completado. El jugador era ${jugadorSecreto.nombre}.`;
+        document.getElementById("instrucciones-juego").innerText = `✅ Nivel ${dia} completado. El jugador era ${jugadorSecreto.nombre}.`;
         if (typeof registrarJugadorAdivinado === "function") registrarJugadorAdivinado(jugadorSecreto.nombre);
 
         const nombresGuardados = historialPorDia[dia] || [];
@@ -493,12 +527,13 @@ function seleccionarDiaJuego(dia) {
     if (document.getElementById("buscador")) document.getElementById("buscador").disabled = false;
     document.getElementById("alerta-victoria").style.display = "none";
     document.getElementById("contenedor-buscador-juego").style.display = "block";
-document.getElementById("instrucciones-juego").innerText = `⚽ Nivel ${dia} activado. ¡Intenta adivinarlo!`;
+    document.getElementById("instrucciones-juego").innerText = `⚽ Nivel ${dia} activado. ¡Intenta adivinarlo!`;
 }
+
 window.onload = function() {
-       generarRetosAleatorios();
     inicializarCalendarioDias();
 };
+
 
 const buscador = document.getElementById("buscador");
 const sugerenciasDiv = document.getElementById("sugerencias");

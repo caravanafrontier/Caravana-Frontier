@@ -516,25 +516,28 @@
     function aplicarEsteticaPerfil() {
         const p = obtenerDatosPerfil();
         const nombreMostrar = p.apodo || "Entrenador";
-        document.getElementById("avatar-barra-perfil").src = p.avatar;
+        const avatarBarra = document.getElementById("avatar-barra-perfil");
+        const avatarModal = document.getElementById("avatar-modal-grande");
+
+        avatarBarra.src = p.avatar;
+        avatarModal.src = p.avatar;
         document.getElementById("apodo-barra-perfil").innerText = nombreMostrar;
-        document.getElementById("avatar-modal-grande").src = p.avatar;
         document.getElementById("apodo-modal-titulo").innerText = nombreMostrar;
         document.getElementById("resumen-progreso-perfil").innerHTML = `📖 Colección: <b>${p.coleccion.length}</b> jugadores`;
 
         // Mostrar caja de apodo solo si aún no está fijado
         document.getElementById("caja-fijar-apodo").style.display = p.apodo ? "none" : "block";
 
-        // Aplicar fondo elegido si cumple el requisito
+        // Aplicar fondo elegido DETRÁS DE LA FOTO DE PERFIL si cumple el requisito
         const fondoObj = FONDOS_LOGROS.find(f => f.id === p.fondo);
-        if (fondoObj && fondoObj.img && p.coleccion.length >= fondoObj.req) {
-            document.body.style.backgroundImage = `url('${fondoObj.img}')`;
-            document.body.style.backgroundSize = "cover";
-            document.body.style.backgroundAttachment = "fixed";
-        } else {
-            document.body.style.backgroundImage = "";
-        }
+        const estiloFondo = (fondoObj && fondoObj.img && p.coleccion.length >= fondoObj.req)
+            ? `url('${fondoObj.img}') center/cover no-repeat`
+            : "#000";
+
+        avatarBarra.style.background = estiloFondo;
+        avatarModal.style.background = estiloFondo;
     }
+
 
     function abrirModalPerfil() {
         aplicarEsteticaPerfil();

@@ -109,7 +109,6 @@ function activarBuscadoresCampo() {
 
             // Filtra los personajes globales de script.js
             const filtrados = jugadores.filter(j => 
-                j.posicion === posRequerida && 
                               coincideConAlias(j.nombre, texto)
             );
 

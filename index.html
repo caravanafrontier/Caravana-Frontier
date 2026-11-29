@@ -493,14 +493,16 @@
 
 
     // CONFIGURACIÓN DE FONDOS POR LOGROS (1 NUEVO CADA 15 JUGADORES)
-   const FONDOS_LOGROS = [
-        { id: "default", nombre: "Clásico Oscuro", req: 0, img: "" },
-        { id: "fondo_15", nombre: "Aura Relámpago", req: 15, img: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='200' height='200'><defs><radialGradient id='g'><stop offset='0%' stop-color='%23ffb703'/><stop offset='60%' stop-color='%23023e8a'/><stop offset='100%' stop-color='%2303045e'/></radialGradient></defs><rect width='200' height='200' fill='url(%23g)'/></svg>" },
-        { id: "fondo_30", nombre: "Tormenta de Fuego", req: 30, img: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='200' height='200'><defs><radialGradient id='g'><stop offset='0%' stop-color='%23ffba08'/><stop offset='60%' stop-color='%23d00000'/><stop offset='100%' stop-color='%23370617'/></radialGradient></defs><rect width='200' height='200' fill='url(%23g)'/></svg>" },
-        { id: "fondo_45", nombre: "Energía Alius", req: 45, img: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='200' height='200'><defs><radialGradient id='g'><stop offset='0%' stop-color='%23e0aaff'/><stop offset='55%' stop-color='%237b2cbf'/><stop offset='100%' stop-color='%2310002b'/></radialGradient></defs><rect width='200' height='200' fill='url(%23g)'/></svg>" },
-        { id: "fondo_60", nombre: "Ventisca Eterna", req: 60, img: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='200' height='200'><defs><radialGradient id='g'><stop offset='0%' stop-color='%23ffffff'/><stop offset='50%' stop-color='%2348cae4'/><stop offset='100%' stop-color='%23023e8a'/></radialGradient></defs><rect width='200' height='200' fill='url(%23g)'/></svg>" },
-        { id: "fondo_75", nombre: "Mano Celestial", req: 75, img: "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='200' height='200'><defs><radialGradient id='g'><stop offset='0%' stop-color='%23fff3b0'/><stop offset='50%' stop-color='%23ffb703'/><stop offset='100%' stop-color='%239e2a2b'/></radialGradient></defs><rect width='200' height='200' fill='url(%23g)'/></svg>" }
+  
+        const FONDOS_LOGROS = [
+        { id: "default", nombre: "Caravana Clásico", req: 0, img: "" },
+        { id: "fondo_15", nombre: "Aura Relámpago", req: 15, img: "fondo_15.png" },
+        { id: "fondo_30", nombre: "Tormenta de Fuego", req: 30, img: "fondo_30.png" },
+        { id: "fondo_45", nombre: "Energía Alius", req: 45, img: "fondo_45.png" },
+        { id: "fondo_60", nombre: "Ventisca Eterna", req: 60, img: "fondo_60.png" },
+        { id: "fondo_75", nombre: "Mano Celestial", req: 75, img: "fondo_75.png" }
     ];
+
 
 
     function obtenerDatosPerfil() {
@@ -537,6 +539,9 @@
 
         avatarBarra.style.background = estiloFondo;
         avatarModal.style.background = estiloFondo;
+        avatarBarra.style.filter = "drop-shadow(0 0 2px #000) drop-shadow(0 2px 4px rgba(0,0,0,0.9))";
+avatarModal.style.filter = "drop-shadow(0 0 3px #000) drop-shadow(0 4px 8px rgba(0,0,0,0.9))";
+
     }
 
 

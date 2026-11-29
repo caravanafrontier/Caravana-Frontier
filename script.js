@@ -473,8 +473,7 @@ function inicializarCalendarioDias() {
 
     for (let i = 1; i <= 30; i++) {
         const nombreAsignado = (JUGADORES_POR_NIVEL[i] || "").trim();
-        const jugadorExiste = nombreAsignado && jugadores.some(j => j.nombre.toLowerCase() === nombreAsignado.toLowerCase());
-
+     const jugadorExiste = nombreAsignado && jugadores.some(j => coincideConAlias(j.nombre, nombreAsignado));
         const btn = document.createElement("button");
         btn.className = "btn-dia";
         btn.id = `btn-dia-${i}`;
@@ -498,7 +497,7 @@ function inicializarCalendarioDias() {
 
 function seleccionarDiaJuego(dia) {
     const nombreAsignado = (JUGADORES_POR_NIVEL[dia] || "").trim();
-    const encontrado = jugadores.find(j => j.nombre.toLowerCase() === nombreAsignado.toLowerCase());
+    const encontrado = jugadores.find(j => coincideConAlias(j.nombre, nombreAsignado));
     if (!encontrado) return;
 
     diaSeleccionado = dia;

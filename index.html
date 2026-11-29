@@ -406,7 +406,7 @@
         <span id="apodo-barra-perfil" style="max-width: 115px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Entrenador</span>
         <span style="color: #ffb703; font-size: 12px;">⚙️</span>
     </button>
-</div>
+</div>Z
 
 <!-- MODAL FICHA DE PERFIL INAZUMA ELEVEN -->
 <div id="modal-perfil" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); z-index: 3500; align-items: center; justify-content: center; padding: 15px;">
@@ -491,15 +491,138 @@
         auth.signOut();
     }
 
-    async function guardarProgresoNube() {
-        const user = auth.currentUser;
-        if (!user) return;
-        const datos = {
+
+    // CONFIGURACIÓN DE FONDOS POR LOGROS (1 NUEVO CADA 15 JUGADORES)
+    const FONDOS_LOGROS = [
+        { id: "default", nombre: "Caravana Clásico", req: 0, img: "" },
+        { id: "fondo_15", nombre: "Estadio Raimon", req: 15, img: "fondo_15.webp" },
+        { id: "fondo_30", nombre: "Torneo Frontier", req: 30, img: "fondo_30.webp" },
+        { id: "fondo_45", nombre: "Instituto Alien", req: 45, img: "fondo_45.webp" },
+        { id: "fondo_60", nombre: "Mundial FFI", req: 60, img: "fondo_60.webp" },
+        { id: "fondo_75", nombre: "Leyenda Inazuma", req: 75, img: "fondo_75.webp" }
+    ];
+
+    function obtenerDatosPerfil() {
+        return {
+            apodo: localStorage.getItem("caravana_apodo_fijo") || "",
+            avatar: localStorage.getItem("caravana_avatar_actual") || "mark.webp",
+            fondo: localStorage.getItem("caravana_fondo_actual") || "default",
             coleccion: JSON.parse(localStorage.getItem("caravana_coleccion_adivinados") || "[]"),
             nivelesCompletados: JSON.parse(localStorage.getItem("caravanaDiasCompletados") || "[]"),
             historialNiveles: JSON.parse(localStorage.getItem("caravanaHistorialDias") || "{}")
         };
-        await db.collection("usuarios").doc(user.uid).set(datos, { merge: true });
+    }
+
+    function aplicarEsteticaPerfil() {
+        const p = obtenerDatosPerfil();
+        const nombreMostrar = p.apodo || "Entrenador";
+        document.getElementById("avatar-barra-perfil").src = p.avatar;
+        document.getElementById("apodo-barra-perfil").innerText = nombreMostrar;
+        document.getElementById("avatar-modal-grande").src = p.avatar;
+        document.getElementById("apodo-modal-titulo").innerText = nombreMostrar;
+        document.getElementById("resumen-progreso-perfil").innerHTML = `📖 Colección: <b>${p.coleccion.length}</b> jugadores`;
+
+        // Mostrar caja de apodo solo si aún no está fijado
+        document.getElementById("caja-fijar-apodo").style.display = p.apodo ? "none" : "block";
+
+        // Aplicar fondo elegido si cumple el requisito
+        const fondoObj = FONDOS_LOGROS.find(f => f.id === p.fondo);
+        if (fondoObj && fondoObj.img && p.coleccion.length >= fondoObj.req) {
+            document.body.style.backgroundImage = `url('${fondoObj.img}')`;
+            document.body.style.backgroundSize = "cover";
+            document.body.style.backgroundAttachment = "fixed";
+        } else {
+            document.body.style.backgroundImage = "";
+        }
+    }
+
+    function abrirModalPerfil() {
+        aplicarEsteticaPerfil();
+        renderizarAvataresYFondos();
+        document.getElementById("modal-perfil").style.display = "flex";
+    }
+
+    function cerrarModalPerfil() {
+        document.getElementById("modal-perfil").style.display = "none";
+    }
+
+    async function guardarApodoDefinitivo() {
+        if (localStorage.getItem("caravana_apodo_fijo")) return;
+        const input = document.getElementById("input-apodo-definitivo");
+        const val = input.value.trim();
+        if (val.length < 3) {
+            alert("Escribe un apodo de al menos 3 letras.");
+            return;
+        }
+        if (!confirm(`¿Seguro que quieres ponerte "${val}"?\n\n⚠️ Una vez guardado NO podrás cambiarlo nunca.`)) return;
+        localStorage.setItem("caravana_apodo_fijo", val);
+        aplicarEsteticaPerfil();
+        await guardarProgresoNube();
+    }
+
+    async function elegirAvatarPerfil(archivoImg) {
+        localStorage.setItem("caravana_avatar_actual", archivoImg);
+        aplicarEsteticaPerfil();
+        renderizarAvataresYFondos();
+        await guardarProgresoNube();
+    }
+
+    async function elegirFondoPerfil(idFondo) {
+        const p = obtenerDatosPerfil();
+        const fondoObj = FONDOS_LOGROS.find(f => f.id === idFondo);
+        if (!fondoObj || p.coleccion.length < fondoObj.req) return;
+        localStorage.setItem("caravana_fondo_actual", idFondo);
+        aplicarEsteticaPerfil();
+        renderizarAvataresYFondos();
+        await guardarProgresoNube();
+    }
+
+    function renderizarAvataresYFondos() {
+        const p = obtenerDatosPerfil();
+        const gridAvatares = document.getElementById("grid-avatares-perfil");
+        const listaImgs = new Set(["mark.webp"]);
+
+        // Buscar imágenes de los jugadores adivinados en la base de datos del juego
+        if (typeof jugadores !== "undefined") {
+            p.coleccion.forEach(nombre => {
+                const j = jugadores.find(x => x.nombre.toLowerCase() === nombre.toLowerCase());
+                if (j && j.imagen) listaImgs.add(j.imagen);
+            });
+        }
+
+        gridAvatares.innerHTML = "";
+        listaImgs.forEach(img => {
+            const activo = p.avatar === img;
+            const btn = document.createElement("img");
+            btn.src = img;
+            btn.onclick = () => elegirAvatarPerfil(img);
+            btn.style.cssText = `width: 58px; height: 58px; border-radius: 50%; object-fit: cover; cursor: pointer; background: #000; border: ${activo ? "3px solid #ffb703" : "2px solid rgba(255,255,255,0.2)"}; box-shadow: ${activo ? "0 0 12px #ffb703" : "none"};`;
+            gridAvatares.appendChild(btn);
+        });
+
+        const gridFondos = document.getElementById("grid-fondos-perfil");
+        gridFondos.innerHTML = "";
+        FONDOS_LOGROS.forEach(f => {
+            const desbloqueado = p.coleccion.length >= f.req;
+            const activo = p.fondo === f.id;
+            const card = document.createElement("div");
+            card.onclick = () => { if (desbloqueado) elegirFondoPerfil(f.id); };
+            card.style.cssText = `padding: 10px; border-radius: 12px; text-align: center; cursor: ${desbloqueado ? "pointer" : "not-allowed"}; background: ${desbloqueado ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.5)"}; border: ${activo ? "2px solid #ffb703" : "1px solid rgba(255,255,255,0.15)"}; opacity: ${desbloqueado ? "1" : "0.65"};`;
+            card.innerHTML = `
+                <div style="height: 55px; border-radius: 8px; margin-bottom: 6px; background: ${f.img ? `url('${f.img}') center/cover` : "linear-gradient(135deg, #0b132b, #1d3557)"}; display: flex; align-items: center; justify-content: center; font-size: 20px;">
+                    ${desbloqueado ? (activo ? "✅" : "") : "🔒"}
+                </div>
+                <div style="font-size: 12px; font-weight: bold; color: ${desbloqueado ? "#fff" : "#adb5bd"};">${f.nombre}</div>
+                <div style="font-size: 10px; color: #ffb703; margin-top: 2px;">${desbloqueado ? "Desbloqueado" : `Requiere ${f.req} jugadores`}</div>
+            `;
+            gridFondos.appendChild(card);
+        });
+    }
+
+    async function guardarProgresoNube() {
+        const user = auth.currentUser;
+        if (!user) return;
+        await db.collection("usuarios").doc(user.uid).set(obtenerDatosPerfil(), { merge: true });
     }
 
     auth.onAuthStateChanged(async (user) => {
@@ -509,13 +632,17 @@
         if (user) {
             btnLogin.style.display = "none";
             infoUser.style.display = "flex";
-            document.getElementById("foto-perfil-google").src = user.photoURL || "";
-            document.getElementById("nombre-perfil-google").innerText = user.displayName || "Jugador";
 
             const docRef = db.collection("usuarios").doc(user.uid);
             const snap = await docRef.get();
             if (snap.exists) {
                 const nube = snap.data();
+                if (nube.apodo && !localStorage.getItem("caravana_apodo_fijo")) {
+                    localStorage.setItem("caravana_apodo_fijo", nube.apodo);
+                }
+                if (nube.avatar) localStorage.setItem("caravana_avatar_actual", nube.avatar);
+                if (nube.fondo) localStorage.setItem("caravana_fondo_actual", nube.fondo);
+
                 const colLocal = JSON.parse(localStorage.getItem("caravana_coleccion_adivinados") || "[]");
                 const colUnida = Array.from(new Set([...colLocal, ...(nube.coleccion || [])]));
                 localStorage.setItem("caravana_coleccion_adivinados", JSON.stringify(colUnida));
@@ -524,13 +651,23 @@
                 const nivUnidos = Array.from(new Set([...nivLocal, ...(nube.nivelesCompletados || [])]));
                 localStorage.setItem("caravanaDiasCompletados", JSON.stringify(nivUnidos));
             }
+            aplicarEsteticaPerfil();
             await guardarProgresoNube();
+
+            // Si inicia sesión y aún no tiene apodo, abrir su ficha para que lo elija
+            if (!localStorage.getItem("caravana_apodo_fijo")) {
+                abrirModalPerfil();
+            }
         } else {
             btnLogin.style.display = "flex";
             infoUser.style.display = "none";
+            aplicarEsteticaPerfil();
         }
     });
+
+    window.addEventListener("DOMContentLoaded", aplicarEsteticaPerfil);
 </script>
+
 
 
     <script src="script.js"></script>

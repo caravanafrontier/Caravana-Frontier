@@ -7,14 +7,14 @@ const entrenadoresData = {
 
 function mostrarModo(modo) {
     document.getElementById("pantalla-menu").style.display = "none";
-    
+
     if (modo === 'adivinar-jugador') {
         document.getElementById("pantalla-juego").style.display = "block";
     } else if (modo === 'crear-equipo') {
         document.getElementById("pantalla-creador-equipo").style.display = "block";
-        actualizarFotoEntrenador(); // Carga el entrenador por defecto
-        cambiarFormacionCampo();    // Dibuja la alineación por defecto
-       } else if (modo === 'adivinar-tecnica') {
+        actualizarFotoEntrenador();
+        cambiarFormacionCampo();
+    } else if (modo === 'adivinar-tecnica') {
         document.getElementById("pantalla-tecnicas").style.display = "block";
     } else if (modo === 'duelos') {
         document.getElementById("pantalla-duelos").style.display = "block";
@@ -26,67 +26,67 @@ function mostrarMenu() {
     document.getElementById("pantalla-juego").style.display = "none";
     document.getElementById("pantalla-creador-equipo").style.display = "none";
     document.getElementById("pantalla-tecnicas").style.display = "none";
-        document.getElementById("pantalla-duelos").style.display = "none";
-     document.getElementById("pantalla-menu").style.display = "grid";
+    document.getElementById("pantalla-duelos").style.display = "none";
+    document.getElementById("pantalla-menu").style.display = "grid";
+}
 
-
-// CAMBIAR FOTO DEL ENTRENADOR EN TIEMPO REAL
 function actualizarFotoEntrenador() {
-    const selector = document.getElementById("select-entrenador").value;
-    const info = entrenadoresData[selector];
-    
+    const selector = document.getElementById("select-entrenador");
     const previewDiv = document.getElementById("preview-foto-entrenador");
     const textoNombre = document.getElementById("nombre-entrenador-texto");
-    
-    if(info) {
+    if (!selector || !previewDiv || !textoNombre) return;
+
+    const info = entrenadoresData[selector.value];
+    if (info) {
         textoNombre.innerText = info.nombre;
         previewDiv.innerHTML = `<img src="${info.foto}" style="width:100%; height:100%; object-fit:cover;">`;
     }
 }
 
-// GENERADOR DINÁMICO DE HUECOS (SLOTS) SEGÚN LA FORMACIÓN TÁCTICA
+// CREADOR DE EQUIPOS TÁCTICO SOBRE EL CÉSPED (LIBRE PARA CUALQUIER JUGADOR)
 function cambiarFormacionCampo() {
     const formacion = document.getElementById("select-alineacion").value;
-    
+
     let numDefensas = 4;
     let numMedios = 4;
     let numDelanteros = 2;
-    
+
     if (formacion === "433") {
         numDefensas = 4; numMedios = 3; numDelanteros = 3;
     } else if (formacion === "343") {
         numDefensas = 3; numMedios = 4; numDelanteros = 3;
     }
 
-    // Dibujar cada línea del campo de juego
-    dibujarLineaPosicion("contenedor-delanteros", "Delantero", "DL", numDelanteros);
-    dibujarLineaPosicion("contenedor-mediocampistas", "Centrocampista", "MD", numMedios);
-    dibujarLineaPosicion("contenedor-defensas", "Defensa", "DF", numDefensas);
-    dibujarLineaPosicion("contenedor-portero", "Portero", "PR", 1);
+    dibujarLineaPosicion("contenedor-delanteros", "DL", numDelanteros);
+    dibujarLineaPosicion("contenedor-mediocampistas", "MD", numMedios);
+    dibujarLineaPosicion("contenedor-defensas", "DF", numDefensas);
+    dibujarLineaPosicion("contenedor-portero", "PR", 1);
 
-    // Volver a activar los buscadores predictivos sobre las casillas nuevas creadas
     activarBuscadoresCampo();
 }
 
-function dibujarLineaPosicion(idContenedor, posicionReal, prefijoLabel, cantidad) {
+function dibujarLineaPosicion(idContenedor, prefijoLabel, cantidad) {
     const contenedor = document.getElementById(idContenedor);
-    contenedor.innerHTML = ""; // Limpiar los antiguos slots
+    if (!contenedor) return;
+    contenedor.innerHTML = "";
 
     for (let i = 1; i <= cantidad; i++) {
         const slot = document.createElement("div");
         slot.className = "slot-jugador";
-        slot.setAttribute("data-posicion", posicionReal);
-        
+        slot.style.cssText = "position: relative; display: flex; flex-direction: column; align-items: center; width: 108px;";
+
         slot.innerHTML = `
-            <div class="vista-foto-slot" id="foto-${prefijoLabel.toLowerCase()}${i}">❔</div>
-            <input type="text" class="busc-campo" id="input-${prefijoLabel.toLowerCase()}${i}" placeholder="Buscar ${prefijoLabel}..." autocomplete="off">
-            <div class="sugerencias-campo" style="display:none;"></div>
+            <div class="vista-foto-slot" id="foto-${prefijoLabel.toLowerCase()}${i}" style="width: 72px; height: 72px; border-radius: 50%; background: rgba(11,19,43,0.9); border: 3px solid #ffb703; box-shadow: 0 5px 14px rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; overflow: hidden; color: #ffb703; font-size: 26px; font-weight: bold; margin-bottom: 6px;">+</div>
+            <div style="position: relative; width: 100%; display: flex; align-items: center;">
+                <input type="text" class="busc-campo" id="input-${prefijoLabel.toLowerCase()}${i}" placeholder="Jugador..." autocomplete="off" style="width: 100%; padding: 5px 18px 5px 6px; font-size: 11px; font-weight: bold; text-align: center; border-radius: 8px; border: 1px solid #ffb703; background: rgba(11,19,43,0.95); color: #ffffff; outline: none;">
+                <button type="button" class="btn-limpiar-slot" title="Quitar jugador" style="display: none; position: absolute; right: 4px; background: #e63946; color: #fff; border: none; border-radius: 50%; width: 15px; height: 15px; font-size: 9px; line-height: 15px; padding: 0; cursor: pointer;">✖</button>
+            </div>
+            <div class="sugerencias-campo" style="display: none; position: absolute; top: 106px; left: 50%; transform: translateX(-50%); width: 185px; max-height: 190px; overflow-y: auto; background: #0b132b; border: 2px solid #ffb703; border-radius: 8px; z-index: 9999; box-shadow: 0 8px 20px rgba(0,0,0,0.95); text-align: left; font-size: 12px; color: #fff;"></div>
         `;
         contenedor.appendChild(slot);
     }
 }
 
-// PROGRAMACIÓN DE LOS BUSCADORES INTERNOS DEL CAMPO
 function activarBuscadoresCampo() {
     const slots = document.querySelectorAll(".slot-jugador");
 
@@ -94,22 +94,24 @@ function activarBuscadoresCampo() {
         const input = slot.querySelector(".busc-campo");
         const sugerenciasDiv = slot.querySelector(".sugerencias-campo");
         const fotoDiv = slot.querySelector(".vista-foto-slot");
-        const posRequerida = slot.getAttribute("data-posicion");
+        const btnLimpiar = slot.querySelector(".btn-limpiar-slot");
 
-        if (input.dataset.activo === "true") return;
-        input.dataset.activo = "true";
+        btnLimpiar.addEventListener("click", () => {
+            input.value = "";
+            fotoDiv.innerHTML = "+";
+            btnLimpiar.style.display = "none";
+        });
 
         input.addEventListener("input", () => {
-            const texto = input.value.toLowerCase();
+            const texto = input.value.toLowerCase().trim();
             sugerenciasDiv.innerHTML = "";
             if (!texto) {
                 sugerenciasDiv.style.display = "none";
                 return;
             }
 
-            // Filtra los personajes globales de script.js
-            const filtrados = jugadores.filter(j => 
-                              coincideConAlias(j.nombre, texto)
+            const filtrados = jugadores.filter(j =>
+                typeof coincideConAlias === "function" ? coincideConAlias(j.nombre, texto) : j.nombre.toLowerCase().includes(texto)
             );
 
             if (filtrados.length === 0) {
@@ -121,20 +123,16 @@ function activarBuscadoresCampo() {
 
             filtrados.forEach(j => {
                 const item = document.createElement("div");
-                item.style.padding = "6px";
-                item.style.cursor = "pointer";
-                item.style.display = "flex";
-                item.style.alignItems = "center";
-                item.style.borderBottom = "1px solid #3a506b";
-                item.style.background = "#1c2541";
-                
-                const imgHtml = j.foto ? `<img src="${j.foto}" style="width:20px; height:20px; border-radius:3px; margin-right:6px; object-fit:cover;">` : '';
+                item.style.cssText = "padding: 6px 8px; cursor: pointer; display: flex; align-items: center; border-bottom: 1px solid #3a506b; background: #1c2541;";
+
+                const imgHtml = j.foto ? `<img src="${j.foto}" style="width:24px; height:24px; border-radius:50%; margin-right:6px; object-fit:cover; background:#0b132b;">` : "";
                 item.innerHTML = `${imgHtml}<span>${j.nombre}</span>`;
 
                 item.addEventListener("click", () => {
                     input.value = j.nombre;
                     sugerenciasDiv.innerHTML = "";
                     sugerenciasDiv.style.display = "none";
+                    btnLimpiar.style.display = "block";
                     if (j.foto) {
                         fotoDiv.innerHTML = `<img src="${j.foto}" style="width:100%; height:100%; object-fit:cover;">`;
                     }
@@ -152,27 +150,28 @@ function activarBuscadoresCampo() {
         });
     });
 }
-}
+
 function exportarAlineacion() {
     const nombreEquipo = document.getElementById("input-nombre-equipo").value || "Mi Equipo Ideal";
     const entrenadorSelect = document.getElementById("select-entrenador").value;
-    const entrenadorNombre = entrenadoresData[entrenadorSelect].nombre;
+    const entrenadorNombre = entrenadoresData[entrenadorSelect] ? entrenadoresData[entrenadorSelect].nombre : "Seymour Hillman";
     const formacionTexto = document.getElementById("select-alineacion").options[document.getElementById("select-alineacion").selectedIndex].text;
 
-    let mensaje = `📋 ${nombreEquipo.toUpperCase()} 📋\n`;
-    mensaje += `👴 Entrenador: ${entrenadorNombre}\n`;
+    let mensaje = `🏆 ${nombreEquipo.toUpperCase()} 🏆\n`;
+    mensaje += `👔 Entrenador: ${entrenadorNombre}\n`;
     mensaje += `📐 Táctica: ${formacionTexto}\n\n`;
 
     const inputs = document.querySelectorAll(".busc-campo");
     mensaje += `⚽ JUGADORES ELEGIDOS:\n`;
     inputs.forEach(inp => {
         if (inp.value) {
-            mensaje += `   - ${inp.value}\n`;
+            mensaje += `  - ${inp.value}\n`;
         }
     });
 
     alert(mensaje);
 }
+
 // ------------------------------------------------------------------
 // MODO 4: ¿QUIÉN ES MEJOR? (DUELOS IE 1 Y 2 - SIN REPETICIONES)
 // ------------------------------------------------------------------

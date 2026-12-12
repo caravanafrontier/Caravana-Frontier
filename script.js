@@ -981,23 +981,51 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-});
-// --- MÚSICA DE FONDO (CONECTADA A AJUSTES) ---
-const musicaFondo = new Audio("1-03. Raimon High School.mp3");
+// --- SISTEMA DE MÚSICA Y EFECTOS DE SONIDO ---
+const musicaFondo = new Audio("asproductionmusic-soft-piano-509448.mp3");
 musicaFondo.loop = true;
 musicaFondo.volume = 0.3;
 
+const sonidoVictoria = new Audio("universfield-video-game-bonus-323603.mp3");
+const sonidoSalir = new Audio("freesound_gamestudio-click-2-384920.mp3");
+const sonidoPulsar = new Audio("u_2fbuacv0zn select sound 121244.mp3");
+
 let musicaActivada = true;
 let musicaIniciada = false;
+let efectosActivados = true;
 
-document.addEventListener("click", () => {
+function reproducirEfecto(audioObj) {
+    if (!efectosActivados || !audioObj) return;
+    audioObj.currentTime = 0;
+    audioObj.play().catch(() => {});
+}
+
+// Arranca la música automáticamente al entrar y tocar cualquier parte de la web
+document.addEventListener("click", (e) => {
     if (!musicaIniciada && musicaActivada) {
         musicaFondo.play().then(() => {
             musicaIniciada = true;
         }).catch(() => {});
     }
+
+    // Detecta si se pulsa un botón para tocar "salir" o "pulsar" sin que se pisen
+    const boton = e.target.closest("button, .btn-modo, .btn-dif, .btn-dia, .sugerencia-item");
+    if (!boton) return;
+
+    const texto = (boton.innerText || "").toLowerCase();
+    const esSalir = boton.classList.contains("btn-volver") ||
+                    boton.classList.contains("btn-salir-audio") ||
+                    texto.includes("volver") ||
+                    texto.includes("cerrar");
+
+    if (esSalir) {
+        reproducirEfecto(sonidoSalir);
+    } else {
+        reproducirEfecto(sonidoPulsar);
+    }
 });
 
+// Controles dentro de Ajustes
 function alternarMusicaFondo() {
     const btn = document.getElementById("btn-musica-ajustes");
     if (musicaFondo.paused) {
@@ -1011,4 +1039,29 @@ function alternarMusicaFondo() {
         if (btn) btn.innerText = "🔇 Música: Silenciada";
     }
 }
+
+function cambiarVolumenMusica(valor) {
+    musicaFondo.volume = parseFloat(valor);
+}
+
+function alternarEfectosSonido() {
+    efectosActivados = !efectosActivados;
+    const btn = document.getElementById("btn-efectos-ajustes");
+    if (btn) {
+        btn.innerText = efectosActivados
+            ? "🔔 Efectos de sonido: Activados"
+            : "🔕 Efectos de sonido: Desactivados";
+    }
+}
+
+// Dispara automáticamente el sonido de victoria cuando aparece cualquier alerta de victoria
+const observadorVictoria = new MutationObserver(() => {
+    const alertaJug = document.getElementById("alerta-victoria");
+    const alertaTec = document.getElementById("alerta-victoria-tecnica");
+    if ((alertaJug && alertaJug.style.display === "block") ||
+        (alertaTec && alertaTec.style.display === "block")) {
+        reproducirEfecto(sonidoVictoria);
+    }
+});
+observadorVictoria.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["style"] });
 

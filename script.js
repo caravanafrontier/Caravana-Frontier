@@ -969,7 +969,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
                 cajaSugerencias.appendChild(item);
                       });
-        }):
+        });
            // Seleccionar el primer jugador automáticamente al pulsar Enter
     inputBuscador.addEventListener("keydown", function(e) {
       if (e.key === "Enter") {

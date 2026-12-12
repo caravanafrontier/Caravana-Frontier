@@ -587,7 +587,7 @@ var jugadores = [
        // --- LOS ROJOS (IE3) ---
     { nombre: "Alfonso Íñigo", equipo: "Los Rojos", posicion: "Portero", elemento: "Fuego", foto: "inigo.webp", logoEquipo: "logo_losrojos.webp", logoPosicion: "PR.webp", logoElemento: "Fuego.webp", saga: "IE3", logoSaga: "saga_ie3.webp" },
     { nombre: "José Costa", equipo: "Los Rojos", posicion: "Defensa", elemento: "Aire", foto: "costa.webp", logoEquipo: "logo_losrojos.webp", logoPosicion: "DF.webp", logoElemento: "Aire.webp", saga: "IE3", logoSaga: "saga_ie3.webp" },
-    { nombre: "José López", equipo: "Los Rojos", posicion: "Defensa", elemento: "Bosque", foto: "lopez.webp", logoEquipo: "logo_losrojos.webp", logoPosicion: "DF.webp", logoElemento: "Bosque.webp", saga: "IE3", logoSaga: "saga_ie3.webp" },
+     { nombre: "José López", equipo: "Los Rojos", posicion: "Defensa", elemento: "Bosque", foto: "joselopez.webp", logoEquipo: "logo_losrojos.webp", logoPosicion: "DF.webp", logoElemento: "Bosque.webp", saga: "IE3", logoSaga: "saga_ie3.webp" },
     { nombre: "Antonio Garrido", equipo: "Los Rojos", posicion: "Defensa", elemento: "Montaña", foto: "garrido.webp", logoEquipo: "logo_losrojos.webp", logoPosicion: "DF.webp", logoElemento: "Montaña.webp", saga: "IE3", logoSaga: "saga_ie3.webp" },
     { nombre: "Víctor García", equipo: "Los Rojos", posicion: "Defensa", elemento: "Montaña", foto: "garcia.webp", logoEquipo: "logo_losrojos.webp", logoPosicion: "DF.webp", logoElemento: "Montaña.webp", saga: "IE3", logoSaga: "saga_ie3.webp" },
     { nombre: "Joan Rodríguez", equipo: "Los Rojos", posicion: "Centrocampista", elemento: "Bosque", foto: "rodriguez.webp", logoEquipo: "logo_losrojos.webp", logoPosicion: "MD.webp", logoElemento: "Bosque.webp", saga: "IE3", logoSaga: "saga_ie3.webp" },

@@ -982,35 +982,14 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 });
-// --- MÚSICA DE FONDO ---
+// --- MÚSICA DE FONDO (CONECTADA A AJUSTES) ---
 const musicaFondo = new Audio("1-03. Raimon High School.mp3");
 musicaFondo.loop = true;
-musicaFondo.volume = 0.3; // Volumen suave (30%)
+musicaFondo.volume = 0.3;
 
 let musicaActivada = true;
 let musicaIniciada = false;
 
-// Crea el botón flotante de sonido arriba a la derecha
-const btnMusica = document.createElement("button");
-btnMusica.id = "btn-musica-fondo";
-btnMusica.innerText = "🔊 Música";
-Object.assign(btnMusica.style, {
-    position: "fixed",
-    top: "15px",
-    right: "15px",
-    zIndex: "9999",
-    padding: "8px 14px",
-    borderRadius: "20px",
-    border: "2px solid #f39c12",
-    backgroundColor: "#1a2536",
-    color: "#ffffff",
-    fontWeight: "bold",
-    cursor: "pointer",
-    boxShadow: "0 2px 8px rgba(0,0,0,0.4)"
-});
-document.body.appendChild(btnMusica);
-
-// Arranca la música automáticamente al hacer el primer clic en la web
 document.addEventListener("click", () => {
     if (!musicaIniciada && musicaActivada) {
         musicaFondo.play().then(() => {
@@ -1019,18 +998,17 @@ document.addEventListener("click", () => {
     }
 });
 
-// Botón para silenciar o volver a poner la música
-btnMusica.addEventListener("click", (e) => {
-    e.stopPropagation();
+function alternarMusicaFondo() {
+    const btn = document.getElementById("btn-musica-ajustes");
     if (musicaFondo.paused) {
         musicaActivada = true;
         musicaFondo.play();
         musicaIniciada = true;
-        btnMusica.innerText = "🔊 Música";
+        if (btn) btn.innerText = "🔊 Música: Activada";
     } else {
         musicaActivada = false;
         musicaFondo.pause();
-        btnMusica.innerText = "🔇 Silenciado";
+        if (btn) btn.innerText = "🔇 Música: Silenciada";
     }
-});
+}
 

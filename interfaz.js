@@ -667,6 +667,24 @@ const aliasJugadores = {
     "connor murray": ["kormer"], "kormer": ["connor murray"],
     "katie brown": ["kiwill"], "kiwill": ["katie brown"],
     "ashton malone": ["ark"], "ark": ["ashton malone"]
+        // --- BIG WAVES (IE3) ---
+    "gene whalon": ["whale"], "whale": ["gene whalon"],
+    "david waterman": ["water"], "water": ["david waterman"],
+    "sonny shore": ["beaches"], "beaches": ["sonny shore"],
+    "kjell snapper": ["turtle"], "turtle": ["kjell snapper"],
+    "ken crackham": ["kraken"], "kraken": ["ken crackham"],
+    "shawn princeton": ["prawn"], "prawn": ["shawn princeton"],
+    "matt fischer": ["fisher"], "fisher": ["matt fischer"],
+    "hank tennyson": ["hang-ten", "hang ten"], "hang-ten": ["hank tennyson"], "hang ten": ["hank tennyson"],
+    "dolph hensen": ["dolphin"], "dolphin": ["dolph hensen"],
+    "hamilton reith": ["reef"], "reef": ["hamilton reith"],
+    "joe dawes": ["jaws"], "jaws": ["joe dawes"],
+    "quincy horace": ["c-horse", "c horse"], "c-horse": ["quincy horace"], "c horse": ["quincy horace"],
+    "holly summers": ["summers"], "summers": ["holly summers"],
+    "derek rabson": ["k-rab", "k rab"], "k-rab": ["derek rabson"], "k rab": ["derek rabson"],
+    "barack daniels": ["barracuda"], "barracuda": ["barack daniels"],
+    "bruce marlin": ["marlin"], "marlin": ["bruce marlin"],
+
 
 
 };

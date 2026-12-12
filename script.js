@@ -969,7 +969,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
                 cajaSugerencias.appendChild(item);
                       });
-        });
+        }):
            // Seleccionar el primer jugador automáticamente al pulsar Enter
     inputBuscador.addEventListener("keydown", function(e) {
       if (e.key === "Enter") {
@@ -980,7 +980,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
     });
-  }
+  
 // --- SISTEMA DE MÚSICA Y EFECTOS DE SONIDO ---
 const musicaFondo = new Audio("asproductionmusic-soft-piano-509448.mp3");
 musicaFondo.loop = true;

@@ -684,7 +684,19 @@ const aliasJugadores = {
     "derek rabson": ["k-rab", "k rab"], "k-rab": ["derek rabson"], "k rab": ["derek rabson"],
     "barack daniels": ["barracuda"], "barracuda": ["barack daniels"],
     "bruce marlin": ["marlin"], "marlin": ["bruce marlin"],
-    "jonny gascoigne": ["gazzer"], "gazzer": ["jonny gascoigne"]
+    "jonny gascoigne": ["gazzer"], "gazzer": ["jonny gascoigne"],
+        // --- OS REIS & LITTLE GIANTS (IE3) ---
+    "monstro ximenes": ["monstro"], "monstro": ["monstro ximenes"],
+    "formiga clemens": ["formiga"], "formiga": ["formiga clemens"],
+    "presa passos": ["presa"], "presa": ["presa passos"],
+    "bolboreta barboza": ["bolboreta"], "bolboreta": ["bolboreta barboza"],
+    "coruja cerezo": ["coruja"], "coruja": ["coruja cerezo"],
+    "gato carvalho": ["gato"], "gato": ["gato carvalho"],
+    "tigre mendes": ["tigre"], "tigre": ["tigre mendes"],
+    "grillo santos": ["grillo"], "grillo": ["grillo santos"],
+    "maximino cruz": ["maxi"], "maxi": ["maximino cruz"],
+    "drago hill": ["drago"], "drago": ["drago hill"]
+
 
 };
 

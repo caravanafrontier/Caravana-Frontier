@@ -717,36 +717,37 @@ let diaSeleccionado = null;
 let diasCompletados = JSON.parse(localStorage.getItem("caravanaDiasCompletados")) || [];
 let historialPorDia = JSON.parse(localStorage.getItem("caravanaHistorialDias")) || {};
 const JUGADORES_POR_NIVEL = {
+    const JUGADORES_POR_NIVEL = {
     1: "Jordan Greenway",
-    2: "",               // Reservado GO
-    3: "",               // Reservado Chrono Stones
+    2: "",                      // Reservado GO
+    3: "",                      // Reservado Chrono Stones
     4: "Hector Helio",
     5: "Nathan Swift",
-    6: "",               // Reservado Galaxy
+    6: "Kevin Dragonfly",
     7: "Claude Beacons",
-    8: "",               // Reservado GO
+    8: "",                      // Reservado GO
     9: "Byron Love",
     10: "Mark Evans",
-    11: "",              // Reservado Chrono Stones
-    12: "",              // Reservado Galaxy
+    11: "",                     // Reservado Chrono Stones
+    12: "Jack Wallside",
     13: "Caleb Stonewall",
     14: "Shawn Froste",
-    15: "",              // Reservado GO
+    15: "",                     // Reservado GO
     16: "Erik Eagle",
-    17: "",              // Reservado Chrono Stones
+    17: "",                     // Reservado Chrono Stones
     18: "Xavier Foster",
-    19: "",              // Reservado Galaxy
+    19: "Hurley Kane",
     20: "David Samford",
-    21: "",              // Reservado GO
+    21: "",                     // Reservado GO
     22: "Gazelle",
     23: "Axel Blaze",
-    24: "",              // Reservado Chrono Stones
-    25: "",              // Reservado Galaxy
+    24: "",                     // Reservado Chrono Stones
+    25: "Joseph King",
     26: "Paolo Bianchi",
-    27: "",              // Reservado GO
+    27: "",                     // Reservado GO
     28: "Jude Sharp",
-    29: "",              // Reservado Chrono Stones
-    30: ""               // Reservado Galaxy
+    29: "",                     // Reservado Chrono Stones
+    30: "Austin Hobbes"
 };
 function inicializarCalendarioDias() {
     const grid = document.getElementById("grid-dias-calendario");

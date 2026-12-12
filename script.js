@@ -1055,16 +1055,27 @@ function alternarEfectosSonido() {
     }
 }
 
-// Dispara automáticamente el sonido de victoria cuando aparece cualquier alerta de victoria
+// Dispara el sonido de victoria UNA SOLA VEZ al ganar (y corta el de clic)
+let victoriaYaSonada = false;
+
 const observadorVictoria = new MutationObserver(() => {
     const alertaJug = document.getElementById("alerta-victoria");
     const alertaTec = document.getElementById("alerta-victoria-tecnica");
-    if ((alertaJug && alertaJug.style.display === "block") ||
-        (alertaTec && alertaTec.style.display === "block")) {
+    const hayVictoriaVisible =
+        (alertaJug && alertaJug.style.display === "block") ||
+        (alertaTec && alertaTec.style.display === "block");
+
+    if (hayVictoriaVisible && !victoriaYaSonada) {
+        victoriaYaSonada = true;
+        sonidoPulsar.pause();
+        sonidoPulsar.currentTime = 0;
         reproducirEfecto(sonidoVictoria);
+    } else if (!hayVictoriaVisible) {
+        victoriaYaSonada = false;
     }
 });
 observadorVictoria.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["style"] });
+
 // --- FUNCIÓN DE PANTALLA DE BIENVENIDA ---
 function entrarAlJuego() {
     const pantalla = document.getElementById("pantalla-bienvenida");

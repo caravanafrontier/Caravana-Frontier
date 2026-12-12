@@ -717,7 +717,6 @@ let diaSeleccionado = null;
 let diasCompletados = JSON.parse(localStorage.getItem("caravanaDiasCompletados")) || [];
 let historialPorDia = JSON.parse(localStorage.getItem("caravanaHistorialDias")) || {};
 const JUGADORES_POR_NIVEL = {
-    const JUGADORES_POR_NIVEL = {
     1: "Jordan Greenway",
     2: "",                      // Reservado GO
     3: "",                      // Reservado Chrono Stones

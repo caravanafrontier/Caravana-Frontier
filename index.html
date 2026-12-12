@@ -283,16 +283,29 @@
         <h2 style="color: #4cc9f0; margin-top: 0; margin-bottom: 20px;">⚙️ Ajustes</h2>
 
         <div style="display: flex; flex-direction: column; gap: 14px; margin-bottom: 20px;">
-            <button id="btn-musica-ajustes" onclick="alternarMusicaFondo()" style="width: 100%; padding: 12px; border-radius: 10px; border: 2px solid #f39c12; background: #1e293b; color: #ffffff; font-size: 16px; font-weight: bold; cursor: pointer;">
-                🔊 Música: Activada
+            <!-- Control de Música + Barra de Volumen -->
+            <div style="background: #1e293b; border: 2px solid #f39c12; border-radius: 10px; padding: 12px;">
+                <button id="btn-musica-ajustes" onclick="alternarMusicaFondo()" style="width: 100%; padding: 8px; border-radius: 8px; border: none; background: transparent; color: #ffffff; font-size: 16px; font-weight: bold; cursor: pointer;">
+                    🔊 Música: Activada
+                </button>
+                <div style="display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 0 6px;">
+                    <span style="font-size: 12px; color: #cbd5e1;">Volumen:</span>
+                    <input type="range" id="slider-volumen-musica" min="0" max="1" step="0.05" value="0.3" oninput="cambiarVolumenMusica(this.value)" style="width: 100%; cursor: pointer; accent-color: #f39c12;">
+                </div>
+            </div>
+
+            <!-- Interruptor de Efectos de Sonido (sin volumen) -->
+            <button id="btn-efectos-ajustes" onclick="alternarEfectosSonido()" style="width: 100%; padding: 12px; border-radius: 10px; border: 2px solid #4cc9f0; background: #1e293b; color: #ffffff; font-size: 16px; font-weight: bold; cursor: pointer;">
+                🔔 Efectos de sonido: Activados
             </button>
 
+            <!-- Botón de Anuncios dentro de Ajustes -->
             <button onclick="document.getElementById('modal-ajustes').style.display='none'; document.getElementById('modal-anuncios').style.display='flex';" style="width: 100%; padding: 12px; border-radius: 10px; border: none; background: linear-gradient(180deg, #ff9e00 0%, #dd6b20 100%); color: #ffffff; font-size: 16px; font-weight: bold; cursor: pointer;">
                 📢 Tablón de Anuncios
             </button>
         </div>
 
-        <button onclick="document.getElementById('modal-ajustes').style.display='none'" style="padding: 8px 20px; border-radius: 8px; border: 1px solid #64748b; background: transparent; color: #cbd5e1; cursor: pointer;">
+        <button class="btn-salir-audio" onclick="document.getElementById('modal-ajustes').style.display='none'" style="padding: 8px 20px; border-radius: 8px; border: 1px solid #64748b; background: transparent; color: #cbd5e1; cursor: pointer;">
             Cerrar
         </button>
     </div>

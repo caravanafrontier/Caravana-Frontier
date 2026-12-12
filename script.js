@@ -980,7 +980,9 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
     });
-  
+      }
+});
+
 // --- SISTEMA DE MÚSICA Y EFECTOS DE SONIDO ---
 const musicaFondo = new Audio("asproductionmusic-soft-piano-509448.mp3");
 musicaFondo.loop = true;

@@ -175,8 +175,7 @@ function exportarAlineacion() {
 // ------------------------------------------------------------------
 // MODO 4: ¿QUIÉN ES MEJOR? (DUELOS IE 1 Y 2 - SIN REPETICIONES)
 // ------------------------------------------------------------------
-const duelosPersonalizados = [
-    const duelosPersonalizados = [
+
  const duelosPersonalizados = [
     { jugador1: "Byron Love", p1: 47, jugador2: "Jude Sharp", p2: 53 },
     { jugador1: "Mark Evans", p1: 81, jugador2: "Thomas Feldt", p2: 19 },

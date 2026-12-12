@@ -1065,4 +1065,22 @@ const observadorVictoria = new MutationObserver(() => {
     }
 });
 observadorVictoria.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["style"] });
+// --- FUNCIÓN DE PANTALLA DE BIENVENIDA ---
+function entrarAlJuego() {
+    const pantalla = document.getElementById("pantalla-bienvenida");
+    if (!pantalla) return;
+
+    reproducirEfecto(sonidoPulsar);
+
+    if (musicaActivada && !musicaIniciada) {
+        musicaFondo.play().then(() => {
+            musicaIniciada = true;
+        }).catch(() => {});
+    }
+
+    pantalla.style.opacity = "0";
+    setTimeout(() => {
+        pantalla.style.display = "none";
+    }, 400);
+}
 

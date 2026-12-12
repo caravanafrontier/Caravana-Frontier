@@ -151,25 +151,136 @@ function activarBuscadoresCampo() {
     });
 }
 
-function exportarAlineacion() {
-    const nombreEquipo = document.getElementById("input-nombre-equipo").value || "Mi Equipo Ideal";
+async function exportarAlineacion() {
+    const nombreEquipo = (document.getElementById("input-nombre-equipo").value || "MI EQUIPO IDEAL").toUpperCase();
     const entrenadorSelect = document.getElementById("select-entrenador").value;
-    const entrenadorNombre = entrenadoresData[entrenadorSelect] ? entrenadoresData[entrenadorSelect].nombre : "Seymour Hillman";
+    const entrenadorInfo = entrenadoresData[entrenadorSelect] || entrenadoresData.hillman;
     const formacionTexto = document.getElementById("select-alineacion").options[document.getElementById("select-alineacion").selectedIndex].text;
 
-    let mensaje = `🏆 ${nombreEquipo.toUpperCase()} 🏆\n`;
-    mensaje += `👔 Entrenador: ${entrenadorNombre}\n`;
-    mensaje += `📐 Táctica: ${formacionTexto}\n\n`;
+    const canvas = document.createElement("canvas");
+    canvas.width = 800;
+    canvas.height = 1050;
+    const ctx = canvas.getContext("2d");
 
-    const inputs = document.querySelectorAll(".busc-campo");
-    mensaje += `⚽ JUGADORES ELEGIDOS:\n`;
-    inputs.forEach(inp => {
-        if (inp.value) {
-            mensaje += `  - ${inp.value}\n`;
-        }
+    // 1. Fondo y cabecera
+    ctx.fillStyle = "#0b132b";
+    ctx.fillRect(0, 0, 800, 1050);
+
+    ctx.fillStyle = "#1c2541";
+    ctx.fillRect(25, 20, 750, 95);
+    ctx.strokeStyle = "#ffb703";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(25, 20, 750, 95);
+
+    ctx.fillStyle = "#ffb703";
+    ctx.font = "bold 26px Arial";
+    ctx.textAlign = "left";
+    ctx.fillText(`🏆 ${nombreEquipo}`, 45, 62);
+
+    ctx.fillStyle = "#cbd5e1";
+    ctx.font = "16px Arial";
+    ctx.fillText(`📐 ${formacionTexto}   |   👔 ${entrenadorInfo.nombre}`, 45, 94);
+
+    // 2. Césped y líneas del campo
+    const campoX = 40, campoY = 135, campoW = 720, campoH = 885;
+    for (let i = 0; i < 10; i++) {
+        ctx.fillStyle = i % 2 === 0 ? "#1b7a3d" : "#166534";
+        ctx.fillRect(campoX, campoY + i * (campoH / 10), campoW, campoH / 10);
+    }
+
+    ctx.strokeStyle = "rgba(255,255,255,0.85)";
+    ctx.lineWidth = 4;
+    ctx.strokeRect(campoX, campoY, campoW, campoH);
+
+    // Línea de medio campo y círculo central
+    ctx.beginPath();
+    ctx.moveTo(campoX, campoY + campoH / 2);
+    ctx.lineTo(campoX + campoW, campoY + campoH / 2);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(campoX + campoW / 2, campoY + campoH / 2, 75, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Áreas superior e inferior
+    ctx.strokeRect(campoX + campoW / 2 - 140, campoY, 280, 95);
+    ctx.strokeRect(campoX + campoW / 2 - 140, campoY + campoH - 95, 280, 95);
+
+    // 3. Cargar y dibujar los 11 jugadores por filas
+    const cargarImagen = (src) => new Promise((resolve) => {
+        if (!src) return resolve(null);
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
     });
 
-    alert(mensaje);
+    const filas = [
+        { id: "contenedor-delanteros", y: 245 },
+        { id: "contenedor-mediocampistas", y: 455 },
+        { id: "contenedor-defensas", y: 675 },
+        { id: "contenedor-portero", y: 895 }
+    ];
+
+    for (const fila of filas) {
+        const cont = document.getElementById(fila.id);
+        if (!cont) continue;
+        const slots = cont.querySelectorAll(".slot-jugador");
+        const total = slots.length;
+
+        for (let idx = 0; idx < total; idx++) {
+            const slot = slots[idx];
+            const nombre = slot.querySelector(".busc-campo").value.trim();
+            const imgTag = slot.querySelector(".vista-foto-slot img");
+            const src = imgTag ? imgTag.getAttribute("src") : "";
+
+            const x = campoX + ((idx + 1) * campoW) / (total + 1);
+            const y = fila.y;
+
+            // Círculo de carta
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(x, y, 44, 0, Math.PI * 2);
+            ctx.fillStyle = "#0b132b";
+            ctx.fill();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = "#ffb703";
+            ctx.stroke();
+            ctx.clip();
+
+            const img = await cargarImagen(src);
+            if (img) {
+                ctx.drawImage(img, x - 44, y - 44, 88, 88);
+            } else {
+                ctx.fillStyle = "#ffb703";
+                ctx.font = "bold 30px Arial";
+                ctx.textAlign = "center";
+                ctx.fillText("?", x, y + 10);
+            }
+            ctx.restore();
+
+            // Etiqueta con el nombre debajo
+            if (nombre) {
+                ctx.fillStyle = "rgba(11,19,43,0.92)";
+                ctx.fillRect(x - 68, y + 50, 136, 24);
+                ctx.strokeStyle = "#ffb703";
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(x - 68, y + 50, 136, 24);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 12px Arial";
+                ctx.textAlign = "center";
+                ctx.fillText(nombre.slice(0, 18), x, y + 66);
+            }
+        }
+    }
+
+    // 4. Descargar PNG automáticamente
+    const enlace = document.createElement("a");
+    enlace.download = `${nombreEquipo.toLowerCase().replace(/\s+/g, "-")}.png`;
+    enlace.href = canvas.toDataURL("image/png");
+    enlace.click();
 }
 
 // ------------------------------------------------------------------

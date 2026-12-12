@@ -713,23 +713,150 @@ const aliasJugadores = {
     "bandy horsman": ["cebra"], "cebra": ["bandy horsman"],
     "ali caiman": ["caiman", "caimán"], "caiman": ["ali caiman"], "caimán": ["ali caiman"],
     "chris ellis": ["mariposa"], "mariposa": ["chris ellis"]
+    // =========================================================
+    // 1. RED MATADOR / LOS ROJOS (ESPAÑA) — CAMBIAN TODOS
+    // =========================================================
+    "fermin sanchez": ["alfonso inigo", "inigo"],
+    "jose costa": ["costa"],
+    "rafael lopez": ["jose lopez"],
+    "antonio galius": ["antonio garrido", "garrido"],
+    "querardo naval": ["queraldo naval", "victor garcia", "garcia"],
+    "joan nadal": ["joan rodriguez", "rodriguez"],
+    "igor freire": ["igor ferreira", "ferreira"],
+    "mikel pereiro": ["miguel pereira", "pereira"],
+    "pedro moreno": ["borja costa", "borja"],
+    "samuel mayo": ["mateo bonachea", "bonachea"],
+    "davi peroqui": ["davi peroque", "miguel jimenez", "jimenez"],
+    "juan zubeldia": ["juan espindola", "espindola"],
+    "isaac cesar": ["cesar"],
+    "laudelino sastre": ["laudelino castor", "castor"],
+    "carlos arroyo": ["arroyo"],
+    "federico rubiera": ["rubiera"],
+
+    // =========================================================
+    // 2. THE EMPIRE / LOS EMPERADORES (ARGENTINA)
+    // =========================================================
+    "jorge ortega": ["nacho ortega", "ortega"],
+    "teres tolue": ["teles torrue", "thiago torres", "thiago"],
+    "julio acosto": ["julio acosta", "felipe palacios", "palacios"],
+    "gordo diaz": ["miquel ros", "ros"],
+    "esteban carlos": ["estaban carlos", "enrique caroso", "caroso"],
+    "pablo castillo": ["roberto torinni", "torinni"],
+    "roberto torres": ["pablo castiglione", "castiglione"],
+    "leone batigo": ["leone balone", "balone"],
+    "diego ore": ["diego oro", "oro"],
+    "herman samuel": ["german samuel"],
+
+    // =========================================================
+    // 3. KNIGHTS OF QUEEN (INGLATERRA)
+    // =========================================================
+    "edgar valtinas": ["edgar partinus", "partinus"],
+    "philip owen": ["philip arwen", "arwen"],
+    "freddie mcqueen": ["freddy mcqueen", "mcqueen"],
+    "johnny gascoigne": ["jonny gascoigne", "gazzer"],
+    "lance rotten": ["lance ralton", "ralton"],
+    "peter cole": ["peter coole", "coole"],
+    "gary links": ["gary mane", "mane"],
+
+    // =========================================================
+    // 4. ORPHEUS / ORFEO (ITALIA)
+    // =========================================================
+    "ottorino nobili": ["otto nobili", "nobili"],
+    "anton gattsuso": ["anton graziuso", "graziuso"],
+    "giorgio giannini": ["giacomo yani", "yani"],
+    "dante diavlo": ["dante diavolo", "diavolo"],
+    "fidio aldena": ["paolo bianchi", "bianchi"],
+    "daniele sanctis": ["daniele santini", "santini"],
+    "enrico olivier": ["enrico oliviero", "enrico oconti", "oconti"],
+    "giuseppe cannavaro": ["giuseppe carnivale", "carnivale"],
+    "vento gagliano": ["vento galliano", "galliano"],
+
+    // =========================================================
+    // 5. UNICORN (EE. UU.), THE KINGDOM (BRASIL) Y LITTLE GIGANTS
+    // =========================================================
+    "norbert poindexter": ["dexter"],
+    "mark krueger": ["mark kruger", "krueger"],
+    "dylan keats": ["dylan keith", "keats"],
+    "bolboreta barboza": ["borboleta barboza", "barboza"],
+    "falcao da silva": ["falcao"],
+    "maximino cruz": ["maxi cruz", "maxi"],
+    "hector helio": ["rococo", "rococo ulpa"],
+
+    // =========================================================
+    // 6. BIG WAVES (AUSTRALIA), DESERT LION (CATAR) Y FIRE DRAGON (COREA)
+    // =========================================================
+    "gene whalon": ["whale"],
+    "david waterman": ["water"],
+    "sonny shore": ["beaches"],
+    "kjell snapper": ["turtle"],
+    "ken crackham": ["kraken"],
+    "shawn princeton": ["prawn"],
+    "matt fischer": ["fisher"],
+    "hank tennyson": ["hang-ten", "hang ten"],
+    "dolph hensen": ["dolphin"],
+    "hamilton reith": ["reef"],
+    "joe dawes": ["jaws"],
+    "quincy horace": ["c-horse", "c horse"],
+    "holly summers": ["summers"],
+    "derek rabson": ["k-rab", "k rab"],
+    "barack daniels": ["barracuda"],
+    "bruce marlin": ["marlin"],
+    "bilal kalil": ["kalil"],
+    "nasir mustafa": ["mustafa"],
+    "jamila wali": ["wali"],
+    "sulayk sulaiman": ["sulaiman"],
+    "zack abdulla": ["abdulla"],
+    "changsu choi": ["choi"],
+    "byron love": ["aphrodite"],
+    "claude beacons": ["torch"],
+    "bryce whitingale": ["gazelle"],
+
+    // =========================================================
+    // 7. DARK TEAM (DEVIL ARMY Z) Y SKY TEAM (APÓSTOLES DEL CIELO)
+    // =========================================================
+    "bael": ["rubu", "rubú"],
+    "behemoth": ["hebimos"],
+    "belial": ["belal"],
+    "arachne": ["arakune", "arakuné"],
+    "jezebeth": ["borba"],
+    "thanatos": ["zanos"],
+    "anorel": ["enolel"],
+    "lephiel": ["elfel"],
+    "wenel": ["uinel"],
+    "nuel": ["enuel"],
+    "ientel": ["aiel"],
+    "gaiel": ["gyuel"],
+    "sael": ["sanctus"]
 
 
 };
 
+function limpiarTextoBusqueda(str) {
+    return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+}
+
 function coincideConAlias(nombreJugador, textoBuscado) {
-    const nom = nombreJugador.toLowerCase();
-    const txt = textoBuscado.toLowerCase().trim();
+    const nom = limpiarTextoBusqueda(nombreJugador);
+    const txt = limpiarTextoBusqueda(textoBuscado);
     if (!txt) return false;
     if (nom.includes(txt)) return true;
 
     for (const [clave, listaAlias] of Object.entries(aliasJugadores)) {
-        if (nom.includes(clave.trim())) {
-            if (listaAlias.some(alias => alias.includes(txt) || txt.includes(alias))) {
-                return true;
-            }
+        const grupoCompleto = [
+            limpiarTextoBusqueda(clave),
+            ...listaAlias.map(a => limpiarTextoBusqueda(a))
+        ];
+
+        const perteneceAlGrupo = grupoCompleto.some(item => nom === item || nom.includes(item));
+        if (perteneceAlGrupo && grupoCompleto.some(item => item.includes(txt))) {
+            return true;
         }
     }
     return false;
 }
+
 

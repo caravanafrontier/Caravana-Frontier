@@ -695,7 +695,24 @@ const aliasJugadores = {
     "tigre mendes": ["tigre"], "tigre": ["tigre mendes"],
     "grillo santos": ["grillo"], "grillo": ["grillo santos"],
     "maximino cruz": ["maxi"], "maxi": ["maximino cruz"],
-    "drago hill": ["drago"], "drago": ["drago hill"]
+    "drago hill": ["drago"], "drago": ["drago hill"],
+    // --- UNICORN & EQUIPO DE GARSHIELD (IE3) ---
+    "norbert poindexter": ["dexter"], "dexter": ["norbert poindexter"],
+    "cyril fox": ["zorro"], "zorro": ["cyril fox"],
+    "jacques allemand": ["chacal"], "chacal": ["jacques allemand"],
+    "buddy plains": ["bufalo", "búfalo"], "bufalo": ["buddy plains"], "búfalo": ["buddy plains"],
+    "dean goddard": ["dingo"], "dingo": ["dean goddard"],
+    "cecil crowley": ["buho", "búho"], "buho": ["cecil crowley"], "búho": ["cecil crowley"],
+    "seth hedges": ["erizo"], "erizo": ["seth hedges"],
+    "niccolò mantegna": ["mantis"], "niccolo mantegna": ["mantis"], "mantis": ["niccolò mantegna"],
+    "damien crawford": ["cuervo"], "cuervo": ["damien crawford"],
+    "avinash chowdhury": ["coyote"], "coyote": ["avinash chowdhury"],
+    "sedgley scofield": ["escorpion", "escorpión"], "escorpion": ["sedgley scofield"], "escorpión": ["sedgley scofield"],
+    "grizzler bruin": ["oso"], "oso": ["grizzler bruin"],
+    "ian c. wincy": ["arana", "araña"], "arana": ["ian c. wincy"], "araña": ["ian c. wincy"],
+    "bandy horsman": ["cebra"], "cebra": ["bandy horsman"],
+    "ali caiman": ["caiman", "caimán"], "caiman": ["ali caiman"], "caimán": ["ali caiman"],
+    "chris ellis": ["mariposa"], "mariposa": ["chris ellis"]
 
 
 };

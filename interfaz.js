@@ -666,7 +666,7 @@ const aliasJugadores = {
     "hunt mercer": ["hauser"], "hauser": ["hunt mercer"],
     "connor murray": ["kormer"], "kormer": ["connor murray"],
     "katie brown": ["kiwill"], "kiwill": ["katie brown"],
-    "ashton malone": ["ark"], "ark": ["ashton malone"]
+    "ashton malone": ["ark"], "ark": ["ashton malone"],
         // --- BIG WAVES (IE3) ---
     "gene whalon": ["whale"], "whale": ["gene whalon"],
     "david waterman": ["water"], "water": ["david waterman"],
@@ -684,8 +684,7 @@ const aliasJugadores = {
     "derek rabson": ["k-rab", "k rab"], "k-rab": ["derek rabson"], "k rab": ["derek rabson"],
     "barack daniels": ["barracuda"], "barracuda": ["barack daniels"],
     "bruce marlin": ["marlin"], "marlin": ["bruce marlin"],
-
-
+    "jonny gascoigne": ["gazzer"], "gazzer": ["jonny gascoigne"]
 
 };
 

@@ -984,14 +984,13 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // --- SISTEMA DE MÚSICA Y EFECTOS DE SONIDO ---
-const musicaFondo = new Audio("asproductionmusic-soft-piano-509448.mp3");
+const musicaFondo = new Audio("asproductionmusic-soft-piano-589448.mp3");
 musicaFondo.loop = true;
 musicaFondo.volume = 0.3;
 
 const sonidoVictoria = new Audio("universfield-video-game-bonus-323603.mp3");
 const sonidoSalir = new Audio("freesound_gamestudio-click-2-384920.mp3");
-const sonidoPulsar = new Audio("u_2fbuacv0zn select sound 121244.mp3");
-
+const sonidoPulsar = new Audio("u_2fbuacv0zn%20select%20sound%20121244.mp3");
 let musicaActivada = true;
 let musicaIniciada = false;
 let efectosActivados = true;

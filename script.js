@@ -1220,8 +1220,7 @@ function entrarAlJuego() {
     const pantalla = document.getElementById("pantalla-bienvenida");
     if (!pantalla) return;
 
-    reproducirEfecto(sonidoPulsar);
-
+   
     if (musicaActivada && !musicaIniciada && typeof listaCancionesFondo !== "undefined") {
         indiceCancionActual = Math.floor(Math.random() * listaCancionesFondo.length);
         musicaFondo.src = listaCancionesFondo[indiceCancionActual];

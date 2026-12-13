@@ -717,7 +717,7 @@ const aliasJugadores = {
     "ian c. wincy": ["arana", "araña"], "arana": ["ian c. wincy"], "araña": ["ian c. wincy"],
     "bandy horsman": ["cebra"], "cebra": ["bandy horsman"],
     "ali caiman": ["caiman", "caimán"], "caiman": ["ali caiman"], "caimán": ["ali caiman"],
-    "chris ellis": ["mariposa"], "mariposa": ["chris ellis"]
+    "chris ellis": ["mariposa"], "mariposa": ["chris ellis"],
     // =========================================================
     // 1. RED MATADOR / LOS ROJOS (ESPAÑA) — CAMBIAN TODOS
     // =========================================================

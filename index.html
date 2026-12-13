@@ -542,6 +542,12 @@
         <h3 style="margin: 0 0 10px 0; font-size: 15px; color: #ffb703;"> 🏆 Fondos Personalizados (Por logros de dificultad)</h3>
         <div id="grid-fondos-perfil" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px;"></div>
     </div>
+            <!-- SECCIÓN 3: MARCOS DE AVATAR -->
+        <div style="margin-top: 18px;">
+            <h3 style="margin: 0 0 10px 0; font-size: 15px; color: #ff6b6b;">🖼️ Marcos de Avatar</h3>
+            <div id="grid-marcos-perfil" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 12px;"></div>
+        </div>
+
 </div>
 <!-- VENTANA MODAL DEL BUSCADOR DE ENTRENADORES -->
 <div id="modal-buscador-perfiles" onclick="if(event.target === this) cerrarBuscadorPerfiles()" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 19, 43, 0.9); z-index: 3500; justify-content: center; align-items: center; padding: 15px;">
@@ -630,7 +636,7 @@
 
 
 
-  // CONFIGURACIÓN DE FONDOS POR LOGROS POR DIFICULTAD
+ // CONFIGURACIÓN DE FONDOS Y MARCOS POR LOGROS
 const FONDOS_LOGROS = [
     { id: "default", nombre: "Caravana Clásico", modo: "libre", req: 0, textoReq: "Desbloqueado", img: "" },
     { id: "fondo_15", nombre: "Aura Relámpago", modo: "facil", req: 10, textoReq: "10 niveles en Modo Fácil", img: "fondo_15.png" },
@@ -640,13 +646,24 @@ const FONDOS_LOGROS = [
     { id: "fondo_75", nombre: "Mano Celestial", modo: "dificil", req: 10, textoReq: "10 niveles en Modo Difícil (Próximamente)", img: "fondo_75.png" }
 ];
 
+const MARCOS_LOGROS = [
+    { id: "default", nombre: "Marco Raimon", req: 0, borde: "3px solid #ffb703", sombra: "0 0 8px rgba(255, 183, 3, 0.5)" },
+    { id: "marco_duelos_10", nombre: "Marco Juez de Duelos", req: 10, borde: "3px solid #ff2a5f", sombra: "0 0 14px rgba(255, 42, 95, 0.9)" }
+];
+
 function esFondoDesbloqueado(fondoObj, datosPerfil) {
     if (!fondoObj) return false;
     if (fondoObj.modo === "libre") return true;
     if (fondoObj.modo === "facil") return (datosPerfil.nivelesCompletados || []).length >= fondoObj.req;
     if (fondoObj.modo === "medio") return (datosPerfil.nivelesCompletadosMedio || []).length >= fondoObj.req;
-    if (fondoObj.modo === "dificil") return false; // Bloqueado hasta activar Modo Difícil
+    if (fondoObj.modo === "dificil") return false;
     return false;
+}
+
+function esMarcoDesbloqueado(marcoObj, datosPerfil) {
+    if (!marcoObj) return false;
+    if (marcoObj.req === 0) return true;
+    return (datosPerfil.votosDuelos || 0) >= marcoObj.req;
 }
 
 function obtenerDatosPerfil() {
@@ -654,6 +671,8 @@ function obtenerDatosPerfil() {
         apodo: localStorage.getItem("caravana_apodo_fijo") || "",
         avatar: localStorage.getItem("caravana_avatar_actual") || "mark.webp",
         fondo: localStorage.getItem("caravana_fondo_actual") || "default",
+        marco: localStorage.getItem("caravana_marco_actual") || "default",
+        votosDuelos: (JSON.parse(localStorage.getItem("caravana_votos_duelos")) || []).length,
         coleccion: JSON.parse(localStorage.getItem("caravana_coleccion_adivinados")) || [],
         nivelesCompletados: JSON.parse(localStorage.getItem("caravanaDiasCompletados")) || [],
         historialNiveles: JSON.parse(localStorage.getItem("caravanaHistorialDias")) || {},
@@ -674,21 +693,25 @@ function aplicarEsteticaPerfil() {
     document.getElementById("apodo-modal-titulo").innerText = nombreMostrar;
     document.getElementById("resumen-progreso-perfil").innerHTML = `📘 Colección: <b>${p.coleccion.length}</b> jugadores`;
 
-    // Mostrar caja de apodo solo si aún no está fijado
     document.getElementById("caja-fijar-apodo").style.display = p.apodo ? "none" : "block";
 
-    // Aplicar fondo elegido DETRÁS DE LA FOTO DE PERFIL si cumple el requisito del modo
     const fondoObj = FONDOS_LOGROS.find(f => f.id === p.fondo);
     const estiloFondo = (fondoObj && fondoObj.img && esFondoDesbloqueado(fondoObj, p))
         ? `url('${fondoObj.img}') center/cover no-repeat`
         : "#000";
 
+    const marcoObj = MARCOS_LOGROS.find(m => m.id === p.marco);
+    const marcoActivo = (marcoObj && esMarcoDesbloqueado(marcoObj, p)) ? marcoObj : MARCOS_LOGROS[0];
+
     avatarBarra.style.background = estiloFondo;
     avatarModal.style.background = estiloFondo;
-    avatarBarra.style.filter = "drop-shadow(0 0 2px #000) drop-shadow(0 2px 4px rgba(0,0,0,0.9))";
-    avatarModal.style.filter = "drop-shadow(0 0 3px #000) drop-shadow(0 4px 8px rgba(0,0,0,0.9))";
+    avatarBarra.style.border = marcoActivo.borde;
+    avatarModal.style.border = marcoActivo.borde;
+    avatarBarra.style.boxShadow = marcoActivo.sombra;
+    avatarModal.style.boxShadow = marcoActivo.sombra;
+    avatarBarra.style.filter = "drop-shadow(0 0 2px #000)";
+    avatarModal.style.filter = "drop-shadow(0 0 3px #000)";
 }
-
 function abrirModalPerfil() {
     aplicarEsteticaPerfil();
     renderizarAvataresYFondos();
@@ -730,12 +753,21 @@ async function elegirFondoPerfil(idFondo) {
     await guardarProgresoNube();
 }
 
+async function elegirMarcoPerfil(idMarco) {
+    const p = obtenerDatosPerfil();
+    const marcoObj = MARCOS_LOGROS.find(m => m.id === idMarco);
+    if (!marcoObj || !esMarcoDesbloqueado(marcoObj, p)) return;
+    localStorage.setItem("caravana_marco_actual", idMarco);
+    aplicarEsteticaPerfil();
+    renderizarAvataresYFondos();
+    await guardarProgresoNube();
+}
+
 function renderizarAvataresYFondos() {
     const p = obtenerDatosPerfil();
     const gridAvatares = document.getElementById("grid-avatares-perfil");
     const listaImgs = new Set(["mark.webp"]);
 
-    // Buscar imágenes de los jugadores adivinados en la base de datos del juego
     if (typeof jugadores !== "undefined") {
         p.coleccion.forEach(nombre => {
             const j = jugadores.find(x => x.nombre.toLowerCase() === nombre.toLowerCase());
@@ -752,6 +784,7 @@ function renderizarAvataresYFondos() {
         btn.style.cssText = `width: 58px; height: 58px; border-radius: 50%; object-fit: cover; cursor: pointer; background: #000; border: ${activo ? "3px solid #ffb703" : "2px solid rgba(255,255,255,0.2)"}; box-shadow: 0 2px 6px rgba(0,0,0,0.6);`;
         gridAvatares.appendChild(btn);
     });
+
     const gridFondos = document.getElementById("grid-fondos-perfil");
     gridFondos.innerHTML = "";
 
@@ -769,7 +802,7 @@ function renderizarAvataresYFondos() {
                     : (p.nivelesCompletados || []).length;
                 const faltan = Math.max(0, f.req - actual);
                 const nombreModo = f.modo === "medio" ? "Medio" : "Fácil";
-                             textoEstado = faltan === 1
+                textoEstado = faltan === 1
                     ? `Adivina 1 jugador más en ${nombreModo} (${actual}/${f.req})`
                     : `Adivina ${faltan} jugadores más en ${nombreModo} (${actual}/${f.req})`;
             }
@@ -789,7 +822,38 @@ function renderizarAvataresYFondos() {
         `;
         gridFondos.appendChild(card);
     });
+
+    const gridMarcos = document.getElementById("grid-marcos-perfil");
+    if (gridMarcos) {
+        gridMarcos.innerHTML = "";
+        MARCOS_LOGROS.forEach(m => {
+            const desbloqueado = esMarcoDesbloqueado(m, p);
+            const activo = p.marco === m.id;
+            const actual = p.votosDuelos || 0;
+            const faltan = Math.max(0, m.req - actual);
+
+            let textoEstado = activo ? "✅ Equipado" : "Desbloqueado";
+            if (!desbloqueado) {
+                textoEstado = faltan === 1
+                    ? `Vota 1 vez más en ¿Quién es mejor? (${actual}/${m.req})`
+                    : `Vota ${faltan} veces más en ¿Quién es mejor? (${actual}/${m.req})`;
+            }
+
+            const card = document.createElement("div");
+            card.onclick = () => { if (desbloqueado) elegirMarcoPerfil(m.id); };
+            card.style.cssText = `padding: 12px 10px; border-radius: 12px; text-align: center; cursor: ${desbloqueado ? "pointer" : "not-allowed"}; background: ${desbloqueado ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.5)"}; border: ${activo ? "2px solid #ffb703" : "1px solid rgba(255,255,255,0.12)"}; opacity: ${desbloqueado ? "1" : "0.65"};`;
+            card.innerHTML = `
+                <div style="width: 46px; height: 46px; border-radius: 50%; margin: 0 auto 8px auto; background: #0f172a; border: ${m.borde}; box-shadow: ${m.sombra}; display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                    ${desbloqueado ? (activo ? "✅" : "") : "🔒"}
+                </div>
+                <div style="font-size: 12px; font-weight: bold; color: ${desbloqueado ? "#fff" : "#94a3b8"};">${m.nombre}</div>
+                <div style="font-size: 10px; color: ${desbloqueado ? "#80ed99" : "#ff8fa3"}; margin-top: 3px;">${textoEstado}</div>
+            `;
+            gridMarcos.appendChild(card);
+        });
+    }
 }
+
 
 
 async function guardarProgresoNube() {

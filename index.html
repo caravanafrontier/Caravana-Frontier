@@ -708,6 +708,8 @@ function renderizarAvataresYFondos() {
         btn.style.cssText = `width: 58px; height: 58px; border-radius: 50%; object-fit: cover; cursor: pointer; background: #000; border: ${activo ? "3px solid #ffb703" : "2px solid rgba(255,255,255,0.2)"}; box-shadow: 0 2px 6px rgba(0,0,0,0.6);`;
         gridAvatares.appendChild(btn);
     });
+    const gridFondos = document.getElementById("grid-fondos-perfil");
+    gridFondos.innerHTML = "";
 
     FONDOS_LOGROS.forEach(f => {
         const desbloqueado = esFondoDesbloqueado(f, p);

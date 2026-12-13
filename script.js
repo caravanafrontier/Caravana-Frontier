@@ -1221,7 +1221,7 @@ function entrarAlJuego() {
     if (!pantalla) return;
 
    
-    if (musicaActivada && !musicaIniciada && typeof listaCancionesFondo !== "undefined") {
+     if (typeof musicaActivada !== "undefined" && musicaActivada && !musicaIniciada && typeof listaCancionesFondo !== "undefined") {
         indiceCancionActual = Math.floor(Math.random() * listaCancionesFondo.length);
         musicaFondo.src = listaCancionesFondo[indiceCancionActual];
         musicaFondo.load();

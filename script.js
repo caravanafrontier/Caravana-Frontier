@@ -983,14 +983,35 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 });
 
-// --- SISTEMA DE MÚSICA Y EFECTOS DE SONIDO ---
-const musicaFondo = new Audio("asproductionmusic-soft-piano-589448.mp3");
-musicaFondo.loop = true;
+// --- SISTEMA DE MÚSICA ALEATORIA (3 CANCIONES) Y EFECTOS DE SONIDO ---
+const listaCancionesFondo = [
+    "asproductionmusic-soft-piano-589448.mp3",
+    "freesound_community-012453_atmospheric-piano-amp-violin-music-01-58431.mp3",
+    "craciousey-firestick-vinyl-456740.mp3"
+];
+
+let indiceCancionActual = Math.floor(Math.random() * listaCancionesFondo.length);
+const musicaFondo = new Audio(listaCancionesFondo[indiceCancionActual]);
+musicaFondo.loop = false;
 musicaFondo.volume = 0.3;
+
+// Cuando termina una canción, elige automáticamente otra distinta al azar
+musicaFondo.addEventListener("ended", () => {
+    if (!musicaActivada) return;
+    let nuevoIndice;
+    do {
+        nuevoIndice = Math.floor(Math.random() * listaCancionesFondo.length);
+    } while (nuevoIndice === indiceCancionActual && listaCancionesFondo.length > 1);
+
+    indiceCancionActual = nuevoIndice;
+    musicaFondo.src = listaCancionesFondo[indiceCancionActual];
+    musicaFondo.play().catch(() => {});
+});
 
 const sonidoVictoria = new Audio("universfield-video-game-bonus-323603.mp3");
 const sonidoSalir = new Audio("freesound_gamestudio-click-2-384920.mp3");
-const sonidoPulsar = new Audio("u_2fbuaev0zn-select-sound-121244.mp3");
+const sonidoPulsar = new Audio("pulsar.mp3");
+
 let musicaActivada = true;
 let musicaIniciada = false;
 let efectosActivados = true;
@@ -1001,7 +1022,7 @@ function reproducirEfecto(audioObj) {
     audioObj.play().catch(() => {});
 }
 
-// Arranca la música automáticamente al entrar y tocar cualquier parte de la web
+// Arranca la música automáticamente al tocar cualquier parte de la web
 document.addEventListener("click", (e) => {
     if (!musicaIniciada && musicaActivada) {
         musicaFondo.play().then(() => {
@@ -1009,7 +1030,6 @@ document.addEventListener("click", (e) => {
         }).catch(() => {});
     }
 
-    // Detecta si se pulsa un botón para tocar "salir" o "pulsar" sin que se pisen
     const boton = e.target.closest("button, .btn-modo, .btn-dif, .btn-dia, .sugerencia-item");
     if (!boton) return;
 
@@ -1054,6 +1074,7 @@ function alternarEfectosSonido() {
             : "🔕 Efectos de sonido: Desactivados";
     }
 }
+
 
 // Dispara el sonido de victoria UNA SOLA VEZ al ganar (y corta el de clic)
 let victoriaYaSonada = false;

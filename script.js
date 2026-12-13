@@ -1013,7 +1013,7 @@ function dibujarFilaIntento(jugador) {
     listaIntentos.insertBefore(fila, listaIntentos.firstChild);
 
       
-function cambiarDificultad(nivel) {
+window.cambiarDificultad = function(nivel) {
     document.getElementById("btn-facil").classList.remove("activo");
     document.getElementById("btn-medio").classList.remove("activo");
     document.getElementById("btn-imposible").classList.remove("activo");

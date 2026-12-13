@@ -1073,7 +1073,7 @@ musicaFondo.addEventListener("ended", () => {
 
 const sonidoVictoria = new Audio("universfield-video-game-bonus-323603.mp3");
 const sonidoSalir = new Audio("freesound_gamestudio-click-2-384920.mp3");
-const sonidoPulsar = new Audio("pulsar.mp3");
+const sonidoPulsar = new Audio("u_2fbuacv0zn-select-sound-121244.mp3");
 
 let musicaActivada = true;
 let musicaIniciada = false;

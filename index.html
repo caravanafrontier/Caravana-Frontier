@@ -8,7 +8,33 @@
         body { background-color: #0b132b; background-image: linear-gradient(rgba(11, 19, 43, 0.78), rgba(11, 19, 43, 0.88)), url('fondo.webp'); background-size: cover; background-position: center; background-attachment: fixed; color: #ffffff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; padding: 20px; margin: 0; }
         .logo-principal { max-width: 340px; width: 90%; height: auto; margin: 0 auto 10px auto; display: block; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.7)); transition: transform 0.3s ease; }
         .logo-principal:hover { transform: scale(1.03); }
-        
+        @keyframes pulsoMarcoDuelos {
+    0% {
+        box-shadow: 0 0 0 2px #ff2a5f, 0 0 12px #ff2a5f, 0 0 22px #ff9e00, inset 0 0 8px rgba(255, 42, 95, 0.8);
+        border-color: #ff2a5f;
+    }
+    50% {
+        box-shadow: 0 0 0 3px #ffb703, 0 0 18px #ff2a5f, 0 0 30px #ff0055, inset 0 0 12px rgba(255, 183, 3, 0.9);
+        border-color: #ffb703;
+    }
+    100% {
+        box-shadow: 0 0 0 2px #ff2a5f, 0 0 12px #ff2a5f, 0 0 22px #ff9e00, inset 0 0 8px rgba(255, 42, 95, 0.8);
+        border-color: #ff2a5f;
+    }
+}
+
+.marco-estilo-raimon {
+    border: 3px solid #ffb703 !important;
+    box-shadow: 0 0 8px rgba(255, 183, 3, 0.5) !important;
+}
+
+.marco-estilo-duelos {
+    border: 3px dashed #ff2a5f !important;
+    outline: 2px solid #ffb703;
+    outline-offset: 2px;
+    animation: pulsoMarcoDuelos 1.8s infinite ease-in-out !important;
+}
+
              /* MENÚ PRINCIPAL */
         #pantalla-menu { max-width: 850px; margin: 30px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
         .btn-modo { background: rgba(28, 37, 65, 0.9); border: 2px solid #4cc9f0; border-radius: 12px; padding: 15px; cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.5); display: flex; flex-direction: column; align-items: center; color: white; font-family: inherit; }
@@ -648,9 +674,10 @@ const FONDOS_LOGROS = [
 ];
 
 const MARCOS_LOGROS = [
-    { id: "default", nombre: "Marco Raimon", req: 0, borde: "3px solid #ffb703", sombra: "0 0 8px rgba(255, 183, 3, 0.5)" },
-    { id: "marco_duelos_10", nombre: "Marco Juez de Duelos", req: 10, borde: "3px solid #ff2a5f", sombra: "0 0 14px rgba(255, 42, 95, 0.9)" }
+    { id: "default", nombre: "Marco Raimon", req: 0, claseCss: "marco-estilo-raimon", borde: "3px solid #ffb703", sombra: "0 0 8px rgba(255, 183, 3, 0.5)" },
+    { id: "marco_duelos_10", nombre: "Marco Juez de Duelos", req: 10, claseCss: "marco-estilo-duelos", borde: "3px dashed #ff2a5f", sombra: "0 0 16px #ff2a5f" }
 ];
+
 
 function esFondoDesbloqueado(fondoObj, datosPerfil) {
     if (!fondoObj) return false;
@@ -703,13 +730,12 @@ function aplicarEsteticaPerfil() {
 
     const marcoObj = MARCOS_LOGROS.find(m => m.id === p.marco);
     const marcoActivo = (marcoObj && esMarcoDesbloqueado(marcoObj, p)) ? marcoObj : MARCOS_LOGROS[0];
-
-    avatarBarra.style.background = estiloFondo;
+        avatarBarra.style.background = estiloFondo;
     avatarModal.style.background = estiloFondo;
-    avatarBarra.style.border = marcoActivo.borde;
-    avatarModal.style.border = marcoActivo.borde;
-    avatarBarra.style.boxShadow = marcoActivo.sombra;
-    avatarModal.style.boxShadow = marcoActivo.sombra;
+    avatarBarra.classList.remove("marco-estilo-raimon", "marco-estilo-duelos");
+    avatarModal.classList.remove("marco-estilo-raimon", "marco-estilo-duelos");
+    avatarBarra.classList.add(marcoActivo.claseCss);
+    avatarModal.classList.add(marcoActivo.claseCss);
     avatarBarra.style.filter = "drop-shadow(0 0 2px #000)";
     avatarModal.style.filter = "drop-shadow(0 0 3px #000)";
 }
@@ -844,7 +870,7 @@ function renderizarAvataresYFondos() {
             card.onclick = () => { if (desbloqueado) elegirMarcoPerfil(m.id); };
             card.style.cssText = `padding: 12px 10px; border-radius: 12px; text-align: center; cursor: ${desbloqueado ? "pointer" : "not-allowed"}; background: ${desbloqueado ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.5)"}; border: ${activo ? "2px solid #ffb703" : "1px solid rgba(255,255,255,0.12)"}; opacity: ${desbloqueado ? "1" : "0.65"};`;
             card.innerHTML = `
-                <div style="width: 46px; height: 46px; border-radius: 50%; margin: 0 auto 8px auto; background: #0f172a; border: ${m.borde}; box-shadow: ${m.sombra}; display: flex; align-items: center; justify-content: center; font-size: 18px;">
+                     <div class="${m.claseCss}" style="width: 46px; height: 46px; border-radius: 50%; margin: 0 auto 8px auto; background: #0f172a; display: flex; align-items: center; justify-content: center; font-size: 18px;">
                     ${desbloqueado ? (activo ? "✅" : "") : "🔒"}
                 </div>
                 <div style="font-size: 12px; font-weight: bold; color: ${desbloqueado ? "#fff" : "#94a3b8"};">${m.nombre}</div>
@@ -897,6 +923,7 @@ auth.onAuthStateChanged(async (user) => {
 
             localStorage.setItem("caravana_avatar_actual", nube.avatar || "mark.webp");
             localStorage.setItem("caravana_fondo_actual", nube.fondo || "default");
+            localStorage.setItem("caravana_marco_actual", nube.marco || "default");
             localStorage.setItem("caravana_coleccion_adivinados", JSON.stringify(nube.coleccion || []));
             localStorage.setItem("caravanaDiasCompletados", JSON.stringify(nube.nivelesCompletados || []));
             localStorage.setItem("caravanaHistorialDias", JSON.stringify(nube.historialNiveles || {}));
@@ -905,6 +932,7 @@ auth.onAuthStateChanged(async (user) => {
         } else {
             // Cuenta nueva: empezar totalmente desde cero
             localStorage.removeItem("caravana_apodo_fijo");
+            localStorage.setItem("caravana_marco_actual", "default");
             localStorage.setItem("caravana_avatar_actual", "mark.webp");
             localStorage.setItem("caravana_fondo_actual", "default");
             localStorage.setItem("caravana_coleccion_adivinados", "[]");
@@ -995,6 +1023,9 @@ function verFichaPublicaEntrenador(u) {
     const imgEl = document.getElementById("publica-avatar");
     imgEl.src = u.avatar || "mark.webp";
     imgEl.style.background = bgAvatar;
+    const marcoObj = MARCOS_LOGROS.find(m => m.id === u.marco) || MARCOS_LOGROS[0];
+    imgEl.classList.remove("marco-estilo-raimon", "marco-estilo-duelos");
+    imgEl.classList.add(marcoObj.claseCss);
 
     document.getElementById("publica-apodo").innerText = u.apodo;
     document.getElementById("publica-fondo-nombre").innerText = `Fondo equipado: ${fondoObj ? fondoObj.nombre : "Caravana Clásico"}`;

@@ -342,12 +342,27 @@ function iniciarDuelos() {
     renderizarHistorialDuelos();
 }
 
+const cacheJugadoresDuelo = {};
+
 function obtenerDatosJugadorDuelo(nombre) {
+    if (cacheJugadoresDuelo[nombre]) return cacheJugadoresDuelo[nombre];
+
     if (typeof jugadores !== "undefined" && Array.isArray(jugadores)) {
- const enLista = jugadores.find(j => coincideConAlias(j.nombre, nombre));
-        if (enLista) return enLista;
+        const nomLower = nombre.toLowerCase().trim();
+        // 1. Búsqueda directa instantánea por nombre exacto
+        let enLista = jugadores.find(j => j.nombre.toLowerCase().trim() === nomLower);
+        // 2. Si no está exacto, busca por alias una sola vez y lo guarda en caché
+        if (!enLista && typeof coincideConAlias === "function") {
+            enLista = jugadores.find(j => coincideConAlias(j.nombre, nombre));
+        }
+        if (enLista) {
+            cacheJugadoresDuelo[nombre] = enLista;
+            return enLista;
+        }
     }
-    return { nombre: nombre, posicion: "Jugador", equipo: "Inazuma Eleven", foto: "" };
+    const fallback = { nombre: nombre, posicion: "Jugador", equipo: "Inazuma Eleven", foto: "logo.png" };
+    cacheJugadoresDuelo[nombre] = fallback;
+    return fallback;
 }
 
 function cargarDueloActual() {
@@ -355,6 +370,7 @@ function cargarDueloActual() {
     const indiceActual = votosDuelosGuardados.length;
     const zonaActiva = document.getElementById("zona-duelo-activo");
     const subtitulo = document.getElementById("subtitulo-duelos");
+    if (!zonaActiva || !subtitulo) return;
 
     if (indiceActual >= duelosPersonalizados.length) {
         zonaActiva.style.display = "none";

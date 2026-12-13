@@ -714,42 +714,79 @@ let jugadoresIntentados = [];
 let listaDesordenadaPorDia = [];
 let jugadorSecreto = null;
 let diaSeleccionado = null;
-let diasCompletados = JSON.parse(localStorage.getItem("caravanaDiasCompletados")) || [];
-let historialPorDia = JSON.parse(localStorage.getItem("caravanaHistorialDias")) || {};
+let dificultadActual = "facil";
 
-const JUGADORES_POR_NIVEL = {
+const NIVELES_FACIL = {
     1: "Jordan Greenway",
-    2: "",                      // Reservado GO
-    3: "",                      // Reservado Chrono Stones
+    2: "", // Reservado GO
+    3: "", // Reservado Chrono Stones
     4: "Hector Helio",
     5: "Nathan Swift",
     6: "Kevin Dragonfly",
     7: "Claude Beacons",
-    8: "",                      // Reservado GO
+    8: "", // Reservado GO
     9: "Byron Love",
     10: "Mark Evans",
-    11: "",                     // Reservado Chrono Stones
+    11: "", // Reservado Chrono Stones
     12: "Jack Wallside",
     13: "Caleb Stonewall",
     14: "Shawn Froste",
-    15: "",                     // Reservado GO
+    15: "", // Reservado GO
     16: "Erik Eagle",
-    17: "",                     // Reservado Chrono Stones
+    17: "", // Reservado Chrono Stones
     18: "Xavier Foster",
     19: "Hurley Kane",
     20: "David Samford",
-    21: "",                     // Reservado GO
+    21: "", // Reservado GO
     22: "Gazelle",
     23: "Axel Blaze",
-    24: "",                     // Reservado Chrono Stones
+    24: "", // Reservado Chrono Stones
     25: "Joseph King",
     26: "Paolo Bianchi",
-    27: "",                     // Reservado GO
+    27: "", // Reservado GO
     28: "Jude Sharp",
-    29: "",                     // Reservado Chrono Stones
+    29: "", // Reservado Chrono Stones
     30: "Austin Hobbes"
 };
-let paginaNiveles = 0; // Página actual (0 = Niveles 1-5, 1 = Niveles 6-10, etc.)
+
+const NIVELES_MEDIO = {
+    1: "Darren LaChance",
+    2: "", // Reservado GO
+    3: "", // Reservado Chrono Stones
+    4: "Bobby Shearer",
+    5: "Scott Banyan",
+    6: "Victoria Vanguard",
+    7: "Archer Hawkins",
+    8: "", // Reservado GO
+    9: "Dave Quagmire",
+    10: "Teres Tolue",
+    11: "", // Reservado Chrono Stones
+    12: "Edgar Valtinas",
+    13: "Mark Krueger",
+    14: "Dylan Keats",
+    15: "", // Reservado GO
+    16: "Mac Robingo",
+    17: "", // Reservado Chrono Stones
+    18: "Gigi Blasi",
+    19: "Thor Stoutberg",
+    20: "Tod Ironside",
+    21: "", // Reservado GO
+    22: "Maxwell Carson",
+    23: "Sam Kincaid",
+    24: "", // Reservado Chrono Stones
+    25: "Thomas Feldt",
+    26: "Malcolm Night",
+    27: "", // Reservado GO
+    28: "Suzette Hartland",
+    29: "", // Reservado Chrono Stones
+    30: "Changsu Choi"
+};
+
+let JUGADORES_POR_NIVEL = NIVELES_FACIL;
+let diasCompletados = JSON.parse(localStorage.getItem("caravanaDiasCompletados")) || [];
+let historialPorDia = JSON.parse(localStorage.getItem("caravanaHistorialDias")) || {};
+
+let paginaNiveles = 0;
 const NIVELES_POR_PAGINA = 5;
 const TOTAL_NIVELES = 30;
 
@@ -758,7 +795,6 @@ function inicializarCalendarioDias() {
     if (!grid) return;
     grid.innerHTML = "";
 
-    // Ajustamos el contenedor para que muestre una sola fila centrada con flechas a los lados
     grid.style.display = "flex";
     grid.style.alignItems = "center";
     grid.style.justifyContent = "center";
@@ -769,7 +805,6 @@ function inicializarCalendarioDias() {
     if (paginaNiveles < 0) paginaNiveles = 0;
     if (paginaNiveles >= totalPaginas) paginaNiveles = totalPaginas - 1;
 
-    // Botón Flecha Izquierda (◀)
     const btnPrev = document.createElement("button");
     btnPrev.className = "btn-dia";
     btnPrev.innerHTML = "◀";
@@ -789,7 +824,6 @@ function inicializarCalendarioDias() {
     });
     grid.appendChild(btnPrev);
 
-    // Los 5 niveles de la página actual
     const inicio = paginaNiveles * NIVELES_POR_PAGINA + 1;
     const fin = Math.min(inicio + NIVELES_POR_PAGINA - 1, TOTAL_NIVELES);
 
@@ -819,7 +853,6 @@ function inicializarCalendarioDias() {
         grid.appendChild(btn);
     }
 
-    // Botón Flecha Derecha (▶)
     const btnNext = document.createElement("button");
     btnNext.className = "btn-dia";
     btnNext.innerHTML = "▶";
@@ -839,7 +872,6 @@ function inicializarCalendarioDias() {
     });
     grid.appendChild(btnNext);
 }
-
 
 function seleccionarDiaJuego(dia) {
     const nombreAsignado = (JUGADORES_POR_NIVEL[dia] || "").trim();
@@ -874,6 +906,7 @@ function seleccionarDiaJuego(dia) {
     document.getElementById("contenedor-buscador-juego").style.display = "block";
     document.getElementById("instrucciones-juego").innerText = `⚽ Nivel ${dia} activado. ¡Intenta adivinarlo!`;
 }
+
 
 window.onload = function() {
     inicializarCalendarioDias();

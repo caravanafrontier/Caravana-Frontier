@@ -955,13 +955,16 @@ function comprobarJugador(jugador) {
         const cajaInput = document.getElementById("buscador");
         if (cajaInput) cajaInput.disabled = true;
 
+                const claveDias = dificultadActual === "medio" ? "caravanaDiasCompletados_medio" : "caravanaDiasCompletados";
+        const claveHist = dificultadActual === "medio" ? "caravanaHistorialDias_medio" : "caravanaHistorialDias";
+
         if (!diasCompletados.includes(diaSeleccionado)) {
             diasCompletados.push(diaSeleccionado);
-            localStorage.setItem("caravanaDiasCompletados", JSON.stringify(diasCompletados));
+            localStorage.setItem(claveDias, JSON.stringify(diasCompletados));
         }
         historialPorDia[diaSeleccionado] = [...jugadoresIntentados];
-        localStorage.setItem("caravanaHistorialDias", JSON.stringify(historialPorDia));
-    }
+        localStorage.setItem(claveHist, JSON.stringify(historialPorDia));
+
 }
 
 function dibujarFilaIntento(jugador) {
@@ -1010,25 +1013,45 @@ function dibujarFilaIntento(jugador) {
     listaIntentos.insertBefore(fila, listaIntentos.firstChild);
 
       
-       
-}
-
 function cambiarDificultad(nivel) {
     document.getElementById("btn-facil").classList.remove("activo");
     document.getElementById("btn-medio").classList.remove("activo");
     document.getElementById("btn-imposible").classList.remove("activo");
     document.getElementById("aviso-modo-bloqueado").style.display = "none";
 
-    if (nivel === 'facil') {
-        document.getElementById("btn-facil").classList.add("activo");
+    if (nivel === "facil" || nivel === "medio") {
+        dificultadActual = nivel;
+        diaSeleccionado = null;
+        paginaNiveles = 0;
+
+        if (nivel === "medio") {
+            JUGADORES_POR_NIVEL = NIVELES_MEDIO;
+            diasCompletados = JSON.parse(localStorage.getItem("caravanaDiasCompletados_medio")) || [];
+            historialPorDia = JSON.parse(localStorage.getItem("caravanaHistorialDias_medio")) || {};
+        } else {
+            JUGADORES_POR_NIVEL = NIVELES_FACIL;
+            diasCompletados = JSON.parse(localStorage.getItem("caravanaDiasCompletados")) || [];
+            historialPorDia = JSON.parse(localStorage.getItem("caravanaHistorialDias")) || {};
+        }
+
+        document.getElementById(`btn-${nivel}`).classList.add("activo");
         document.getElementById("panel-secciones-dias").style.display = "block";
-        document.getElementById("instrucciones-juego").innerText = "Selecciona un día del panel superior para empezar a jugar.";
+        document.getElementById("contenedor-buscador-juego").style.display = "none";
+        document.getElementById("alerta-victoria").style.display = "none";
+        document.getElementById("lista-intentos").innerHTML = "";
+        document.getElementById("instrucciones-juego").style.display = "block";
+        document.getElementById("instrucciones-juego").innerText = "Selecciona un nivel del panel superior para empezar a jugar.";
         inicializarCalendarioDias();
     } else {
         document.getElementById(`btn-${nivel}`).classList.add("activo");
         document.getElementById("panel-secciones-dias").style.display = "none";
         document.getElementById("contenedor-buscador-juego").style.display = "none";
+        document.getElementById("alerta-victoria").style.display = "none";
         document.getElementById("aviso-modo-bloqueado").style.display = "block";
+        document.getElementById("instrucciones-juego").innerText = "Modo seleccionado.";
+    }
+}
+
         document.getElementById("instrucciones-juego").innerText = "Modo seleccionado.";
     }
 }

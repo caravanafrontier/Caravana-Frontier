@@ -323,7 +323,7 @@ const duelosPersonalizados = [
     { jugador1: "Destra", p1: 52, jugador2: "Edgar Valtinas", p2: 48 },
     { jugador1: "Mark Evans", p1: 83, jugador2: "Thomas Feldt", p2: 17 },
     { jugador1: "Ben North", p1: 54, jugador2: "Grant Cook", p2: 46 },
-    { jugador1: "Tim Saunders", p1: 22, jugador2: "Byron Love", p2: 78 },
+    { jugador1: "Timmy Saunders", p1: 22, jugador2: "Byron Love", p2: 78 },
     { jugador1: "Suzette Hartland", p1: 21, jugador2: "Axel Blaze", p2: 79 },
     { jugador1: "Darren LaChance", p1: 46, jugador2: "Gigi Blasi", p2: 54 },
     { jugador1: "Nathan Swift", p1: 76, jugador2: "Bobby Shearer", p2: 24 },

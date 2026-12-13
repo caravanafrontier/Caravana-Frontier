@@ -370,7 +370,7 @@ function obtenerDatosJugadorDuelo(nombre) {
     return fallback;
 }
 
-function cargarDueloActual() {
+async function cargarDueloActual() {
     dueloRespondido = false;
     const indiceActual = votosDuelosGuardados.length;
     const zonaActiva = document.getElementById("zona-duelo-activo");
@@ -379,7 +379,7 @@ function cargarDueloActual() {
 
     if (indiceActual >= duelosPersonalizados.length) {
         zonaActiva.style.display = "none";
-        subtitulo.innerText = "✅ Ya has completado todos los duelos. Este es tu historial bloqueado:";
+        subtitulo.innerText = "🏆 Ya has completado todos los duelos. Este es tu historial bloqueado:";
         return;
     }
 
@@ -399,16 +399,16 @@ function cargarDueloActual() {
     document.getElementById("duelo-nombre-1").innerText = j1.nombre;
     document.getElementById("duelo-posicion-1").innerText = j1.posicion || "";
     document.getElementById("duelo-equipo-1").innerText = j1.equipo || "";
-    document.getElementById("duelo-porcentaje-1").innerText = duelo.p1 + "%";
+    document.getElementById("duelo-porcentaje-1").innerText = "50%";
 
     document.getElementById("duelo-img-2").src = j2.foto;
     document.getElementById("duelo-nombre-2").innerText = j2.nombre;
     document.getElementById("duelo-posicion-2").innerText = j2.posicion || "";
     document.getElementById("duelo-equipo-2").innerText = j2.equipo || "";
-    document.getElementById("duelo-porcentaje-2").innerText = duelo.p2 + "%";
+    document.getElementById("duelo-porcentaje-2").innerText = "50%";
 }
 
-function elegirEnDuelo(opcion) {
+async function elegirEnDuelo(opcion) {
     const indiceActual = votosDuelosGuardados.length;
     if (dueloRespondido || indiceActual >= duelosPersonalizados.length) return;
     dueloRespondido = true;
@@ -417,9 +417,48 @@ function elegirEnDuelo(opcion) {
     const elegido = opcion === 1 ? duelo.jugador1 : duelo.jugador2;
     const descartado = opcion === 1 ? duelo.jugador2 : duelo.jugador1;
 
-    document.getElementById("duelo-porcentaje-1").style.display = "block";
-    document.getElementById("duelo-porcentaje-2").style.display = "block";
+    document.getElementById("duelo-card-1").style.opacity = opcion === 1 ? "1" : "0.6";
+    document.getElementById("duelo-card-2").style.opacity = opcion === 2 ? "1" : "0.6";
     document.getElementById(opcion === 1 ? "duelo-card-1" : "duelo-card-2").style.borderColor = "#2a9d8f";
+
+    const p1El = document.getElementById("duelo-porcentaje-1");
+    const p2El = document.getElementById("duelo-porcentaje-2");
+    p1El.innerText = "...";
+    p2El.innerText = "...";
+    p1El.style.display = "block";
+    p2El.style.display = "block";
+
+    let porc1 = opcion === 1 ? 100 : 0;
+    let porc2 = opcion === 2 ? 100 : 0;
+
+    try {
+        if (typeof db !== "undefined") {
+            const docId = `duelo_${indiceActual + 1}`;
+            const docRef = db.collection("duelos_stats").doc(docId);
+
+            await db.runTransaction(async (t) => {
+                const snap = await t.get(docRef);
+                let v1 = snap.exists ? (snap.data().votos1 || 0) : 0;
+                let v2 = snap.exists ? (snap.data().votos2 || 0) : 0;
+                if (opcion === 1) v1 += 1;
+                else v2 += 1;
+                t.set(docRef, {
+                    jugador1: duelo.jugador1,
+                    jugador2: duelo.jugador2,
+                    votos1: v1,
+                    votos2: v2
+                });
+                const total = v1 + v2;
+                porc1 = Math.round((v1 / total) * 100);
+                porc2 = 100 - porc1;
+            });
+        }
+    } catch (e) {
+        console.warn("Error guardando voto en Firebase:", e);
+    }
+
+    p1El.innerText = `${porc1}%`;
+    p2El.innerText = `${porc2}%`;
 
     votosDuelosGuardados.push({
         dueloNum: indiceActual + 1,
@@ -427,12 +466,16 @@ function elegirEnDuelo(opcion) {
         descartado: descartado
     });
     localStorage.setItem("caravana_votos_duelos", JSON.stringify(votosDuelosGuardados));
+    if (typeof guardarProgresoNube === "function") guardarProgresoNube();
 
     setTimeout(() => {
+        document.getElementById("duelo-card-1").style.opacity = "1";
+        document.getElementById("duelo-card-2").style.opacity = "1";
         cargarDueloActual();
         renderizarHistorialDuelos();
-    }, 1100);
+    }, 1300);
 }
+
 
 function renderizarHistorialDuelos() {
     const contenedor = document.getElementById("historial-duelos");

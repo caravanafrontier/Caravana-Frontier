@@ -1214,8 +1214,9 @@ const observadorVictoria = new MutationObserver(() => {
 });
 observadorVictoria.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["style"] });
 
-// --- FUNCIÓN DE PANTALLA DE BIENVENIDA ---
-window.entrarAlJuego = function() {
+}
+
+function entrarAlJuego() {
     const pantalla = document.getElementById("pantalla-bienvenida");
     if (!pantalla) return;
 
@@ -1235,4 +1236,4 @@ window.entrarAlJuego = function() {
         pantalla.style.display = "none";
     }, 400);
 }
-}
+

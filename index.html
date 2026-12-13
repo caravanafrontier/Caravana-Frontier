@@ -940,6 +940,7 @@ auth.onAuthStateChanged(async (user) => {
             localStorage.setItem("caravanaHistorialDias", "{}");
             localStorage.setItem("caravanaDiasCompletados_medio", "[]");
             localStorage.setItem("caravanaHistorialDias_medio", "{}");
+            localStorage.removeItem("caravana_votos_duelos");
             await guardarProgresoNube();
         }
 
@@ -952,6 +953,7 @@ auth.onAuthStateChanged(async (user) => {
             }
         } else {
             btnLogin.style.display = "flex";
+        localStorage.removeItem("caravana_votos_duelos");
             infoUser.style.display = "none";
             aplicarEsteticaPerfil();
         }

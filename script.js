@@ -1099,7 +1099,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
       }
 });
-
+      }
 // --- SISTEMA DE MÚSICA ALEATORIA (3 CANCIONES) Y EFECTOS DE SONIDO ---
 const listaCancionesFondo = [
     "asproductionmusic-soft-piano-589448.mp3",
@@ -1214,7 +1214,6 @@ const observadorVictoria = new MutationObserver(() => {
 });
 observadorVictoria.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["style"] });
 
-}
 
 function entrarAlJuego() {
     const pantalla = document.getElementById("pantalla-bienvenida");

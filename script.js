@@ -1053,9 +1053,6 @@ window.cambiarDificultad = function(nivel) {
     }
 }
 
-        document.getElementById("instrucciones-juego").innerText = "Modo seleccionado.";
-    }
-}
 
 
 // Enlace para activar la barra de búsqueda de jugadores

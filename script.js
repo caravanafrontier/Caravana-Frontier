@@ -1235,3 +1235,4 @@ function entrarAlJuego() {
         pantalla.style.display = "none";
     }, 400);
 }
+}

@@ -962,10 +962,11 @@ function comprobarJugador(jugador) {
             diasCompletados.push(diaSeleccionado);
             localStorage.setItem(claveDias, JSON.stringify(diasCompletados));
         }
-        historialPorDia[diaSeleccionado] = [...jugadoresIntentados];
+             historialPorDia[diaSeleccionado] = [...jugadoresIntentados];
         localStorage.setItem(claveHist, JSON.stringify(historialPorDia));
-
+    }
 }
+
 
 function dibujarFilaIntento(jugador) {
 

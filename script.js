@@ -749,14 +749,53 @@ const JUGADORES_POR_NIVEL = {
     29: "",                     // Reservado Chrono Stones
     30: "Austin Hobbes"
 };
+let paginaNiveles = 0; // Página actual (0 = Niveles 1-5, 1 = Niveles 6-10, etc.)
+const NIVELES_POR_PAGINA = 5;
+const TOTAL_NIVELES = 30;
+
 function inicializarCalendarioDias() {
     const grid = document.getElementById("grid-dias-calendario");
     if (!grid) return;
     grid.innerHTML = "";
 
-    for (let i = 1; i <= 30; i++) {
+    // Ajustamos el contenedor para que muestre una sola fila centrada con flechas a los lados
+    grid.style.display = "flex";
+    grid.style.alignItems = "center";
+    grid.style.justifyContent = "center";
+    grid.style.gap = "8px";
+    grid.style.flexWrap = "nowrap";
+
+    const totalPaginas = Math.ceil(TOTAL_NIVELES / NIVELES_POR_PAGINA);
+    if (paginaNiveles < 0) paginaNiveles = 0;
+    if (paginaNiveles >= totalPaginas) paginaNiveles = totalPaginas - 1;
+
+    // Botón Flecha Izquierda (◀)
+    const btnPrev = document.createElement("button");
+    btnPrev.className = "btn-dia";
+    btnPrev.innerHTML = "◀";
+    btnPrev.style.minWidth = "38px";
+    btnPrev.style.padding = "8px 10px";
+    btnPrev.style.fontWeight = "bold";
+    btnPrev.disabled = (paginaNiveles === 0);
+    if (btnPrev.disabled) {
+        btnPrev.style.opacity = "0.35";
+        btnPrev.style.cursor = "not-allowed";
+    }
+    btnPrev.addEventListener("click", () => {
+        if (paginaNiveles > 0) {
+            paginaNiveles--;
+            inicializarCalendarioDias();
+        }
+    });
+    grid.appendChild(btnPrev);
+
+    // Los 5 niveles de la página actual
+    const inicio = paginaNiveles * NIVELES_POR_PAGINA + 1;
+    const fin = Math.min(inicio + NIVELES_POR_PAGINA - 1, TOTAL_NIVELES);
+
+    for (let i = inicio; i <= fin; i++) {
         const nombreAsignado = (JUGADORES_POR_NIVEL[i] || "").trim();
-     const jugadorExiste = nombreAsignado && jugadores.some(j => coincideConAlias(j.nombre, nombreAsignado));
+        const jugadorExiste = nombreAsignado && jugadores.some(j => coincideConAlias(j.nombre, nombreAsignado));
         const btn = document.createElement("button");
         btn.className = "btn-dia";
         btn.id = `btn-dia-${i}`;
@@ -770,13 +809,37 @@ function inicializarCalendarioDias() {
         } else {
             btn.innerText = `Nivel ${i}`;
             if (diasCompletados.includes(i)) btn.classList.add("completado");
+            if (typeof diaSeleccionado !== "undefined" && diaSeleccionado === i) {
+                btn.classList.add("activo");
+            }
             btn.addEventListener("click", () => {
                 seleccionarDiaJuego(i);
             });
         }
         grid.appendChild(btn);
     }
+
+    // Botón Flecha Derecha (▶)
+    const btnNext = document.createElement("button");
+    btnNext.className = "btn-dia";
+    btnNext.innerHTML = "▶";
+    btnNext.style.minWidth = "38px";
+    btnNext.style.padding = "8px 10px";
+    btnNext.style.fontWeight = "bold";
+    btnNext.disabled = (paginaNiveles >= totalPaginas - 1);
+    if (btnNext.disabled) {
+        btnNext.style.opacity = "0.35";
+        btnNext.style.cursor = "not-allowed";
+    }
+    btnNext.addEventListener("click", () => {
+        if (paginaNiveles < totalPaginas - 1) {
+            paginaNiveles++;
+            inicializarCalendarioDias();
+        }
+    });
+    grid.appendChild(btnNext);
 }
+
 
 function seleccionarDiaJuego(dia) {
     const nombreAsignado = (JUGADORES_POR_NIVEL[dia] || "").trim();

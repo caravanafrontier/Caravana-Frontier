@@ -47,23 +47,28 @@ function actualizarFotoEntrenador() {
 function cambiarFormacionCampo() {
     const formacion = document.getElementById("select-alineacion").value;
 
-    let numDefensas = 4;
-    let numMedios = 4;
-    let numDelanteros = 2;
+    const esquemas = {
+        "442": { df: 4, md: 4, dl: 2 },
+        "433": { df: 4, md: 3, dl: 3 },
+        "343": { df: 3, md: 4, dl: 3 },
+        "352": { df: 3, md: 5, dl: 2 },
+        "451": { df: 4, md: 5, dl: 1 },
+        "532": { df: 5, md: 3, dl: 2 },
+        "541": { df: 5, md: 4, dl: 1 },
+        "424": { df: 4, md: 2, dl: 4 },
+        "334": { df: 3, md: 3, dl: 4 }
+    };
 
-    if (formacion === "433") {
-        numDefensas = 4; numMedios = 3; numDelanteros = 3;
-    } else if (formacion === "343") {
-        numDefensas = 3; numMedios = 4; numDelanteros = 3;
-    }
+    const esquema = esquemas[formacion] || { df: 4, md: 4, dl: 2 };
 
-    dibujarLineaPosicion("contenedor-delanteros", "DL", numDelanteros);
-    dibujarLineaPosicion("contenedor-mediocampistas", "MD", numMedios);
-    dibujarLineaPosicion("contenedor-defensas", "DF", numDefensas);
+    dibujarLineaPosicion("contenedor-delanteros", "DL", esquema.dl);
+    dibujarLineaPosicion("contenedor-mediocampistas", "MD", esquema.md);
+    dibujarLineaPosicion("contenedor-defensas", "DF", esquema.df);
     dibujarLineaPosicion("contenedor-portero", "PR", 1);
 
     activarBuscadoresCampo();
 }
+
 
 function dibujarLineaPosicion(idContenedor, prefijoLabel, cantidad) {
     const contenedor = document.getElementById(idContenedor);

@@ -725,9 +725,9 @@ function renderizarAvataresYFondos() {
                     : (p.nivelesCompletados || []).length;
                 const faltan = Math.max(0, f.req - actual);
                 const nombreModo = f.modo === "medio" ? "Medio" : "Fácil";
-                textoEstado = faltan === 1
-                    ? `Te falta 1 en ${nombreModo} (${actual}/${f.req})`
-                    : `Te faltan ${faltan} en ${nombreModo} (${actual}/${f.req})`;
+                             textoEstado = faltan === 1
+                    ? `Adivina 1 jugador más en ${nombreModo} (${actual}/${f.req})`
+                    : `Adivina ${faltan} jugadores más en ${nombreModo} (${actual}/${f.req})`;
             }
         } else if (activo) {
             textoEstado = "✅ Equipado";

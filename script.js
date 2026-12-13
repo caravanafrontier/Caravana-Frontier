@@ -1167,7 +1167,10 @@ function entrarAlJuego() {
 
     reproducirEfecto(sonidoPulsar);
 
-    if (musicaActivada && !musicaIniciada) {
+    if (musicaActivada && !musicaIniciada && typeof listaCancionesFondo !== "undefined") {
+        indiceCancionActual = Math.floor(Math.random() * listaCancionesFondo.length);
+        musicaFondo.src = listaCancionesFondo[indiceCancionActual];
+        musicaFondo.load();
         musicaFondo.play().then(() => {
             musicaIniciada = true;
         }).catch(() => {});
@@ -1178,4 +1181,3 @@ function entrarAlJuego() {
         pantalla.style.display = "none";
     }, 400);
 }
-

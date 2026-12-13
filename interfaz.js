@@ -296,7 +296,7 @@ const duelosPersonalizados = [
     { jugador1: "Teres Tolue", p1: 79, jugador2: "Tod Ironside", p2: 21 },
     { jugador1: "Caleb Stonewall", p1: 48, jugador2: "Erik Eagle", p2: 52 },
     { jugador1: "Claude Beacons", p1: 51, jugador2: "Bryce Whitingale", p2: 49 },
-    { jugador1: "Gigi Blasi", p1: 66, jugador2: "Albert Denver", p2: 34 },
+    { jugador1: "Gigi Blasi", p1: 68, jugador2: "Sam Idol", p2: 32 },
     { jugador1: "Jack Wallside", p1: 62, jugador2: "Scott Banyan", p2: 38 },
     { jugador1: "Jordan Greenway", p1: 45, jugador2: "Mark Krueger", p2: 55 },
     { jugador1: "William Glass", p1: 15, jugador2: "Xavier Foster", p2: 85 },
@@ -312,22 +312,23 @@ const duelosPersonalizados = [
     { jugador1: "Bobby Shearer", p1: 52, jugador2: "Malcolm Night", p2: 48 },
     { jugador1: "Isabelle Trick", p1: 63, jugador2: "Carrie McCuring", p2: 37 },
     { jugador1: "Austin Hobbes", p1: 55, jugador2: "David Samford", p2: 45 },
-    { jugador1: "Bilal Kalil", p1: 31, jugador2: "Joseph King", p2: 69 },
+    { jugador1: "Nasir Mustafa", p1: 31, jugador2: "Joseph King", p2: 69 },
     { jugador1: "Jim Wraith", p1: 18, jugador2: "Teres Tolue", p2: 82 },
     { jugador1: "Maxwell Carson", p1: 27, jugador2: "Erik Eagle", p2: 73 },
-    { jugador1: "Sael", p1: 49, jugador2: "Destra", p2: 51 },
+    { jugador1: "Destra", p1: 52, jugador2: "Edgar Valtinas", p2: 48 },
     { jugador1: "Mark Evans", p1: 83, jugador2: "Thomas Feldt", p2: 17 },
-    { jugador1: "Ben North", p1: 57, jugador2: "Grant Cook", p2: 43 },
+    { jugador1: "Ben North", p1: 54, jugador2: "Grant Cook", p2: 46 },
     { jugador1: "Tim Saunders", p1: 22, jugador2: "Byron Love", p2: 78 },
     { jugador1: "Suzette Hartland", p1: 21, jugador2: "Axel Blaze", p2: 79 },
     { jugador1: "Darren LaChance", p1: 46, jugador2: "Gigi Blasi", p2: 54 },
     { jugador1: "Nathan Swift", p1: 76, jugador2: "Bobby Shearer", p2: 24 },
-    { jugador1: "David Samford", p1: 57, jugador2: "Sam Kincaid", p2: 43 },
+    { jugador1: "Maxwell Carson", p1: 52, jugador2: "Sam Kincaid", p2: 48 },
     { jugador1: "Shawn Froste", p1: 67, jugador2: "Shadow Cimmerian", p2: 33 },
     { jugador1: "Dave Quagmire", p1: 64, jugador2: "Nelson Rockwell", p2: 36 },
     { jugador1: "Hurley Kane", p1: 54, jugador2: "Archer Hawkins", p2: 46 },
     { jugador1: "Caleb Stonewall", p1: 53, jugador2: "Changsu Choi", p2: 47 }
 ];
+
 
 
 

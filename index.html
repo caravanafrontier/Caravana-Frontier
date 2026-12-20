@@ -8,32 +8,14 @@
         body { background-color: #0b132b; background-image: linear-gradient(rgba(11, 19, 43, 0.78), rgba(11, 19, 43, 0.88)), url('fondo.webp'); background-size: cover; background-position: center; background-attachment: fixed; color: #ffffff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; padding: 20px; margin: 0; }
         .logo-principal { max-width: 340px; width: 90%; height: auto; margin: 0 auto 10px auto; display: block; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.7)); transition: transform 0.3s ease; }
         .logo-principal:hover { transform: scale(1.03); }
-        @keyframes pulsoMarcoDuelos {
-    0% {
-        box-shadow: 0 0 0 2px #ff2a5f, 0 0 12px #ff2a5f, 0 0 22px #ff9e00, inset 0 0 8px rgba(255, 42, 95, 0.8);
-        border-color: #ff2a5f;
-    }
-    50% {
-        box-shadow: 0 0 0 3px #ffb703, 0 0 18px #ff2a5f, 0 0 30px #ff0055, inset 0 0 12px rgba(255, 183, 3, 0.9);
-        border-color: #ffb703;
-    }
-    100% {
-        box-shadow: 0 0 0 2px #ff2a5f, 0 0 12px #ff2a5f, 0 0 22px #ff9e00, inset 0 0 8px rgba(255, 42, 95, 0.8);
-        border-color: #ff2a5f;
-    }
-}
+
 
 .marco-estilo-raimon {
     border: 3px solid #ffb703 !important;
     box-shadow: 0 0 8px rgba(255, 183, 3, 0.5) !important;
 }
 
-.marco-estilo-duelos {
-    border: 3px dashed #ff2a5f !important;
-    outline: 2px solid #ffb703;
-    outline-offset: 2px;
-    animation: pulsoMarcoDuelos 1.8s infinite ease-in-out !important;
-}
+
 
              /* MENÚ PRINCIPAL */
         #pantalla-menu { max-width: 850px; margin: 30px auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
@@ -43,7 +25,7 @@
         .btn-modo span { font-size: 17px; font-weight: bold; color: #ffffff; }
 
         /* PANTALLAS DE JUEGO */
-        #pantalla-juego, #pantalla-creador-equipo, #pantalla-tecnicas, #pantalla-duelos, #pantalla-conexiones { display: none; }
+        #pantalla-juego, #pantalla-creador-equipo, #pantalla-tecnicas, #pantalla-conexiones { display: none; }
 
         .btn-volver { background: linear-gradient(180deg, #ffaa00 0%, #ff6600 100%); color: white; border: 2px solid #ffd166; padding: 10px 24px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.4); text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
 
@@ -160,15 +142,7 @@
             <span>⚡ Adivinar Supertécnica</span>
         </button>
 
-        <!-- 4. ¿QUIÉN ES MEJOR? (Duelo Axel vs Shawn) -->
-        <button class="btn-modo" onclick="mostrarModo('duelos')">
-            <div style="width: 100%; height: 130px; border-radius: 8px; margin-bottom: 12px; background: linear-gradient(90deg, #6a040f 0%, #0b132b 50%, #023e8a 100%); border: 1px solid #3a506b; display: flex; align-items: center; justify-content: space-around; padding: 0 8px; box-sizing: border-box; position: relative;">
-                <img src="axel.webp" alt="Axel" style="width: 72px; height: 72px; border-radius: 10px; border: 2px solid #ffba08; margin: 0; background: #0b132b;">
-                <span style="font-size: 24px; font-weight: 900; color: #ffb703; text-shadow: 0 0 10px #ff9e00; z-index: 1;">VS</span>
-                <img src="shawn.webp" alt="Shawn" style="width: 72px; height: 72px; border-radius: 10px; border: 2px solid #90e0ef; margin: 0; background: #0b132b;">
-            </div>
-            <span>⚔️ ¿Quién es mejor?</span>
-        </button>
+      
 
         <!-- 5. CONEXIONES (Escudos de equipos conectados) -->
         <button class="btn-modo">
@@ -271,37 +245,7 @@
         <div class="buscador-contenedor"><input type="text" id="buscador-tecnicas" placeholder="Ej: Tornado de Fuego..." autocomplete="off"><div id="sugerencias-tecnicas" class="sugerencias"></div></div>
         <table class="tabla-intentos"><thead><tr><th>Supertécnica</th><th>Tipo</th><th>Elemento</th></tr></thead><tbody id="lista-intentos-tecnicas"></tbody></table>
     </div>
-        <!-- MODO 4: ¿QUIÉN ES MEJOR? (DUELOS) -->
-<div id="pantalla-duelos">
-    <button class="btn-volver" onclick="mostrarMenu()">⬅️ Volver al menú</button>
-    <h2 style="color: #4cc9f0; margin-bottom: 5px;">⚔️ ¿Quién es mejor?</h2>
- <p id="subtitulo-duelos" style="color: #aaaaaa; margin-bottom: 20px;">Elige a tu favorito en cada duelo</p>
 
-    <div id="zona-duelo-activo" style="display: flex; justify-content: center; align-items: center; gap: 25px; flex-wrap: wrap; max-width: 750px; margin: 0 auto;">
-        <!-- JUGADOR 1 -->
-        <div id="duelo-card-1" onclick="elegirEnDuelo(1)" style="background: rgba(28, 37, 65, 0.95); border: 2px solid #4cc9f0; border-radius: 12px; padding: 20px; width: 250px; cursor: pointer; transition: 0.2s;">
-            <img id="duelo-img-1" src="" alt="" style="width: 140px; height: 140px; object-fit: cover; border-radius: 10px; border: 2px solid #3a506b; margin-bottom: 12px;">
-            <h3 id="duelo-nombre-1" style="margin: 0 0 6px 0; color: white; font-size: 20px;"></h3>
-            <p id="duelo-posicion-1" style="margin: 0 0 4px 0; color: #ffb703; font-size: 13px; font-weight: bold; text-transform: uppercase;"></p>
-            <p id="duelo-equipo-1" style="margin: 0; color: #4cc9f0; font-size: 14px; font-weight: bold;"></p>
-            <div id="duelo-porcentaje-1" style="display: none; font-size: 26px; font-weight: bold; color: #ffb703; margin-top: 10px;"></div>
-        </div>
-
-        <div style="font-size: 28px; font-weight: bold; color: #4cc9f0;">VS</div>
-
-        <!-- JUGADOR 2 -->
-        <div id="duelo-card-2" onclick="elegirEnDuelo(2)" style="background: rgba(28, 37, 65, 0.95); border: 2px solid #4cc9f0; border-radius: 12px; padding: 20px; width: 250px; cursor: pointer; transition: 0.2s;">
-            <img id="duelo-img-2" src="" alt="" style="width: 140px; height: 140px; object-fit: cover; border-radius: 10px; border: 2px solid #3a506b; margin-bottom: 12px;">
-            <h3 id="duelo-nombre-2" style="margin: 0 0 6px 0; color: white; font-size: 20px;"></h3>
-            <p id="duelo-posicion-2" style="margin: 0 0 4px 0; color: #ffb703; font-size: 13px; font-weight: bold; text-transform: uppercase;"></p>
-            <p id="duelo-equipo-2" style="margin: 0; color: #4cc9f0; font-size: 14px; font-weight: bold;"></p>
-            <div id="duelo-porcentaje-2" style="display: none; font-size: 26px; font-weight: bold; color: #ffb703; margin-top: 10px;"></div>
-        </div>
-    </div>
-
-    <!-- HISTORIAL BLOQUEADO (SIN PORCENTAJES) -->
-    <div id="historial-duelos" style="max-width: 650px; margin: 25px auto 0 auto; text-align: left;"></div>
-</div>
 
 <!-- Pantalla de Bienvenida para activar el audio -->
 <div id="pantalla-bienvenida" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at center, rgba(16, 30, 66, 0.85) 0%, rgba(7, 11, 22, 0.96) 100%); backdrop-filter: blur(8px); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 99999; text-align: center; padding: 20px; box-sizing: border-box; transition: opacity 0.4s ease;">
@@ -326,7 +270,7 @@
         </div>
 
         <p style="color: #cbd5e1; font-size: 15px; line-height: 1.5; margin: 0 0 24px 0;">
-            Adivina jugadores, crea tu equipo ideal, acierta supertécnicas y compite en duelos.
+            Adivina jugadores, crea tu equipo ideal, acierta supertécnicas.
         </p>
 
         <button id="btn-entrar-juego" onclick="entrarAlJuego()" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" style="width: 100%; background: linear-gradient(180deg, #ffae00 0%, #dd6b20 100%); color: #ffffff; border: 3px solid #ffe066; border-radius: 30px; padding: 15px 30px; font-size: 19px; font-weight: bold; cursor: pointer; box-shadow: 0 6px 25px rgba(255, 158, 0, 0.5); transition: transform 0.15s;">
@@ -543,7 +487,7 @@
                         ⚠️ ¡ADVERTENCIA DE BORRADO TOTAL!
                     </div>
                     <div style="color: #fee2e2; font-size: 11px; line-height: 1.4; margin-bottom: 10px;">
-                        Esta acción es <b>irreversible</b>. Se borrarán de forma permanente todos tus jugadores desbloqueados, los niveles completados (Fácil y Medio), tus fondos y tus duelos guardados tanto aquí como en tu cuenta de Google.
+                        Esta acción es <b>irreversible</b>. Se borrarán de forma permanente todos tus jugadores desbloqueados, los niveles completados (Fácil y Medio), y tus fondos tanto aquí como en tu cuenta de Google.
                     </div>
                     <div style="display: flex; gap: 8px; justify-content: flex-end;">
                         <button onclick="document.getElementById('caja-confirmar-reinicio').style.display='none'; document.getElementById('btn-abrir-reinicio').style.display='inline-block';" style="background: #334155; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: bold; cursor: pointer;">
@@ -646,10 +590,15 @@ const hostFb = ["www", "gstatic", "com"].join(".");
 
  
 
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const db = firebase.firestore();
-    const provider = new firebase.auth.GoogleAuthProvider();
+     let auth, db, provider;
+    window.addEventListener("load", () => {
+        firebase.initializeApp(firebaseConfig);
+        auth = firebase.auth();
+        db = firebase.firestore();
+        provider = new firebase.auth.GoogleAuthProvider();
+        iniciarListenerSesion();
+    });
+
 
     function iniciarSesionGoogle() {
         auth.signInWithPopup(provider).catch((error) => {
@@ -681,8 +630,6 @@ const FONDOS_LOGROS = [
 
 const MARCOS_LOGROS = [
     { id: "default", nombre: "Marco Raimon", req: 0, claseCss: "marco-estilo-raimon", borde: "3px solid #ffb703", sombra: "0 0 8px rgba(255, 183, 3, 0.5)" },
-    { id: "marco_duelos_10", nombre: "Marco Juez de Duelos", req: 10, claseCss: "marco-estilo-duelos", borde: "3px dashed #ff2a5f", sombra: "0 0 16px #ff2a5f" }
-];
 
 
 function esFondoDesbloqueado(fondoObj, datosPerfil) {
@@ -697,7 +644,7 @@ function esFondoDesbloqueado(fondoObj, datosPerfil) {
 function esMarcoDesbloqueado(marcoObj, datosPerfil) {
     if (!marcoObj) return false;
     if (marcoObj.req === 0) return true;
-    return (datosPerfil.votosDuelos || 0) >= marcoObj.req;
+    return false;
 }
 
 function obtenerDatosPerfil() {
@@ -706,7 +653,7 @@ function obtenerDatosPerfil() {
         avatar: localStorage.getItem("caravana_avatar_actual") || "mark.webp",
         fondo: localStorage.getItem("caravana_fondo_actual") || "default",
         marco: localStorage.getItem("caravana_marco_actual") || "default",
-        votosDuelos: (JSON.parse(localStorage.getItem("caravana_votos_duelos")) || []).length,
+
         coleccion: JSON.parse(localStorage.getItem("caravana_coleccion_adivinados")) || [],
         nivelesCompletados: JSON.parse(localStorage.getItem("caravanaDiasCompletados")) || [],
         historialNiveles: JSON.parse(localStorage.getItem("caravanaHistorialDias")) || {},
@@ -738,8 +685,8 @@ function aplicarEsteticaPerfil() {
     const marcoActivo = (marcoObj && esMarcoDesbloqueado(marcoObj, p)) ? marcoObj : MARCOS_LOGROS[0];
         avatarBarra.style.background = estiloFondo;
     avatarModal.style.background = estiloFondo;
-    avatarBarra.classList.remove("marco-estilo-raimon", "marco-estilo-duelos");
-    avatarModal.classList.remove("marco-estilo-raimon", "marco-estilo-duelos");
+    avatarBarra.classList.remove("marco-estilo-raimon");
+    avatarModal.classList.remove("marco-estilo-raimon");
     avatarBarra.classList.add(marcoActivo.claseCss);
     avatarModal.classList.add(marcoActivo.claseCss);
     avatarBarra.style.filter = "drop-shadow(0 0 2px #000)";
@@ -859,18 +806,10 @@ function renderizarAvataresYFondos() {
     const gridMarcos = document.getElementById("grid-marcos-perfil");
     if (gridMarcos) {
         gridMarcos.innerHTML = "";
-        MARCOS_LOGROS.forEach(m => {
+           MARCOS_LOGROS.forEach(m => {
             const desbloqueado = esMarcoDesbloqueado(m, p);
             const activo = p.marco === m.id;
-            const actual = p.votosDuelos || 0;
-            const faltan = Math.max(0, m.req - actual);
-
-            let textoEstado = activo ? "✅ Equipado" : "Desbloqueado";
-            if (!desbloqueado) {
-                textoEstado = faltan === 1
-                    ? `Vota 1 vez más en ¿Quién es mejor? (${actual}/${m.req})`
-                    : `Vota ${faltan} veces más en ¿Quién es mejor? (${actual}/${m.req})`;
-            }
+            const textoEstado = !desbloqueado ? "🔒 Bloqueado" : (activo ? "✅ Equipado" : "Desbloqueado");
 
             const card = document.createElement("div");
             card.onclick = () => { if (desbloqueado) elegirMarcoPerfil(m.id); };
@@ -904,12 +843,12 @@ async function reiniciarProgresoCompleto() {
     localStorage.setItem("caravanaHistorialDias", "{}");
     localStorage.setItem("caravanaDiasCompletados_medio", "[]");
     localStorage.setItem("caravanaHistorialDias_medio", "{}");
-    localStorage.removeItem("caravanaVotosDuelos");
+  
 
     await guardarProgresoNube();
     location.reload();
 }
-
+function iniciarListenerSesion() {
 auth.onAuthStateChanged(async (user) => {
     const btnLogin = document.getElementById("btn-login-google");
     const infoUser = document.getElementById("info-usuario-google");
@@ -946,7 +885,6 @@ auth.onAuthStateChanged(async (user) => {
             localStorage.setItem("caravanaHistorialDias", "{}");
             localStorage.setItem("caravanaDiasCompletados_medio", "[]");
             localStorage.setItem("caravanaHistorialDias_medio", "{}");
-            localStorage.removeItem("caravana_votos_duelos");
             await guardarProgresoNube();
         }
 
@@ -959,13 +897,13 @@ auth.onAuthStateChanged(async (user) => {
             }
         } else {
             btnLogin.style.display = "flex";
-        localStorage.removeItem("caravana_votos_duelos");
             infoUser.style.display = "none";
             aplicarEsteticaPerfil();
-        }
-    });
-let cacheEntrenadores = [];
+        }    });
+}
+    let cacheEntrenadores = [];
 
+ 
 async function abrirBuscadorPerfiles() {
     document.getElementById("modal-buscador-perfiles").style.display = "flex";
     document.getElementById("vista-ficha-publica").style.display = "none";
@@ -1032,7 +970,6 @@ function verFichaPublicaEntrenador(u) {
     imgEl.src = u.avatar || "mark.webp";
     imgEl.style.background = bgAvatar;
     const marcoObj = MARCOS_LOGROS.find(m => m.id === u.marco) || MARCOS_LOGROS[0];
-    imgEl.classList.remove("marco-estilo-raimon", "marco-estilo-duelos");
     imgEl.classList.add(marcoObj.claseCss);
 
     document.getElementById("publica-apodo").innerText = u.apodo;

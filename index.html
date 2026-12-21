@@ -297,11 +297,13 @@
   <div style="background: linear-gradient(180deg, #101c3d 0%, #090f24 100%); border: 3px solid #3b82f6; border-radius: 16px; width: 100%; max-width: 980px; max-height: 90vh; overflow-y: auto; padding: 22px; color: white; position: relative; box-shadow: 0 0 40px rgba(0,0,0,0.85);">
     <button onclick="cerrarTienda()" style="position: absolute; top: 14px; right: 14px; background: #e63946; color: white; border: none; border-radius: 8px; width: 34px; height: 34px; font-weight: bold; cursor: pointer; font-size: 16px;">✕</button>
 
-    <!-- Cabecera Tienda -->
+    <!-- Cabecera Tienda con Reloj Único -->
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 2px solid rgba(59, 130, 246, 0.35); padding-bottom: 14px; margin-bottom: 18px; padding-right: 42px;">
       <div>
         <h2 style="margin: 0; color: #ffffff; font-size: 24px; text-transform: uppercase; letter-spacing: 1px;">🛒 Tienda de Objetos</h2>
-        <p style="margin: 4px 0 0 0; font-size: 12px; color: #93c5fd;">Rotación diaria: 1 Legendario, 3 Épicos y 6 Comunes</p>
+        <p style="margin: 4px 0 0 0; font-size: 12px; color: #93c5fd;">
+          Cambia cada 24h &bull; Próxima rotación en <span id="timer-tienda-general" style="color: #fbbf24; font-family: monospace; font-weight: bold;">--:--:--</span>
+        </p>
       </div>
       <div style="background: #0f172a; border: 2px solid #fbbf24; padding: 8px 16px; border-radius: 10px; font-weight: bold; font-size: 16px; color: #fbbf24;">
         Saldo: <span id="saldo-tienda-modal">0</span> ⚡
@@ -311,26 +313,25 @@
     <!-- Contenedor 2 Columnas -->
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; align-items: start;">
       
-      <!-- Columna Izquierda: DESTACADOS (1 Legendario gigante + 3 Épicos en fila) -->
+      <!-- Columna Izquierda: ESTRELLAS DEL DÍA -->
       <div>
-        <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(30, 58, 138, 0.5); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; border-left: 4px solid #f59e0b;">
-          <span style="font-weight: bold; font-size: 13px; letter-spacing: 1px; color: #fbbf24;">★ DESTACADOS</span>
-          <span id="timer-tienda-destacados" style="font-size: 12px; color: #cbd5e1; font-family: monospace;">--:--:--</span>
+        <div style="background: rgba(30, 58, 138, 0.5); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; border-left: 4px solid #f59e0b;">
+          <span style="font-weight: bold; font-size: 13px; letter-spacing: 1px; color: #fbbf24;">★ ESTRELLAS DEL DÍA</span>
         </div>
         <div id="grid-tienda-legendario" style="margin-bottom: 10px;"></div>
         <div id="grid-tienda-epicos" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;"></div>
       </div>
 
-      <!-- Columna Derecha: ARTÍCULOS DIARIOS (6 Comunes en 2 filas de 3) -->
+      <!-- Columna Derecha: PLANTILLA DEL DÍA -->
       <div>
-        <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(30, 58, 138, 0.5); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; border-left: 4px solid #38bdf8;">
-          <span style="font-weight: bold; font-size: 13px; letter-spacing: 1px; color: #7dd3fc;">ARTÍCULOS DIARIOS</span>
-          <span id="timer-tienda-diarios" style="font-size: 12px; color: #cbd5e1; font-family: monospace;">--:--:--</span>
+        <div style="background: rgba(30, 58, 138, 0.5); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; border-left: 4px solid #38bdf8;">
+          <span style="font-weight: bold; font-size: 13px; letter-spacing: 1px; color: #7dd3fc;">⚽ PLANTILLA DEL DÍA</span>
         </div>
         <div id="grid-tienda-diarios" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;"></div>
       </div>
 
     </div>
+
 
     <div style="margin-top: 18px; text-align: center; font-size: 11px; color: #64748b; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
       Los avatares son estéticos para tu Ficha de Entrenador. La tienda cambia cada día a las 00:00.
@@ -1110,17 +1111,15 @@ function iniciarTimerTienda() {
         const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
         const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
         const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
-        const texto = `${h}:${m}:${s}`;
 
-        const t1 = document.getElementById("timer-tienda-destacados");
-        const t2 = document.getElementById("timer-tienda-diarios");
-        if (t1) t1.innerText = texto;
-        if (t2) t2.innerText = texto;
+        const elTimer = document.getElementById("timer-tienda-general");
+        if (elTimer) elTimer.innerText = `${h}:${m}:${s}`;
     };
     actualizar();
     if (intervaloTimerTienda) clearInterval(intervaloTimerTienda);
     intervaloTimerTienda = setInterval(actualizar, 1000);
 }
+
 function obtenerCalidadJugador(nombre) {
     const n = nombre.toLowerCase();
     if (JUGADORES_LEGENDARIOS_TIENDA.some(leg => n.includes(leg))) return "legendaria";

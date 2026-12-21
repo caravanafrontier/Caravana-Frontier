@@ -1039,7 +1039,13 @@ function verFichaPublicaEntrenador(u) {
 
     document.getElementById("vista-ficha-publica").style.display = "block";
 }
-const PRECIO_AVATAR_DEFAULT = 150;
+const JUGADORES_DESTACADOS_TIENDA = [
+    "axel", "jude", "shawn", "byron", "xavier", "nathan", "caleb", "david",
+    "kevin", "hurley", "darren", "paolo", "hector", "mark", "torch", "gazelle",
+    "bellatrix", "janus", "jordan", "shawn frost", "axel blaze", "jude sharp"
+];
+
+let intervaloTimerTienda = null;
 
 async function sumarMonedas(cantidad) {
     const p = obtenerDatosPerfil();
@@ -1052,55 +1058,146 @@ async function sumarMonedas(cantidad) {
 function abrirTienda() {
     aplicarEsteticaPerfil();
     renderizarTienda();
+    iniciarTimerTienda();
     document.getElementById("modal-tienda").style.display = "flex";
 }
 
 function cerrarTienda() {
     document.getElementById("modal-tienda").style.display = "none";
+    if (intervaloTimerTienda) clearInterval(intervaloTimerTienda);
+}
+
+function iniciarTimerTienda() {
+    const actualizar = () => {
+        const ahora = new Date();
+        const manana = new Date(ahora);
+        manana.setHours(24, 0, 0, 0);
+        const diff = Math.max(0, manana - ahora);
+
+        const h = String(Math.floor(diff / 3600000)).padStart(2, "0");
+        const m = String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0");
+        const s = String(Math.floor((diff % 60000) / 1000)).padStart(2, "0");
+        const texto = `${h}:${m}:${s}`;
+
+        const t1 = document.getElementById("timer-tienda-destacados");
+        const t2 = document.getElementById("timer-tienda-diarios");
+        if (t1) t1.innerText = texto;
+        if (t2) t2.innerText = texto;
+    };
+    actualizar();
+    if (intervaloTimerTienda) clearInterval(intervaloTimerTienda);
+    intervaloTimerTienda = setInterval(actualizar, 1000);
+}
+
+// Generador determinista diario para que todos los usuarios vean los mismos 10 personajes ese día
+function obtenerRotacionDiariaTienda() {
+    if (typeof jugadores === "undefined") return { destacados: [], diarios: [] };
+
+    const hoy = new Date();
+    const semillaBase = hoy.getFullYear() * 10000 + (hoy.getMonth() + 1) * 100 + hoy.getDate();
+
+    const vistos = new Set();
+    const poolEstrella = [];
+    const poolNormales = [];
+
+    jugadores.forEach(j => {
+        if (!j.foto || j.foto === "mark.webp" || vistos.has(j.foto)) return;
+        vistos.add(j.foto);
+
+        const nombreLower = j.nombre.toLowerCase();
+        const esEstrella = JUGADORES_DESTACADOS_TIENDA.some(star => nombreLower.includes(star));
+        if (esEstrella) poolEstrella.push(j);
+        else poolNormales.push(j);
+    });
+
+    const mezclarConSemilla = (arr, offset) => {
+        const copia = [...arr];
+        let seed = semillaBase + offset;
+        for (let i = copia.length - 1; i > 0; i--) {
+            seed = (seed * 9301 + 49297) % 233280;
+            const j = Math.floor((seed / 233280) * (i + 1));
+            [copia[i], copia[j]] = [copia[j], copia[i]];
+        }
+        return copia;
+    };
+
+    const estrellasHoy = mezclarConSemilla(poolEstrella, 17).slice(0, 2);
+    const restantesEstrella = mezclarConSemilla(poolEstrella, 17).slice(2);
+    const poolCombinadoDiarios = [...poolNormales, ...restantesEstrella];
+    const diariosHoy = mezclarConSemilla(poolCombinadoDiarios, 73).slice(0, 8);
+
+    return { destacados: estrellasHoy, diarios: diariosHoy };
+}
+
+function crearTarjetaOG(j, precio, esDestacado, comprados, saldoActual) {
+    const yaLoTiene = comprados.has(j.foto);
+    const puedePagar = saldoActual >= precio;
+
+    // Colores de rareza estilo Fortnite OG (Morado/Dorado para Destacados, Azul/Verde para Diarios)
+    const fondoCard = esDestacado
+        ? "radial-gradient(circle at top, #9333ea 0%, #4c1d95 75%, #2e1065 100%)"
+        : "radial-gradient(circle at top, #0284c7 0%, #1e3a8a 75%, #172554 100%)";
+    const bordeCard = yaLoTiene
+        ? "3px solid #4ade80"
+        : (esDestacado ? "3px solid #fbbf24" : "2px solid #38bdf8");
+
+    const card = document.createElement("div");
+    card.style.cssText = `
+        background: ${fondoCard};
+        border: ${bordeCard};
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+        transition: transform 0.15s ease;
+    `;
+    card.onmouseenter = () => card.style.transform = "scale(1.03)";
+    card.onmouseleave = () => card.style.transform = "scale(1)";
+
+    const alturaImg = esDestacado ? "175px" : "92px";
+    const tamanoNombre = esDestacado ? "15px" : "12px";
+    const etiquetaRareza = esDestacado ? "ÉPICO" : "RARO";
+
+    let pieHtml = "";
+    if (yaLoTiene) {
+        pieHtml = `<div style="background: #14532d; color: #86efac; padding: 7px 4px; font-weight: bold; font-size: 12px; text-align: center; border-top: 1px solid rgba(255,255,255,0.15);">✔ ADQUIRIDO</div>`;
+    } else if (puedePagar) {
+        pieHtml = `<button onclick="comprarAvatarTienda('${j.foto}', '${j.nombre.replace(/'/g, "\\'")}', ${precio})" style="width: 100%; border: none; background: #0f172a; color: #fbbf24; padding: 8px 4px; font-weight: bold; font-size: ${esDestacado ? "14px" : "12px"}; cursor: pointer; border-top: 1px solid rgba(255,255,255,0.15);">⚡ ${precio}</button>`;
+    } else {
+        pieHtml = `<button disabled style="width: 100%; border: none; background: #0f172a; color: #64748b; padding: 8px 4px; font-weight: bold; font-size: ${esDestacado ? "14px" : "12px"}; cursor: not-allowed; border-top: 1px solid rgba(255,255,255,0.1);">⚡ ${precio}</button>`;
+    }
+
+    card.innerHTML = `
+        <div style="padding: ${esDestacado ? "14px 10px 8px" : "8px 6px 4px"}; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <img src="${j.foto}" alt="${j.nombre}" style="width: ${alturaImg}; height: ${alturaImg}; object-fit: cover; border-radius: ${esDestacado ? "12px" : "8px"}; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6)); background: rgba(0,0,0,0.25);">
+            <div style="margin-top: 8px; font-weight: 800; font-size: ${tamanoNombre}; text-transform: uppercase; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.8); line-height: 1.15;">${j.nombre}</div>
+            <div style="font-size: 10px; color: rgba(255,255,255,0.75); letter-spacing: 0.5px; margin-top: 2px;">${etiquetaRareza}</div>
+        </div>
+        ${pieHtml}
+    `;
+    return card;
 }
 
 function renderizarTienda() {
-    const grid = document.getElementById("grid-tienda-avatares");
-    if (!grid || typeof jugadores === "undefined") return;
+    const gridDestacados = document.getElementById("grid-tienda-destacados");
+    const gridDiarios = document.getElementById("grid-tienda-diarios");
+    if (!gridDestacados || !gridDiarios) return;
 
     const p = obtenerDatosPerfil();
     const comprados = new Set(["mark.webp", ...(p.avataresComprados || [])]);
-    const filtro = (document.getElementById("buscador-tienda")?.value || "").trim().toLowerCase();
+    const { destacados, diarios } = obtenerRotacionDiariaTienda();
 
-    const vistos = new Set();
-    const catalogo = [];
-    jugadores.forEach(j => {
-        if (j.foto && !vistos.has(j.foto)) {
-            vistos.add(j.foto);
-            if (!filtro || j.nombre.toLowerCase().includes(filtro)) {
-                catalogo.push(j);
-            }
-        }
+    gridDestacados.innerHTML = "";
+    destacados.forEach(j => {
+        gridDestacados.appendChild(crearTarjetaOG(j, 300, true, comprados, p.monedas));
     });
 
-    grid.innerHTML = "";
-    catalogo.forEach(j => {
-        const yaLoTiene = comprados.has(j.foto);
-        const puedePagar = p.monedas >= PRECIO_AVATAR_DEFAULT;
-
-        const card = document.createElement("div");
-        card.style.cssText = `background: rgba(255,255,255,0.06); border: 1px solid ${yaLoTiene ? "#80ed99" : "rgba(255,255,255,0.15)"}; border-radius: 12px; padding: 12px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px;`;
-
-        let botonHtml = "";
-        if (yaLoTiene) {
-            botonHtml = `<button disabled style="width: 100%; padding: 7px; border-radius: 8px; border: none; background: rgba(128, 237, 153, 0.2); color: #80ed99; font-weight: bold; font-size: 12px;">✔ En propiedad</button>`;
-        } else if (puedePagar) {
-            botonHtml = `<button onclick="comprarAvatarTienda('${j.foto}', '${j.nombre.replace(/'/g, "\\'")}', ${PRECIO_AVATAR_DEFAULT})" style="width: 100%; padding: 7px; border-radius: 8px; border: none; background: #ffb703; color: #0b132b; font-weight: bold; font-size: 12px; cursor: pointer;">Comprar (${PRECIO_AVATAR_DEFAULT} ⚡)</button>`;
-        } else {
-            botonHtml = `<button disabled style="width: 100%; padding: 7px; border-radius: 8px; border: none; background: #334155; color: #94a3b8; font-weight: bold; font-size: 12px; cursor: not-allowed;">${PRECIO_AVATAR_DEFAULT} ⚡</button>`;
-        }
-
-        card.innerHTML = `
-            <img src="${j.foto}" alt="${j.nombre}" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid ${yaLoTiene ? "#80ed99" : "#ffb703"}; background: #000;">
-            <div style="font-size: 13px; font-weight: bold; color: #fff; line-height: 1.2;">${j.nombre}</div>
-            ${botonHtml}
-        `;
-        grid.appendChild(card);
+    gridDiarios.innerHTML = "";
+    diarios.forEach(j => {
+        gridDiarios.appendChild(crearTarjetaOG(j, 150, false, comprados, p.monedas));
     });
 }
 

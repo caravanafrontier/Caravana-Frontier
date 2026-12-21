@@ -287,6 +287,32 @@
 <button onclick="abrirBuscadorPerfiles()" style="position: fixed; top: 76px; right: 20px; z-index: 2000; background: linear-gradient(180deg, #7209b7 0%, #3a0ca3 100%); color: #ffffff; border: 2px solid #c77dff; padding: 12px 22px; border-radius: 14px; font-weight: bold; font-size: 17px; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.45);">
     👥 Entrenadores
 </button>
+    <!-- Botón flotante de Tienda -->
+<button onclick="abrirTienda()" style="position: fixed; top: 134px; right: 20px; z-index: 2000; background: linear-gradient(180deg, #d97706 0%, #92400e 100%); color: #ffffff; border: 2px solid #fbbf24; padding: 12px 18px; border-radius: 12px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.4);">
+  🛒 Tienda (<span id="contador-monedas-btn">0</span> ⚡)
+</button>
+
+<!-- Ventana emergente de la Tienda -->
+<div id="modal-tienda" onclick="if(event.target === this) cerrarTienda()" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); z-index: 3500; align-items: center; justify-content: center; padding: 15px;">
+  <div style="background: linear-gradient(180deg, #14213d 0%, #0b132b 100%); border: 3px solid #ffb703; border-radius: 18px; width: 100%; max-width: 720px; max-height: 88vh; overflow-y: auto; padding: 22px; color: white; position: relative;">
+    <button onclick="cerrarTienda()" style="position: absolute; top: 14px; right: 14px; background: #e63946; color: white; border: none; border-radius: 8px; width: 32px; height: 32px; font-weight: bold; cursor: pointer;">✕</button>
+    
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid rgba(255, 183, 3, 0.3); padding-bottom: 14px; margin-bottom: 16px; padding-right: 40px;">
+      <div>
+        <h2 style="margin: 0; color: #ffb703; font-size: 22px;">🛒 Tienda Caravana</h2>
+        <p style="margin: 4px 0 0 0; font-size: 12px; color: #90e0ef;">Canjea tus Puntos de Pasión por avatares exclusivos</p>
+      </div>
+      <div style="background: rgba(255, 183, 3, 0.15); border: 2px solid #ffb703; padding: 8px 16px; border-radius: 12px; font-weight: bold; font-size: 16px; color: #ffb703;">
+        Saldo: <span id="saldo-tienda-modal">0</span> ⚡
+      </div>
+    </div>
+
+    <input type="text" id="buscador-tienda" oninput="renderizarTienda()" placeholder="🔍 Buscar avatar de jugador..." style="width: 100%; box-sizing: border-box; padding: 10px 14px; border-radius: 10px; border: 2px solid #4cc9f0; background: #0b132b; color: white; margin-bottom: 16px;">
+
+    <div id="grid-tienda-avatares" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 12px;"></div>
+  </div>
+</div>
+
 
 <!-- Ventana emergente de Ajustes -->
 <div id="modal-ajustes" onclick="if(event.target === this) this.style.display='none'" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.75); justify-content: center; align-items: center; z-index: 3000;">
@@ -654,6 +680,8 @@ function obtenerDatosPerfil() {
         avatar: localStorage.getItem("caravana_avatar_actual") || "mark.webp",
         fondo: localStorage.getItem("caravana_fondo_actual") || "default",
         marco: localStorage.getItem("caravana_marco_actual") || "default",
+        monedas: parseInt(localStorage.getItem("caravana_monedas") || "0", 10),
+        avataresComprados: JSON.parse(localStorage.getItem("caravana_avatares_comprados") || '["mark.webp"]'),
 
         coleccion: JSON.parse(localStorage.getItem("caravana_coleccion_adivinados")) || [],
         nivelesCompletados: JSON.parse(localStorage.getItem("caravanaDiasCompletados")) || [],
@@ -662,6 +690,7 @@ function obtenerDatosPerfil() {
         historialNivelesMedio: JSON.parse(localStorage.getItem("caravanaHistorialDias_medio")) || {}
     };
 }
+
 
 function aplicarEsteticaPerfil() {
     const p = obtenerDatosPerfil();
@@ -674,6 +703,10 @@ function aplicarEsteticaPerfil() {
     document.getElementById("apodo-barra-perfil").innerText = nombreMostrar;
     document.getElementById("apodo-modal-titulo").innerText = nombreMostrar;
     document.getElementById("resumen-progreso-perfil").innerHTML = `📘 Colección: <b>${p.coleccion.length}</b> jugadores`;
+    const spanMonedasBtn = document.getElementById("contador-monedas-btn");
+    if (spanMonedasBtn) spanMonedasBtn.innerText = p.monedas;
+    const spanMonedasModal = document.getElementById("saldo-tienda-modal");
+    if (spanMonedasModal) spanMonedasModal.innerText = p.monedas;
 
     document.getElementById("caja-fijar-apodo").style.display = p.apodo ? "none" : "block";
 
@@ -747,14 +780,7 @@ async function elegirMarcoPerfil(idMarco) {
 function renderizarAvataresYFondos() {
     const p = obtenerDatosPerfil();
     const gridAvatares = document.getElementById("grid-avatares-perfil");
-    const listaImgs = new Set(["mark.webp"]);
-
-    if (typeof jugadores !== "undefined") {
-        p.coleccion.forEach(nombre => {
-            const j = jugadores.find(x => x.nombre.toLowerCase() === nombre.toLowerCase());
-            if (j && j.foto) listaImgs.add(j.foto);
-        });
-    }
+    const listaImgs = new Set(["mark.webp", ...(p.avataresComprados || [])]);
 
     gridAvatares.innerHTML = "";
     listaImgs.forEach(img => {
@@ -762,9 +788,10 @@ function renderizarAvataresYFondos() {
         const btn = document.createElement("img");
         btn.src = img;
         btn.onclick = () => elegirAvatarPerfil(img);
-        btn.style.cssText = `width: 58px; height: 58px; border-radius: 50%; object-fit: cover; cursor: pointer; background: #000; border: ${activo ? "3px solid #ffb703" : "2px solid rgba(255,255,255,0.2)"}; box-shadow: 0 2px 6px rgba(0,0,0,0.6);`;
+        btn.style.cssText = `width: 58px; height: 58px; border-radius: 50%; object-fit: cover; cursor: pointer; background: #000; border: ${activo ? "3px solid #ffb703" : "2px solid rgba(255,255,255,0.2)"}; box-shadow: 0 2px 8px rgba(0,0,0,0.4);`;
         gridAvatares.appendChild(btn);
     });
+
 
     const gridFondos = document.getElementById("grid-fondos-perfil");
     gridFondos.innerHTML = "";
@@ -844,7 +871,9 @@ async function reiniciarProgresoCompleto() {
     localStorage.setItem("caravanaHistorialDias", "{}");
     localStorage.setItem("caravanaDiasCompletados_medio", "[]");
     localStorage.setItem("caravanaHistorialDias_medio", "{}");
-  
+      localStorage.setItem("caravana_monedas", "0");
+    localStorage.setItem("caravana_avatares_comprados", '["mark.webp"]');
+
 
     await guardarProgresoNube();
     location.reload();
@@ -875,6 +904,8 @@ auth.onAuthStateChanged(async (user) => {
             localStorage.setItem("caravanaHistorialDias", JSON.stringify(nube.historialNiveles || {}));
             localStorage.setItem("caravanaDiasCompletados_medio", JSON.stringify(nube.nivelesCompletadosMedio || []));
             localStorage.setItem("caravanaHistorialDias_medio", JSON.stringify(nube.historialNivelesMedio || {}));
+                    localStorage.setItem("caravana_monedas", String(nube.monedas || 0));
+        localStorage.setItem("caravana_avatares_comprados", JSON.stringify(nube.avataresComprados || ["mark.webp"]));
         } else {
             // Cuenta nueva: empezar totalmente desde cero
             localStorage.removeItem("caravana_apodo_fijo");
@@ -884,6 +915,8 @@ auth.onAuthStateChanged(async (user) => {
             localStorage.setItem("caravana_coleccion_adivinados", "[]");
             localStorage.setItem("caravanaDiasCompletados", "[]");
             localStorage.setItem("caravanaHistorialDias", "{}");
+                    localStorage.setItem("caravana_monedas", "0");
+        localStorage.setItem("caravana_avatares_comprados", '["mark.webp"]');
             localStorage.setItem("caravanaDiasCompletados_medio", "[]");
             localStorage.setItem("caravanaHistorialDias_medio", "{}");
             await guardarProgresoNube();
@@ -980,6 +1013,86 @@ function verFichaPublicaEntrenador(u) {
     document.getElementById("publica-medio").innerText = `${(u.nivelesCompletadosMedio || []).length}/30`;
 
     document.getElementById("vista-ficha-publica").style.display = "block";
+}
+const PRECIO_AVATAR_DEFAULT = 150;
+
+async function sumarMonedas(cantidad) {
+    const p = obtenerDatosPerfil();
+    const nuevoSaldo = (p.monedas || 0) + cantidad;
+    localStorage.setItem("caravana_monedas", String(nuevoSaldo));
+    aplicarEsteticaPerfil();
+    await guardarProgresoNube();
+}
+
+function abrirTienda() {
+    aplicarEsteticaPerfil();
+    renderizarTienda();
+    document.getElementById("modal-tienda").style.display = "flex";
+}
+
+function cerrarTienda() {
+    document.getElementById("modal-tienda").style.display = "none";
+}
+
+function renderizarTienda() {
+    const grid = document.getElementById("grid-tienda-avatares");
+    if (!grid || typeof jugadores === "undefined") return;
+
+    const p = obtenerDatosPerfil();
+    const comprados = new Set(["mark.webp", ...(p.avataresComprados || [])]);
+    const filtro = (document.getElementById("buscador-tienda")?.value || "").trim().toLowerCase();
+
+    const vistos = new Set();
+    const catalogo = [];
+    jugadores.forEach(j => {
+        if (j.foto && !vistos.has(j.foto)) {
+            vistos.add(j.foto);
+            if (!filtro || j.nombre.toLowerCase().includes(filtro)) {
+                catalogo.push(j);
+            }
+        }
+    });
+
+    grid.innerHTML = "";
+    catalogo.forEach(j => {
+        const yaLoTiene = comprados.has(j.foto);
+        const puedePagar = p.monedas >= PRECIO_AVATAR_DEFAULT;
+
+        const card = document.createElement("div");
+        card.style.cssText = `background: rgba(255,255,255,0.06); border: 1px solid ${yaLoTiene ? "#80ed99" : "rgba(255,255,255,0.15)"}; border-radius: 12px; padding: 12px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px;`;
+
+        let botonHtml = "";
+        if (yaLoTiene) {
+            botonHtml = `<button disabled style="width: 100%; padding: 7px; border-radius: 8px; border: none; background: rgba(128, 237, 153, 0.2); color: #80ed99; font-weight: bold; font-size: 12px;">✔ En propiedad</button>`;
+        } else if (puedePagar) {
+            botonHtml = `<button onclick="comprarAvatarTienda('${j.foto}', '${j.nombre.replace(/'/g, "\\'")}', ${PRECIO_AVATAR_DEFAULT})" style="width: 100%; padding: 7px; border-radius: 8px; border: none; background: #ffb703; color: #0b132b; font-weight: bold; font-size: 12px; cursor: pointer;">Comprar (${PRECIO_AVATAR_DEFAULT} ⚡)</button>`;
+        } else {
+            botonHtml = `<button disabled style="width: 100%; padding: 7px; border-radius: 8px; border: none; background: #334155; color: #94a3b8; font-weight: bold; font-size: 12px; cursor: not-allowed;">${PRECIO_AVATAR_DEFAULT} ⚡</button>`;
+        }
+
+        card.innerHTML = `
+            <img src="${j.foto}" alt="${j.nombre}" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 2px solid ${yaLoTiene ? "#80ed99" : "#ffb703"}; background: #000;">
+            <div style="font-size: 13px; font-weight: bold; color: #fff; line-height: 1.2;">${j.nombre}</div>
+            ${botonHtml}
+        `;
+        grid.appendChild(card);
+    });
+}
+
+async function comprarAvatarTienda(foto, nombre, precio) {
+    const p = obtenerDatosPerfil();
+    if (p.monedas < precio) return;
+    if (!confirm(`¿Comprar el avatar de ${nombre} por ${precio} ⚡?`)) return;
+
+    const nuevosComprados = Array.from(new Set([...(p.avataresComprados || ["mark.webp"]), foto]));
+    const nuevoSaldo = p.monedas - precio;
+
+    localStorage.setItem("caravana_monedas", String(nuevoSaldo));
+    localStorage.setItem("caravana_avatares_comprados", JSON.stringify(nuevosComprados));
+
+    aplicarEsteticaPerfil();
+    renderizarTienda();
+    await guardarProgresoNube();
 }
 
 

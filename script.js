@@ -128,7 +128,7 @@ var jugadores = [
     { nombre: "Robert Mayer", equipo: "Instituto Occult", posicion: "Centrocampista", elemento: "Tierra", foto: "mayer.webp", logoEquipo: "logo_occult.webp", logoPosicion: "MD.webp", logoElemento: "Tierra.webp" },
     { nombre: "Alexander Brave", equipo: "Instituto Occult", posicion: "Centrocampista", elemento: "Viento", foto: "brave.webp", logoEquipo: "logo_occult.webp", logoPosicion: "MD.webp", logoElemento: "Aire.webp" },
     { nombre: "Johan Tassman", equipo: "Instituto Occult", posicion: "Delantero", elemento: "Bosque", foto: "tassman.webp", logoEquipo: "logo_occult.webp", logoPosicion: "DL.webp", logoElemento: "Bosque.webp" },
-    { nombre: "Troy Moon", equipo: "Instituto Occult", posicion: "Delantero", elemento: "Fuego", foto: "manning_moon.webp", logoEquipo: "logo_occult.webp", logoPosicion: "DL.webp", logoElemento: "Fuego.webp" },
+    { nombre: "Troy Moon", equipo: "Instituto Occult", posicion: "Delantero", elemento: "Fuego", foto: "troy_moon.webp", logoEquipo: "logo_occult.webp", logoPosicion: "DL.webp", logoElemento: "Fuego.webp" },
     { nombre: "Burt Wolf", equipo: "Instituto Occult", posicion: "Delantero", elemento: "Fuego", foto: "wolf.webp", logoEquipo: "logo_occult.webp", logoPosicion: "DL.webp", logoElemento: "Fuego.webp" },
     { nombre: "Rob Crombie", equipo: "Instituto Occult", posicion: "Portero", elemento: "Viento", foto: "crombie.webp", logoEquipo: "logo_occult.webp", logoPosicion: "PR.webp", logoElemento: "Aire.webp" },
     { nombre: "Chuck Dollman", equipo: "Instituto Occult", posicion: "Defensa", elemento: "Bosque", foto: "dollman.webp", logoEquipo: "logo_occult.webp", logoPosicion: "DF.webp", logoElemento: "Bosque.webp" },

@@ -943,7 +943,7 @@ var jugadores = [
 
 { nombre: "Ringo Saturn", equipo: "Instituto Universal", saga: "GO", posicion: "Portero", elemento: "Montaña", foto: "saturn.webp", logoEquipo: "logo_universal.webp", logoSaga: "logo_go.webp", logoPosicion: "GK.webp", logoElemento: "Montana.webp" },
 { nombre: "Auberon Ouranos", equipo: "Instituto Universal", saga: "GO", posicion: "Defensa", elemento: "Bosque", foto: "ouranos.webp", logoEquipo: "logo_universal.webp", logoSaga: "logo_go.webp", logoPosicion: "DF.webp", logoElemento: "Bosque.webp" },
-{ nombre: "Manning Moon", equipo: "Instituto Universal", saga: "GO", posicion: "Defensa", elemento: "Bosque", foto: "moon.webp", logoEquipo: "logo_universal.webp", logoSaga: "logo_go.webp", logoPosicion: "DF.webp", logoElemento: "Bosque.webp" },
+{ nombre: "Manning Moon", equipo: "Instituto Universal", saga: "GO", posicion: "Defensa", elemento: "Bosque", foto: "manning.webp", logoEquipo: "logo_universal.webp", logoSaga: "logo_go.webp", logoPosicion: "DF.webp", logoElemento: "Bosque.webp" },
 { nombre: "Terran Gaea", equipo: "Instituto Universal", saga: "GO", posicion: "Defensa", elemento: "Montaña", foto: "gaea.webp", logoEquipo: "logo_universal.webp", logoSaga: "logo_go.webp", logoPosicion: "DF.webp", logoElemento: "Montana.webp" },
 { nombre: "Crateris Mercury", equipo: "Instituto Universal", saga: "GO", posicion: "Defensa", elemento: "Aire", foto: "crateris_mercury.webp", logoEquipo: "logo_universal.webp", logoSaga: "logo_go.webp", logoPosicion: "DF.webp", logoElemento: "Aire.webp" },
 { nombre: "Nix Pluto", equipo: "Instituto Universal", saga: "GO", posicion: "Centrocampista", elemento: "Fuego", foto: "pluto.webp", logoEquipo: "logo_universal.webp", logoSaga: "logo_go.webp", logoPosicion: "MD.webp", logoElemento: "Fuego.webp" },

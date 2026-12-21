@@ -694,7 +694,7 @@ var jugadores = [
     { nombre: "Ian C. Wincy", equipo: "Equipo de Garshield", posicion: "Defensa", elemento: "Bosque", foto: "wincy.webp", logoEquipo: "logo_garshield.webp", logoPosicion: "DF.webp", logoElemento: "Bosque.webp", saga: "IE3", logoSaga: "saga_ie3.svg" },
     { nombre: "Bandy Horsman", equipo: "Equipo de Garshield", posicion: "Centrocampista", elemento: "Montaña", foto: "horsman.webp", logoEquipo: "logo_garshield.webp", logoPosicion: "MD.webp", logoElemento: "Montaña.webp", saga: "IE3", logoSaga: "saga_ie3.svg" },
     { nombre: "Ali Caiman", equipo: "Equipo de Garshield", posicion: "Delantero", elemento: "Aire", foto: "caiman.webp", logoEquipo: "logo_garshield.webp", logoPosicion: "DL.webp", logoElemento: "Aire.webp", saga: "IE3", logoSaga: "saga_ie3.svg" },
-    { nombre: "Chris Ellis", equipo: "Equipo de Garshield", posicion: "Defensa", elemento: "Aire", foto: "ellis.webp", logoEquipo: "logo_garshield.webp", logoPosicion: "DF.webp", logoElemento: "Aire.webp", saga: "IE3", logoSaga: "saga_ie3.svg" }
+    { nombre: "Chris Ellis", equipo: "Equipo de Garshield", posicion: "Defensa", elemento: "Aire", foto: "ellis.webp", logoEquipo: "logo_garshield.webp", logoPosicion: "DF.webp", logoElemento: "Aire.webp", saga: "IE3", logoSaga: "saga_ie3.svg" },
 { nombre: "Ishmael Ahab", equipo: "Cala Pirata", saga: "GO", posicion: "Portero", elemento: "Aire", foto: "ishmael.webp", logoEquipo: "logo_cala_pirata.webp", logoSaga: "logo_go.webp", logoPosicion: "GK.webp", logoElemento: "Aire.webp" },
 { nombre: "Octavus Kraken", equipo: "Cala Pirata", saga: "GO", posicion: "Defensa", elemento: "Fuego", foto: "octavus.webp", logoEquipo: "logo_cala_pirata.webp", logoSaga: "logo_go.webp", logoPosicion: "DF.webp", logoElemento: "Fuego.webp" },
 { nombre: "Roger Jolly", equipo: "Cala Pirata", saga: "GO", posicion: "Defensa", elemento: "Montaña", foto: "roger.webp", logoEquipo: "logo_cala_pirata.webp", logoSaga: "logo_go.webp", logoPosicion: "DF.webp", logoElemento: "Montana.webp" },
@@ -1023,7 +1023,7 @@ var jugadores = [
 { nombre: "Arthur Ascot", equipo: "Royal Academy (GO)", saga: "GO", posicion: "Defensa", elemento: "Aire", foto: "ascot.webp", logoEquipo: "logo_royal_academy_go.webp", logoSaga: "logo_go.webp", logoPosicion: "DF.webp", logoElemento: "Aire.webp" },
 { nombre: "Stuart St. John", equipo: "Royal Academy (GO)", saga: "GO", posicion: "Defensa", elemento: "Bosque", foto: "st_john.webp", logoEquipo: "logo_royal_academy_go.webp", logoSaga: "logo_go.webp", logoPosicion: "DF.webp", logoElemento: "Bosque.webp" },
 { nombre: "Wenceslas Wales", equipo: "Royal Academy (GO)", saga: "GO", posicion: "Delantero", elemento: "Fuego", foto: "wales.webp", logoEquipo: "logo_royal_academy_go.webp", logoSaga: "logo_go.webp", logoPosicion: "FW.webp", logoElemento: "Fuego.webp" },
-{ nombre: "Yorick York", equipo: "Royal Academy (GO)", saga: "GO", posicion: "Centrocampista", elemento: "Montaña", foto: "york.webp", logoEquipo: "logo_royal_academy_go.webp", logoSaga: "logo_go.webp", logoPosicion: "MD.webp", logoElemento: "Montana.webp" },
+{ nombre: "Yorick York", equipo: "Royal Academy (GO)", saga: "GO", posicion: "Centrocampista", elemento: "Montaña", foto: "york.webp", logoEquipo: "logo_royal_academy_go.webp", logoSaga: "logo_go.webp", logoPosicion: "MD.webp", logoElemento: "Montana.webp" }
 
 
 

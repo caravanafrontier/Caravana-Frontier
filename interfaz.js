@@ -377,7 +377,16 @@ function abrirColeccion() {
 
     listaEquiposColeccion = equiposUnicos;
     paginaActualColeccion = 0;
+
+    const inputBusq = document.getElementById("buscador-album-unificado");
+    if (inputBusq) inputBusq.value = "";
+    const btnLimpiar = document.getElementById("btn-limpiar-album");
+    if (btnLimpiar) btnLimpiar.style.display = "none";
+    const ficha = document.getElementById("ficha-detalle-album");
+    if (ficha) ficha.style.display = "none";
+
     document.getElementById("modal-coleccion").style.display = "flex";
+    renderizarBarraLogosEquipos();
     renderizarPaginaColeccion();
 }
 
@@ -385,49 +394,170 @@ function cerrarColeccion() {
     document.getElementById("modal-coleccion").style.display = "none";
 }
 
+function renderizarBarraLogosEquipos() {
+    const barra = document.getElementById("barra-logos-equipos");
+    if (!barra) return;
+    barra.innerHTML = "";
+
+    listaEquiposColeccion.forEach((eq, idx) => {
+        const activo = idx === paginaActualColeccion && !(document.getElementById("buscador-album-unificado")?.value.trim());
+        const btn = document.createElement("button");
+        btn.title = eq.nombre;
+        btn.onclick = () => {
+            const inputBusq = document.getElementById("buscador-album-unificado");
+            if (inputBusq) inputBusq.value = "";
+            const btnLimpiar = document.getElementById("btn-limpiar-album");
+            if (btnLimpiar) btnLimpiar.style.display = "none";
+            paginaActualColeccion = idx;
+            renderizarBarraLogosEquipos();
+            renderizarPaginaColeccion();
+        };
+        btn.style.cssText = `
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            border: ${activo ? "2px solid #ffb703" : "1px solid #3a506b"};
+            background: ${activo ? "rgba(255, 183, 3, 0.2)" : "rgba(255, 255, 255, 0.05)"};
+            padding: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.12s ease;
+        `;
+        btn.innerHTML = eq.logo
+            ? `<img src="${eq.logo}" alt="${eq.nombre}" style="width: 32px; height: 32px; object-fit: contain;">`
+            : `<span style="font-size: 10px; color: #fff; font-weight: bold;">${eq.nombre.slice(0, 3)}</span>`;
+        barra.appendChild(btn);
+    });
+}
+
 function cambiarPaginaColeccion(direccion) {
     if (listaEquiposColeccion.length === 0) return;
     paginaActualColeccion += direccion;
     if (paginaActualColeccion < 0) paginaActualColeccion = listaEquiposColeccion.length - 1;
     if (paginaActualColeccion >= listaEquiposColeccion.length) paginaActualColeccion = 0;
+    renderizarBarraLogosEquipos();
     renderizarPaginaColeccion();
+}
+
+function limpiarBusquedaAlbum() {
+    const inputBusq = document.getElementById("buscador-album-unificado");
+    if (inputBusq) inputBusq.value = "";
+    const btnLimpiar = document.getElementById("btn-limpiar-album");
+    if (btnLimpiar) btnLimpiar.style.display = "none";
+    renderizarBarraLogosEquipos();
+    renderizarPaginaColeccion();
+}
+
+function filtrarAlbumUnificado() {
+    const texto = (document.getElementById("buscador-album-unificado")?.value || "").trim().toLowerCase();
+    const btnLimpiar = document.getElementById("btn-limpiar-album");
+    const cabeceraEquipo = document.getElementById("cabecera-equipo-album");
+
+    if (!texto) {
+        if (btnLimpiar) btnLimpiar.style.display = "none";
+        if (cabeceraEquipo) cabeceraEquipo.style.display = "flex";
+        renderizarBarraLogosEquipos();
+        renderizarPaginaColeccion();
+        return;
+    }
+
+    if (btnLimpiar) btnLimpiar.style.display = "block";
+    if (cabeceraEquipo) cabeceraEquipo.style.display = "none";
+    renderizarBarraLogosEquipos();
+
+    const resultados = jugadores.filter(j => j.nombre.toLowerCase().includes(texto));
+    dibujarCromosAlbum(resultados, true);
 }
 
 function renderizarPaginaColeccion() {
     const adivinados = obtenerAdivinadosGuardados();
-    document.getElementById("progreso-coleccion-global").innerText = "Jugadores desbloqueados: " + adivinados.length + " / " + jugadores.length;
+    document.getElementById("progreso-coleccion-global").innerText = `Jugadores desbloqueados: ${adivinados.length} / ${jugadores.length}`;
+
+    const cabeceraEquipo = document.getElementById("cabecera-equipo-album");
+    if (cabeceraEquipo) cabeceraEquipo.style.display = "flex";
 
     const equipoActual = listaEquiposColeccion[paginaActualColeccion];
     document.getElementById("coleccion-nombre-equipo").innerText = equipoActual.nombre;
     document.getElementById("coleccion-logo-equipo").src = equipoActual.logo;
-    document.getElementById("coleccion-paginacion").innerText = "Página " + (paginaActualColeccion + 1) + " de " + listaEquiposColeccion.length;
+    document.getElementById("coleccion-paginacion").innerText = `Equipo ${paginaActualColeccion + 1} de ${listaEquiposColeccion.length}`;
 
     const jugadoresDelEquipo = jugadores.filter(j => j.equipo === equipoActual.nombre);
+    dibujarCromosAlbum(jugadoresDelEquipo, false);
+}
+
+function dibujarCromosAlbum(listaJugadores, esBusqueda) {
+    const adivinados = obtenerAdivinadosGuardados();
     const grid = document.getElementById("grid-cromos-equipo");
     grid.innerHTML = "";
 
-    jugadoresDelEquipo.forEach(j => {
+    if (listaJugadores.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; color: #94a3b8; padding: 20px;">No se encontraron jugadores con ese nombre.</div>`;
+        return;
+    }
+
+    listaJugadores.forEach(j => {
         const desbloqueado = adivinados.includes(j.nombre);
         const cromo = document.createElement("div");
-        cromo.style.background = desbloqueado ? "rgba(28, 37, 65, 0.95)" : "rgba(11, 19, 43, 0.75)";
-        cromo.style.border = desbloqueado ? "2px solid #ffb703" : "2px dashed #3a506b";
-        cromo.style.borderRadius = "10px";
-        cromo.style.padding = "8px";
-        cromo.style.textAlign = "center";
+        cromo.style.cssText = `
+            background: ${desbloqueado ? "rgba(28, 37, 65, 0.95)" : "rgba(11, 19, 43, 0.75)"};
+            border: ${desbloqueado ? "2px solid #ffb703" : "2px dashed #3a506b"};
+            border-radius: 10px;
+            padding: 8px;
+            text-align: center;
+            cursor: ${desbloqueado ? "pointer" : "default"};
+            position: relative;
+            transition: transform 0.12s ease;
+        `;
+
+        if (desbloqueado) {
+            cromo.onmouseenter = () => cromo.style.transform = "scale(1.03)";
+            cromo.onmouseleave = () => cromo.style.transform = "scale(1)";
+            cromo.onclick = () => mostrarFichaJugadorAlbum(j);
+        }
 
         const estiloImg = desbloqueado
-            ? "width: 72px; height: 72px; object-fit: cover; border-radius: 8px; margin-bottom: 6px;"
-            : "width: 72px; height: 72px; object-fit: cover; border-radius: 8px; margin-bottom: 6px; filter: brightness(0) drop-shadow(0 0 3px rgba(76, 201, 240, 0.6));";
+            ? "width: 68px; height: 68px; object-fit: cover; border-radius: 8px; margin-bottom: 6px;"
+            : "width: 68px; height: 68px; object-fit: cover; border-radius: 8px; margin-bottom: 6px; filter: brightness(0) drop-shadow(0 0 3px rgba(76, 201, 240, 0.6));";
 
         const nombreMostrar = desbloqueado ? j.nombre : "???";
         const colorTexto = desbloqueado ? "#ffffff" : "#6c757d";
+        const badgeEstado = desbloqueado
+            ? `<span style="position: absolute; top: 5px; right: 5px; background: #16a34a; color: #fff; font-size: 9px; font-weight: bold; padding: 2px 5px; border-radius: 6px;">✔</span>`
+            : `<span style="position: absolute; top: 5px; right: 5px; background: #1e293b; color: #94a3b8; font-size: 9px; padding: 2px 5px; border-radius: 6px;">🔒</span>`;
 
-        cromo.innerHTML = '<img src="' + (j.foto || "") + '" style="' + estiloImg + '">' +
-            '<div style="font-size: 12px; font-weight: bold; color: ' + colorTexto + '; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">' + nombreMostrar + '</div>';
+        const subEquipo = esBusqueda && desbloqueado
+            ? `<div style="font-size: 10px; color: #90e0ef; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px;">${j.equipo || ""}</div>`
+            : "";
 
+        cromo.innerHTML = `
+            ${badgeEstado}
+            <img src="${j.foto || ""}" style="${estiloImg}">
+            <div style="font-size: 12px; font-weight: bold; color: ${colorTexto}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${nombreMostrar}</div>
+            ${subEquipo}
+        `;
         grid.appendChild(cromo);
     });
 }
+
+function mostrarFichaJugadorAlbum(j) {
+    const ficha = document.getElementById("ficha-detalle-album");
+    if (!ficha) return;
+
+    document.getElementById("album-ficha-foto").src = j.foto || "";
+    document.getElementById("album-ficha-logo").src = j.logoEquipo || "";
+    document.getElementById("album-ficha-nombre").innerText = j.nombre || "";
+    document.getElementById("album-ficha-equipo").innerText = j.equipo || "Desconocido";
+    document.getElementById("album-ficha-posicion").innerText = j.posicion || "Desconocida";
+    document.getElementById("album-ficha-elemento").innerText = j.elemento || "Desconocido";
+    document.getElementById("album-ficha-saga").innerText = j.saga || "Inazuma Eleven";
+
+    ficha.style.display = "block";
+    ficha.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
 // ------------------------------------------------------------------
 // DICCIONARIO COMPLETO DE ALIAS (ZEUS Y ACADEMIA ALIUS)
 // ------------------------------------------------------------------

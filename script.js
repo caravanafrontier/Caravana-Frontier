@@ -55,7 +55,7 @@ var jugadores = [
     { nombre: "Dom Foreman", equipo: "Inazuma Eleven (Veteranos)", posicion: "Centrocampista", elemento: "Fuego", foto: "foreman.webp", logoEquipo: "logo_inazuma_original.webp", logoPosicion: "MD.webp", logoElemento: "Fuego.webp" },
     { nombre: "Slot MacHines", equipo: "Inazuma Eleven (Veteranos)", posicion: "Defensa", elemento: "Bosque", foto: "machines.webp", logoEquipo: "logo_inazuma_original.webp", logoPosicion: "DF.webp", logoElemento: "Bosque.webp" },
     { nombre: "Bill Steakspear", equipo: "Inazuma Eleven (Veteranos)", posicion: "Defensa", elemento: "Tierra", foto: "steakspear.webp", logoEquipo: "logo_inazuma_original.webp", logoPosicion: "DF.webp", logoElemento: "Tierra.webp" },
-    { nombre: "Herman Muller", equipo: "Kids FC", posicion: "Portero", elemento: "Viento", foto: "muller.webp", logoEquipo: "logo_kids_fc.webp", logoPosicion: "PR.webp", logoElemento: "Aire.webp" },
+    { nombre: "Herman Muller", equipo: "Kids FC", posicion: "Portero", elemento: "Viento", foto: "herman.webp", logoEquipo: "logo_kids_fc.webp", logoPosicion: "PR.webp", logoElemento: "Aire.webp" },
     { nombre: "Keth Claus", equipo: "Kids FC", posicion: "Defensa", elemento: "Tierra", foto: "claus.webp", logoEquipo: "logo_kids_fc.webp", logoPosicion: "DF.webp", logoElemento: "Tierra.webp" },
     { nombre: "Robert Silver", equipo: "Kids FC", posicion: "Defensa", elemento: "Viento", foto: "silver.webp", logoEquipo: "logo_kids_fc.webp", logoPosicion: "DF.webp", logoElemento: "Aire.webp" },
     { nombre: "Izzy Island", equipo: "Kids FC", posicion: "Defensa", elemento: "Tierra", foto: "izzy.webp", logoEquipo: "logo_kids_fc.webp", logoPosicion: "DF.webp", logoElemento: "Tierra.webp" },

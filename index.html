@@ -292,50 +292,52 @@
   🛒 Tienda (<span id="contador-monedas-btn">0</span> ⚡)
 </button>
 
-<!-- Ventana emergente de la Tienda estilo OG -->
+<!-- Ventana emergente de la Tienda estilo OG (1 Legendario + 3 Épicos + 6 Comunes) -->
 <div id="modal-tienda" onclick="if(event.target === this) cerrarTienda()" style="display: none; position: fixed; inset: 0; background: rgba(5, 10, 24, 0.92); z-index: 3500; align-items: center; justify-content: center; padding: 15px;">
-  <div style="background: linear-gradient(180deg, #101c3d 0%, #090f24 100%); border: 3px solid #3b82f6; border-radius: 16px; width: 100%; max-width: 960px; max-height: 90vh; overflow-y: auto; padding: 22px; color: white; position: relative; box-shadow: 0 0 40px rgba(0,0,0,0.8);">
+  <div style="background: linear-gradient(180deg, #101c3d 0%, #090f24 100%); border: 3px solid #3b82f6; border-radius: 16px; width: 100%; max-width: 980px; max-height: 90vh; overflow-y: auto; padding: 22px; color: white; position: relative; box-shadow: 0 0 40px rgba(0,0,0,0.85);">
     <button onclick="cerrarTienda()" style="position: absolute; top: 14px; right: 14px; background: #e63946; color: white; border: none; border-radius: 8px; width: 34px; height: 34px; font-weight: bold; cursor: pointer; font-size: 16px;">✕</button>
 
     <!-- Cabecera Tienda -->
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 2px solid rgba(59, 130, 246, 0.35); padding-bottom: 14px; margin-bottom: 18px; padding-right: 42px;">
       <div>
         <h2 style="margin: 0; color: #ffffff; font-size: 24px; text-transform: uppercase; letter-spacing: 1px;">🛒 Tienda de Objetos</h2>
-        <p style="margin: 4px 0 0 0; font-size: 12px; color: #93c5fd;">Rotación diaria de 10 avatares exclusivos</p>
+        <p style="margin: 4px 0 0 0; font-size: 12px; color: #93c5fd;">Rotación diaria: 1 Legendario, 3 Épicos y 6 Comunes</p>
       </div>
       <div style="background: #0f172a; border: 2px solid #fbbf24; padding: 8px 16px; border-radius: 10px; font-weight: bold; font-size: 16px; color: #fbbf24;">
         Saldo: <span id="saldo-tienda-modal">0</span> ⚡
       </div>
     </div>
 
-    <!-- Contenedor 2 Columnas estilo Fortnite OG -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: start;">
+    <!-- Contenedor 2 Columnas -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; align-items: start;">
       
-      <!-- Columna Izquierda: DESTACADOS (2 cartas grandes) -->
+      <!-- Columna Izquierda: DESTACADOS (1 Legendario gigante + 3 Épicos en fila) -->
       <div>
         <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(30, 58, 138, 0.5); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; border-left: 4px solid #f59e0b;">
           <span style="font-weight: bold; font-size: 13px; letter-spacing: 1px; color: #fbbf24;">★ DESTACADOS</span>
           <span id="timer-tienda-destacados" style="font-size: 12px; color: #cbd5e1; font-family: monospace;">--:--:--</span>
         </div>
-        <div id="grid-tienda-destacados" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;"></div>
+        <div id="grid-tienda-legendario" style="margin-bottom: 10px;"></div>
+        <div id="grid-tienda-epicos" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;"></div>
       </div>
 
-      <!-- Columna Derecha: ARTÍCULOS DIARIOS (8 cartas medianas) -->
+      <!-- Columna Derecha: ARTÍCULOS DIARIOS (6 Comunes en 2 filas de 3) -->
       <div>
         <div style="display: flex; justify-content: space-between; align-items: center; background: rgba(30, 58, 138, 0.5); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; border-left: 4px solid #38bdf8;">
           <span style="font-weight: bold; font-size: 13px; letter-spacing: 1px; color: #7dd3fc;">ARTÍCULOS DIARIOS</span>
           <span id="timer-tienda-diarios" style="font-size: 12px; color: #cbd5e1; font-family: monospace;">--:--:--</span>
         </div>
-        <div id="grid-tienda-diarios" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(105px, 1fr)); gap: 10px;"></div>
+        <div id="grid-tienda-diarios" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;"></div>
       </div>
 
     </div>
 
     <div style="margin-top: 18px; text-align: center; font-size: 11px; color: #64748b; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
-      Nota: Los avatares son puramente estéticos para tu Ficha de Entrenador. La tienda cambia cada día a las 00:00.
+      Los avatares son estéticos para tu Ficha de Entrenador. La tienda cambia cada día a las 00:00.
     </div>
   </div>
 </div>
+
 
 
 
@@ -1039,32 +1041,43 @@ function verFichaPublicaEntrenador(u) {
 
     document.getElementById("vista-ficha-publica").style.display = "block";
 }
-const JUGADORES_DESTACADOS_TIENDA = [
-    // Raimon e Inazuma Japón
-    "mark evans", "axel blaze", "jude sharp", "shawn frost", "nathan swift",
-    "kevin dragonfly", "jack wallside", "hurley kane", "darren lachance",
-    "caleb stonewall", "xavier foster", "jordan greenway", "austin hobbes",
-    "archer hawkins", "scotty banyan", "bobby shearer", "erik eagle",
-    "tori vanguard", "sue hartland", "willy glass", "tod ironside",
-    "tim saunders", "steve grim", "sam kincaid", "max carson", "jim wraith",
 
-    // Rivales de Japón (Imperial, Zeus, Academia Alius, Neo Japón, etc.)
-    "byron love", "david samford", "joseph king", "daniel hatch", "derek swing",
-    "janus", "torch", "gazelle", "bellatrix", "dvalin", "nero", "claire",
-    "zel", "maddox", "mercury", "pandora", "metron", "gocker", "bomber",
-    "thomas felidt", "albert green", "malcolm night", "marvin murdock",
-    "tyler murdock", "thomas murdock", "artie michelson", "henry house",
+}
 
-    // Mundial FFI (Orfeo, Pequeños Gigantes, Dragones de Fuego, etc.)
-    "paolo bianchi", "hide nakata", "angelo gabrini", "gigi blasi", "gianluca zanardi",
-    "hector helio", "drago hill", "keenan difortune", "maxi kuo",
-    "edgar partinus", "thiago torres", "dylan keats", "mark kruger",
-    "changsu choi", "chan soo", "rob cardson", "mac robinson",
-
-    // Película (Equipo Ogro) y Extras
-    "bash lancer", "escar", "callous", 
+const JUGADORES_LEGENDARIOS_TIENDA = [
+  "axel blaze", "jude sharp", "nathan swift", "jack wallside",
+  "shawn froste", "byron love", "xene", "xavier foster",
+  "paolo bianchi", "hector helio", "edgar partinus", "bash lancer",
+  "mystral callous", "seymour hillman", "caleb stonewall", "archer hawkins",
+  "austin hobbes", "thiago torres", "mac robingo"
 ];
 
+const JUGADORES_EPICOS_TIENDA = [
+  "david samford", "joseph king", "darren lachance", "hurley kane",
+  "jordan greenway", "kevin dragonfly", "tod ironside", "timmy saunders",
+  "sam kincaid", "maxwell carson", "steve grim", "jim wraith",
+  "bobby shearer", "erik eagle", "janus", "dvalin",
+  "bryce whittingale", "lars luceafăr", "bump trungus", "lump trungus",
+  "escavan malice", "maddie moonlight", "thomas feldt", "neil turner",
+  "albert green", "john neville", "malcolm night", "marvin murdock",
+  "thomas murdock", "tyler murdock", "nathan jones", "johan tassman",
+  "mark gambling", "paul peabody", "shadow cimmerian", "sail bluesea",
+  "harry snake", "adrian speed", "paul siddon", "apollo light",
+  "jeff iron", "lane war", "danny wood", "artie mishman",
+  "arion matlock", "wesley knox", "jonas demetrius", "henry house",
+  "herman waldon", "derek swing", "daniel hatch", "ben north",
+  "claire lesnow", "albert denver", "lucy hailstone", "dawson foxx",
+  "ving rice", "nelson rockwell", "kim powell", "katie brown",
+  "wilbur watkins", "isabelle trick", "joaquine downtown", "kerry bootgaiter",
+  "max fortune", "marshall artz", "dirk artz", "scott banyan",
+  "cadence soundtown", "grant cook", "bonnie sparks", "ben blowton",
+  "ethan whitering", "claude beacons", "nigel august", "victoria vanguard",
+  "gordon star", "rhona countdown", "dylan bluemoon", "suzette hartland",
+  "carrie mccuring", "ronny metcalf", "zeke valanche", "dolph hensen",
+  "ines", "astaroth", "destra", "changsu choi",
+  "thor stoutberg", "bilal kalil", "diego oro", "víctor garcía",
+  "gigi blasi", "carlos lagarto", "leonardo almeida", "gaiel",
+  "sael", "mark krueger", "dylan keats"
 ];
 
 let intervaloTimerTienda = null;
@@ -1110,26 +1123,32 @@ function iniciarTimerTienda() {
     if (intervaloTimerTienda) clearInterval(intervaloTimerTienda);
     intervaloTimerTienda = setInterval(actualizar, 1000);
 }
+function obtenerCalidadJugador(nombre) {
+    const n = nombre.toLowerCase();
+    if (JUGADORES_LEGENDARIOS_TIENDA.some(leg => n.includes(leg))) return "legendaria";
+    if (JUGADORES_EPICOS_TIENDA.some(ep => n.includes(ep))) return "epica";
+    return "comun";
+}
 
-// Generador determinista diario para que todos los usuarios vean los mismos 10 personajes ese día
 function obtenerRotacionDiariaTienda() {
-    if (typeof jugadores === "undefined") return { destacados: [], diarios: [] };
+    if (typeof jugadores === "undefined") return { legendario: null, epicos: [], comunes: [] };
 
     const hoy = new Date();
     const semillaBase = hoy.getFullYear() * 10000 + (hoy.getMonth() + 1) * 100 + hoy.getDate();
 
     const vistos = new Set();
-    const poolEstrella = [];
-    const poolNormales = [];
+    const poolLegendarios = [];
+    const poolEpicos = [];
+    const poolComunes = [];
 
     jugadores.forEach(j => {
         if (!j.foto || j.foto === "mark.webp" || vistos.has(j.foto)) return;
         vistos.add(j.foto);
 
-        const nombreLower = j.nombre.toLowerCase();
-        const esEstrella = JUGADORES_DESTACADOS_TIENDA.some(star => nombreLower.includes(star));
-        if (esEstrella) poolEstrella.push(j);
-        else poolNormales.push(j);
+        const calidad = obtenerCalidadJugador(j.nombre);
+        if (calidad === "legendaria") poolLegendarios.push(j);
+        else if (calidad === "epica") poolEpicos.push(j);
+        else poolComunes.push(j);
     });
 
     const mezclarConSemilla = (arr, offset) => {
@@ -1137,33 +1156,46 @@ function obtenerRotacionDiariaTienda() {
         let seed = semillaBase + offset;
         for (let i = copia.length - 1; i > 0; i--) {
             seed = (seed * 9301 + 49297) % 233280;
-            const j = Math.floor((seed / 233280) * (i + 1));
-            [copia[i], copia[j]] = [copia[j], copia[i]];
+            const idx = Math.floor((seed / 233280) * (i + 1));
+            [copia[i], copia[idx]] = [copia[idx], copia[i]];
         }
         return copia;
     };
 
-    const estrellasHoy = mezclarConSemilla(poolEstrella, 17).slice(0, 2);
-    const restantesEstrella = mezclarConSemilla(poolEstrella, 17).slice(2);
-    const poolCombinadoDiarios = [...poolNormales, ...restantesEstrella];
-    const diariosHoy = mezclarConSemilla(poolCombinadoDiarios, 73).slice(0, 8);
-
-    return { destacados: estrellasHoy, diarios: diariosHoy };
+    return {
+        legendario: mezclarConSemilla(poolLegendarios, 11)[0] || null,
+        epicos: mezclarConSemilla(poolEpicos, 29).slice(0, 3),
+        comunes: mezclarConSemilla(poolComunes, 73).slice(0, 6)
+    };
 }
 
-function crearTarjetaOG(j, precio, esDestacado, comprados, saldoActual) {
+function crearTarjetaOG(j, tamano, comprados, saldoActual) {
+    const calidad = obtenerCalidadJugador(j.nombre);
     const yaLoTiene = comprados.has(j.foto);
-    const puedePagar = saldoActual >= precio;
 
-    // Colores de rareza estilo Fortnite OG (Morado/Dorado para Destacados, Azul/Verde para Diarios)
-    const fondoCard = esDestacado
-        ? "radial-gradient(circle at top, #9333ea 0%, #4c1d95 75%, #2e1065 100%)"
-        : "radial-gradient(circle at top, #0284c7 0%, #1e3a8a 75%, #172554 100%)";
-    const bordeCard = yaLoTiene
-        ? "3px solid #4ade80"
-        : (esDestacado ? "3px solid #fbbf24" : "2px solid #38bdf8");
+    let precio = 150;
+    let etiquetaRareza = "COMÚN";
+    let fondoCard = "radial-gradient(circle at top, #0284c7 0%, #1e3a8a 75%, #172554 100%)";
+    let bordeBase = "2px solid #38bdf8";
+
+    if (calidad === "legendaria") {
+        precio = 500;
+        etiquetaRareza = "LEGENDARIO";
+        fondoCard = "radial-gradient(circle at top, #f97316 0%, #b45309 70%, #78350f 100%)";
+        bordeBase = "3px solid #fde047";
+    } else if (calidad === "epica") {
+        precio = 300;
+        etiquetaRareza = "ÉPICO";
+        fondoCard = "radial-gradient(circle at top, #9333ea 0%, #581c87 75%, #3b0764 100%)";
+        bordeBase = "2px solid #d8b4fe";
+    }
+
+    const puedePagar = saldoActual >= precio;
+    const bordeCard = yaLoTiene ? "3px solid #4ade80" : bordeBase;
+    const esGrande = tamano === "grande";
 
     const card = document.createElement("div");
+    card.className = "card-tienda-og";
     card.style.cssText = `
         background: ${fondoCard};
         border: ${bordeCard};
@@ -1173,30 +1205,29 @@ function crearTarjetaOG(j, precio, esDestacado, comprados, saldoActual) {
         flex-direction: column;
         justify-content: space-between;
         position: relative;
-        box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+        box-shadow: 0 5px 14px rgba(0,0,0,0.5);
         transition: transform 0.15s ease;
     `;
     card.onmouseenter = () => card.style.transform = "scale(1.03)";
     card.onmouseleave = () => card.style.transform = "scale(1)";
 
-    const alturaImg = esDestacado ? "175px" : "92px";
-    const tamanoNombre = esDestacado ? "15px" : "12px";
-    const etiquetaRareza = esDestacado ? "ÉPICO" : "RARO";
+    const alturaImg = esGrande ? "135px" : "74px";
+    const tamanoNombre = esGrande ? "16px" : "11px";
 
     let pieHtml = "";
     if (yaLoTiene) {
-        pieHtml = `<div style="background: #14532d; color: #86efac; padding: 7px 4px; font-weight: bold; font-size: 12px; text-align: center; border-top: 1px solid rgba(255,255,255,0.15);">✔ ADQUIRIDO</div>`;
+        pieHtml = `<div style="background: #14532d; color: #86efac; padding: 6px 4px; font-weight: bold; font-size: 11px; text-align: center; border-top: 1px solid rgba(255,255,255,0.15);">✔ ADQUIRIDO</div>`;
     } else if (puedePagar) {
-        pieHtml = `<button onclick="comprarAvatarTienda('${j.foto}', '${j.nombre.replace(/'/g, "\\'")}', ${precio})" style="width: 100%; border: none; background: #0f172a; color: #fbbf24; padding: 8px 4px; font-weight: bold; font-size: ${esDestacado ? "14px" : "12px"}; cursor: pointer; border-top: 1px solid rgba(255,255,255,0.15);">⚡ ${precio}</button>`;
+        pieHtml = `<button onclick="comprarAvatarTienda('${j.foto}', '${j.nombre.replace(/'/g, "\\'")}', ${precio})" style="width: 100%; border: none; background: #0f172a; color: #fbbf24; padding: 7px 4px; font-weight: bold; font-size: ${esGrande ? "14px" : "11px"}; cursor: pointer; border-top: 1px solid rgba(255,255,255,0.15);">⚡ ${precio}</button>`;
     } else {
-        pieHtml = `<button disabled style="width: 100%; border: none; background: #0f172a; color: #64748b; padding: 8px 4px; font-weight: bold; font-size: ${esDestacado ? "14px" : "12px"}; cursor: not-allowed; border-top: 1px solid rgba(255,255,255,0.1);">⚡ ${precio}</button>`;
+        pieHtml = `<button disabled style="width: 100%; border: none; background: #0f172a; color: #64748b; padding: 7px 4px; font-weight: bold; font-size: ${esGrande ? "14px" : "11px"}; cursor: not-allowed; border-top: 1px solid rgba(255,255,255,0.1);">⚡ ${precio}</button>`;
     }
 
     card.innerHTML = `
-        <div style="padding: ${esDestacado ? "14px 10px 8px" : "8px 6px 4px"}; display: flex; flex-direction: column; align-items: center; text-align: center;">
-            <img src="${j.foto}" alt="${j.nombre}" style="width: ${alturaImg}; height: ${alturaImg}; object-fit: cover; border-radius: ${esDestacado ? "12px" : "8px"}; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.6)); background: rgba(0,0,0,0.25);">
-            <div style="margin-top: 8px; font-weight: 800; font-size: ${tamanoNombre}; text-transform: uppercase; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.8); line-height: 1.15;">${j.nombre}</div>
-            <div style="font-size: 10px; color: rgba(255,255,255,0.75); letter-spacing: 0.5px; margin-top: 2px;">${etiquetaRareza}</div>
+        <div style="padding: ${esGrande ? "12px 10px 8px" : "7px 5px 5px"}; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <img src="${j.foto}" alt="${j.nombre}" onerror="this.closest('.card-tienda-og').style.display='none'" style="width: ${alturaImg}; height: ${alturaImg}; object-fit: cover; border-radius: ${esGrande ? "12px" : "7px"}; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.6)); background: rgba(0,0,0,0.25);">
+            <div style="margin-top: 6px; font-weight: 800; font-size: ${tamanoNombre}; text-transform: uppercase; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.8); line-height: 1.15;">${j.nombre}</div>
+            <div style="font-size: 9px; font-weight: bold; color: rgba(255,255,255,0.85); letter-spacing: 0.5px; margin-top: 2px;">${etiquetaRareza}</div>
         </div>
         ${pieHtml}
     `;
@@ -1204,23 +1235,23 @@ function crearTarjetaOG(j, precio, esDestacado, comprados, saldoActual) {
 }
 
 function renderizarTienda() {
-    const gridDestacados = document.getElementById("grid-tienda-destacados");
-    const gridDiarios = document.getElementById("grid-tienda-diarios");
-    if (!gridDestacados || !gridDiarios) return;
+    const gridLeg = document.getElementById("grid-tienda-legendario");
+    const gridEp = document.getElementById("grid-tienda-epicos");
+    const gridCom = document.getElementById("grid-tienda-diarios");
+    if (!gridLeg || !gridEp || !gridCom) return;
 
     const p = obtenerDatosPerfil();
     const comprados = new Set(["mark.webp", ...(p.avataresComprados || [])]);
-    const { destacados, diarios } = obtenerRotacionDiariaTienda();
+    const { legendario, epicos, comunes } = obtenerRotacionDiariaTienda();
 
-    gridDestacados.innerHTML = "";
-    destacados.forEach(j => {
-        gridDestacados.appendChild(crearTarjetaOG(j, 300, true, comprados, p.monedas));
-    });
+    gridLeg.innerHTML = "";
+    if (legendario) gridLeg.appendChild(crearTarjetaOG(legendario, "grande", comprados, p.monedas));
 
-    gridDiarios.innerHTML = "";
-    diarios.forEach(j => {
-        gridDiarios.appendChild(crearTarjetaOG(j, 150, false, comprados, p.monedas));
-    });
+    gridEp.innerHTML = "";
+    epicos.forEach(j => gridEp.appendChild(crearTarjetaOG(j, "pequena", comprados, p.monedas)));
+
+    gridCom.innerHTML = "";
+    comunes.forEach(j => gridCom.appendChild(crearTarjetaOG(j, "pequena", comprados, p.monedas)));
 }
 
 async function comprarAvatarTienda(foto, nombre, precio) {
@@ -1238,6 +1269,7 @@ async function comprarAvatarTienda(foto, nombre, precio) {
     renderizarTienda();
     await guardarProgresoNube();
 }
+
 
 
     window.addEventListener("DOMContentLoaded", aplicarEsteticaPerfil);

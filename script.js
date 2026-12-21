@@ -1275,10 +1275,15 @@ function comprobarJugador(jugador) {
                 const claveDias = dificultadActual === "medio" ? "caravanaDiasCompletados_medio" : "caravanaDiasCompletados";
         const claveHist = dificultadActual === "medio" ? "caravanaHistorialDias_medio" : "caravanaHistorialDias";
 
-        if (!diasCompletados.includes(diaSeleccionado)) {
+               if (!diasCompletados.includes(diaSeleccionado)) {
             diasCompletados.push(diaSeleccionado);
             localStorage.setItem(claveDias, JSON.stringify(diasCompletados));
+            
+            // Sumar monedas por completar un nivel nuevo
+            const premio = dificultadActual === "medio" ? 100 : 50;
+            if (typeof sumarMonedas === "function") sumarMonedas(premio);
         }
+
              historialPorDia[diaSeleccionado] = [...jugadoresIntentados];
         localStorage.setItem(claveHist, JSON.stringify(historialPorDia));
     }

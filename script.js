@@ -1188,7 +1188,12 @@ var jugadores = [
 { nombre: "Aster", equipo: "Desesperdidos", saga: "Chrono Stones", posicion: "Delantero", elemento: "Fuego", foto: "aster.webp", logoEquipo: "logo_desesperdidos.webp", logoSaga: "logo_chrono_stones.webp", logoPosicion: "DL.webp", logoElemento: "Fuego.webp" },
 { nombre: "Gentian", equipo: "Desesperdidos", saga: "Chrono Stones", posicion: "Delantero", elemento: "Montaña", foto: "gentian.webp", logoEquipo: "logo_desesperdidos.webp", logoSaga: "logo_chrono_stones.webp", logoPosicion: "DL.webp", logoElemento: "Montana.webp" },
 { nombre: "Flora", equipo: "Desesperdidos", saga: "Chrono Stones", posicion: "Delantero", elemento: "Aire", foto: "flora.webp", logoEquipo: "logo_desesperdidos.webp", logoSaga: "logo_chrono_stones.webp", logoPosicion: "DL.webp", logoElemento: "Aire.webp" },
-{ nombre: "Sterne", equipo: "Desesperdidos", saga: "Chrono Stones", posicion: "Delantero", elemento: "Bosque", foto: "sterne.webp", logoEquipo: "logo_desesperdidos.webp", logoSaga: "logo_chrono_stones.webp", logoPosicion: "DL.webp", logoElemento: "Bosque.webp" }
+{ nombre: "Sterne", equipo: "Desesperdidos", saga: "Chrono Stones", posicion: "Delantero", elemento: "Bosque", foto: "sterne.webp", logoEquipo: "logo_desesperdidos.webp", logoSaga: "logo_chrono_stones.webp", logoPosicion: "DL.webp", logoElemento: "Bosque.webp" },
+// Raimon (Chrono Stones)
+{ nombre: "Goldie Lemmon", equipo: "Raimon (CS)", saga: "Chrono Stones", posicion: "Defensa", elemento: "Fuego", foto: "goldie.webp", logoEquipo: "logo_raimon_cs.webp", logoSaga: "logo_chrono_stones.webp", logoPosicion: "DF.webp", logoElemento: "Fuego.webp" },
+{ nombre: "Sor", equipo: "Raimon (CS)", saga: "Chrono Stones", posicion: "Defensa", elemento: "Montaña", foto: "sor.webp", logoEquipo: "logo_raimon_cs.webp", logoSaga: "logo_chrono_stones.webp", logoPosicion: "DF.webp", logoElemento: "Montana.webp" },
+   { nombre: "Vladimir Blade", equipo: "Raimon (CS)", saga: "Chrono Stones", posicion: "Delantero", elemento: "Fuego", foto: "vladimir.webp", logoEquipo: "logo_raimon_cs.webp", logoSaga: "logo_chrono_stones.webp", logoPosicion: "DL.webp", logoElemento: "Fuego.webp" }
+
 
 
 

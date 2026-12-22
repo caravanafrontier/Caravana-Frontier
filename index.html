@@ -921,6 +921,8 @@ auth.onAuthStateChanged(async (user) => {
             localStorage.setItem("caravanaHistorialDias_medio", JSON.stringify(nube.historialNivelesMedio || {}));
                     localStorage.setItem("caravana_monedas", String(nube.monedas || 0));
         localStorage.setItem("caravana_avatares_comprados", JSON.stringify(nube.avataresComprados || ["mark.webp"]));
+            localStorage.setItem("caravana_fondos_comprados", JSON.stringify(nube.fondosComprados || ["default"]));
+
         } else {
             // Cuenta nueva: empezar totalmente desde cero
             localStorage.removeItem("caravana_apodo_fijo");
@@ -930,6 +932,7 @@ auth.onAuthStateChanged(async (user) => {
             localStorage.setItem("caravana_coleccion_adivinados", "[]");
             localStorage.setItem("caravanaDiasCompletados", "[]");
             localStorage.setItem("caravanaHistorialDias", "{}");
+            localStorage.setItem("caravana_fondos_comprados", '["default"]');
                     localStorage.setItem("caravana_monedas", "0");
         localStorage.setItem("caravana_avatares_comprados", '["mark.webp"]');
             localStorage.setItem("caravanaDiasCompletados_medio", "[]");
@@ -1490,6 +1493,7 @@ async function comprarAvatarTienda(foto, nombre, precio) {
   window.comprarAvatarTienda = comprarAvatarTienda;
   window.comprarFondoTienda = comprarFondoTienda;
   window.guardarProgresoNube = guardarProgresoNube;
+      window.abrirBuscadorPerfiles = abrirBuscadorPerfiles;
 })();
 </script>
 

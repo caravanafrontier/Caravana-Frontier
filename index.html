@@ -680,7 +680,6 @@ const FONDOS_LOGROS = [
   { id: "fondo_a9", nombre: "Sello Celestial", precio: 500, rareza: "legendaria", img: "a9.png" }
 ];
 
-];
 
 const MARCOS_LOGROS = [
   { id: "default", nombre: "Marco Raimon", req: 0, claseCss: "marco-estilo-raimon", borde: "3px solid #ffb703", sombra: "0 0 8px rgba(255, 183, 3, 0.5)" }
@@ -829,7 +828,7 @@ function renderizarAvataresYFondos() {
          let textoEstado = "Desbloqueado";
     if (!desbloqueado) {
       textoEstado = `🔒 En Tienda (${f.precio} ⚡)`;
-    } else if (activo) {
+    } A else if (activo) {
       textoEstado = "✅ Equipado";
     }
 

@@ -520,7 +520,7 @@ function dibujarCromosAlbum(listaJugadores, esBusqueda) {
 
         const estiloImg = desbloqueado
             ? "width: 68px; height: 68px; object-fit: cover; border-radius: 8px; margin-bottom: 6px;"
-            : "width: 68px; height: 68px; object-fit: cover; border-radius: 8px; margin-bottom: 6px; filter: brightness(0) drop-shadow(0 0 3px rgba(76, 201, 240, 0.6));";
+                : "width: 68px; height: 68px; object-fit: cover; border-radius: 8px; margin-bottom: 6px; filter: brightness(0.35) grayscale(85%) opacity(0.55);";
 
         const nombreMostrar = desbloqueado ? j.nombre : "???";
         const colorTexto = desbloqueado ? "#ffffff" : "#6c757d";

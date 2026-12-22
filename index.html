@@ -624,7 +624,7 @@ const hostFb = ["www", "gstatic", "com"].join(".");
 
 
 <script>
-    const firebaseConfig = {
+(() => {
     apiKey: "AIzaSyDFuV-yDOuaYumX5GR5I1nd7LZlD2r6sw8",
         authDomain: ["caravana-frontier", "firebaseapp", "com"].join("."),
         projectId: "caravana-frontier",
@@ -1475,7 +1475,23 @@ async function comprarAvatarTienda(foto, nombre, precio) {
 
 
 
-    window.addEventListener("DOMContentLoaded", aplicarEsteticaPerfil);
+  window.addEventListener("DOMContentLoaded", aplicarEsteticaPerfil);
+
+  window.iniciarSesionGoogle = iniciarSesionGoogle;
+  window.cerrarSesionGoogle = cerrarSesionGoogle;
+  window.abrirModalPerfil = abrirModalPerfil;
+  window.cerrarModalPerfil = cerrarModalPerfil;
+  window.guardarApodoDefinitivo = guardarApodoDefinitivo;
+  window.elegirAvatarPerfil = elegirAvatarPerfil;
+  window.elegirFondoPerfil = elegirFondoPerfil;
+  window.elegirMarcoPerfil = elegirMarcoPerfil;
+  window.verFichaPublicaEntrenador = verFichaPublicaEntrenador;
+  window.abrirTienda = abrirTienda;
+  window.cerrarTienda = cerrarTienda;
+  window.comprarAvatarTienda = comprarAvatarTienda;
+  window.comprarFondoTienda = comprarFondoTienda;
+  window.guardarProgresoNube = guardarProgresoNube;
+})();
 </script>
 
 

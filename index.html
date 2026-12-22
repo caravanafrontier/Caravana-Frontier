@@ -666,11 +666,20 @@ const hostFb = ["www", "gstatic", "com"].join(".");
 
 const FONDOS_LOGROS = [
   { id: "default", nombre: "Caravana Clásico", precio: 0, rareza: "comun", img: "" },
-  { id: "fondo_15", nombre: "Aura Relámpago", precio: 250, rareza: "epica", img: "fondo_15.png" },
-  { id: "fondo_30", nombre: "Tormenta de Fuego", precio: 250, rareza: "epica", img: "fondo_30.png" },
-  { id: "fondo_45", nombre: "Energía Alius", precio: 400, rareza: "legendaria", img: "fondo_45.png" },
-  { id: "fondo_60", nombre: "Ventisca Eterna", precio: 400, rareza: "legendaria", img: "fondo_60.png" },
-  { id: "fondo_75", nombre: "Mano Celestial", precio: 500, rareza: "legendaria", img: "fondo_75.png" }
+  // 5 Fondos Épicos (300 ⚡)
+  { id: "fondo_a", nombre: "Pingüino Emperador", precio: 300, rareza: "epica", img: "a.png" },
+  { id: "fondo_a4", nombre: "Espada de Odín", precio: 300, rareza: "epica", img: "a4.png" },
+  { id: "fondo_a5", nombre: "Tornado Dragón", precio: 300, rareza: "epica", img: "a5.png" },
+  { id: "fondo_a6", nombre: "Eclipse Oscuro", precio: 300, rareza: "epica", img: "a6.png" },
+  { id: "fondo_a8", nombre: "Aura Guerrero", precio: 300, rareza: "epica", img: "a8.png" },
+  // 5 Fondos Legendarios (500 ⚡)
+  { id: "fondo_a1", nombre: "Sabiduría Divina", precio: 500, rareza: "legendaria", img: "a1.png" },
+  { id: "fondo_a2", nombre: "Supernova Génesis", precio: 500, rareza: "legendaria", img: "a2.png" },
+  { id: "fondo_a3", nombre: "Lanza Letal Ogro", precio: 500, rareza: "legendaria", img: "a3.png" },
+  { id: "fondo_a7", nombre: "Fulgor Solar", precio: 500, rareza: "legendaria", img: "a7.png" },
+  { id: "fondo_a9", nombre: "Sello Celestial", precio: 500, rareza: "legendaria", img: "a9.png" }
+];
+
 ];
 
 const MARCOS_LOGROS = [
@@ -1338,6 +1347,35 @@ function crearTarjetaOG(j, tamano, comprados, saldoActual) {
     return card;
 }
 
+// Elige exactamente 1 Fondo Legendario y 1 Fondo Épico al día sin repetirse en ciclos de 5 días
+function obtenerFondosDelDia() {
+    const legendarios = FONDOS_LOGROS.filter(f => f.rareza === "legendaria");
+    const epicos = FONDOS_LOGROS.filter(f => f.rareza === "epica");
+    if (legendarios.length === 0 || epicos.length === 0) return [];
+
+    const msPorDia = 86400000;
+    const diaAbsoluto = Math.floor(Date.now() / msPorDia);
+    const totalDiasCiclo = Math.min(legendarios.length, epicos.length); // 5 días sin repetir
+    const cicloActual = Math.floor(diaAbsoluto / totalDiasCiclo);
+    const indiceDia = diaAbsoluto % totalDiasCiclo;
+
+    const barajar = (lista, extraSeed) => {
+        const copia = [...lista];
+        let seed = (cicloActual + 1) * 9973 + extraSeed;
+        for (let i = copia.length - 1; i > 0; i--) {
+            seed = (seed * 9301 + 49297) % 233280;
+            const j = Math.floor((seed / 233280) * (i + 1));
+            [copia[i], copia[j]] = [copia[j], copia[i]];
+        }
+        return copia;
+    };
+
+    const legHoy = barajar(legendarios, 17)[indiceDia];
+    const epHoy = barajar(epicos, 53)[indiceDia];
+
+    return [legHoy, epHoy].filter(Boolean);
+}
+
 function renderizarTienda() {
     const gridLeg = document.getElementById("grid-tienda-legendario");
     const gridEp = document.getElementById("grid-tienda-epicos");
@@ -1361,7 +1399,9 @@ function renderizarTienda() {
 
     if (gridFondos) {
         gridFondos.innerHTML = "";
-        FONDOS_LOGROS.filter(f => f.id !== "default").forEach(f => {
+        const fondosHoy = obtenerFondosDelDia();
+
+        fondosHoy.forEach(f => {
             const yaLoTiene = fondosComprados.has(f.id);
             const puedePagar = p.monedas >= f.precio;
             const esLeg = f.rareza === "legendaria";
@@ -1378,18 +1418,18 @@ function renderizarTienda() {
 
             let pieHtml = "";
             if (yaLoTiene) {
-                pieHtml = `<div style="background: #14532d; color: #86efac; padding: 7px 4px; font-weight: bold; font-size: 11px; text-align: center; border-top: 1px solid rgba(255,255,255,0.15);">✔ ADQUIRIDO</div>`;
+                pieHtml = `<div style="background: #14532d; color: #86efac; padding: 8px 4px; font-weight: bold; font-size: 12px; text-align: center; border-top: 1px solid rgba(255,255,255,0.15);">✔ ADQUIRIDO</div>`;
             } else if (puedePagar) {
-                pieHtml = `<button onclick="comprarFondoTienda('${f.id}', '${f.nombre}', ${f.precio})" style="width: 100%; border: none; background: #0f172a; color: #fbbf24; padding: 8px 4px; font-weight: bold; font-size: 12px; cursor: pointer; border-top: 1px solid rgba(255,255,255,0.15);">⚡ ${f.precio}</button>`;
+                pieHtml = `<button onclick="comprarFondoTienda('${f.id}', '${f.nombre}', ${f.precio})" style="width: 100%; border: none; background: #0f172a; color: #fbbf24; padding: 9px 4px; font-weight: bold; font-size: 13px; cursor: pointer; border-top: 1px solid rgba(255,255,255,0.15);">⚡ ${f.precio}</button>`;
             } else {
-                pieHtml = `<button disabled style="width: 100%; border: none; background: #0f172a; color: #64748b; padding: 8px 4px; font-weight: bold; font-size: 12px; cursor: not-allowed; border-top: 1px solid rgba(255,255,255,0.1);">⚡ ${f.precio}</button>`;
+                pieHtml = `<button disabled style="width: 100%; border: none; background: #0f172a; color: #64748b; padding: 9px 4px; font-weight: bold; font-size: 13px; cursor: not-allowed; border-top: 1px solid rgba(255,255,255,0.1);">⚡ ${f.precio}</button>`;
             }
 
             card.innerHTML = `
-                <div style="padding: 8px; text-align: center;">
-                    <div style="width: 100%; height: 64px; border-radius: 7px; background: url('${f.img}') center/cover no-repeat; border: 1px solid rgba(255,255,255,0.25);"></div>
-                    <div style="margin-top: 7px; font-weight: 800; font-size: 12px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">${f.nombre}</div>
-                    <div style="font-size: 9px; font-weight: bold; color: rgba(255,255,255,0.85); margin-top: 2px;">FONDO ${esLeg ? "LEGENDARIO" : "ÉPICO"}</div>
+                <div style="padding: 10px; text-align: center;">
+                    <div style="width: 100%; height: 110px; border-radius: 8px; background: url('${f.img}') center/cover no-repeat; border: 1px solid rgba(255,255,255,0.3);"></div>
+                    <div style="margin-top: 9px; font-weight: 800; font-size: 13px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">${f.nombre}</div>
+                    <div style="font-size: 10px; font-weight: bold; color: rgba(255,255,255,0.85); margin-top: 2px;">FONDO ${esLeg ? "LEGENDARIO" : "ÉPICO"}</div>
                 </div>
                 ${pieHtml}
             `;
@@ -1397,6 +1437,7 @@ function renderizarTienda() {
         });
     }
 }
+
 
 async function comprarFondoTienda(idFondo, nombre, precio) {
     const p = obtenerDatosPerfil();

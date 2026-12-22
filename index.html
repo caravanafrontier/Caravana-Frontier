@@ -1494,6 +1494,10 @@ async function comprarAvatarTienda(foto, nombre, precio) {
   window.comprarFondoTienda = comprarFondoTienda;
   window.guardarProgresoNube = guardarProgresoNube;
       window.abrirBuscadorPerfiles = abrirBuscadorPerfiles;
+      window.cerrarBuscadorPerfiles = cerrarBuscadorPerfiles;
+  if (typeof filtrarListaEntrenadores === "function") window.filtrarListaEntrenadores = filtrarListaEntrenadores;
+  if (typeof cerrarFichaPublica === "function") window.cerrarFichaPublica = cerrarFichaPublica;
+
 })();
 </script>
 

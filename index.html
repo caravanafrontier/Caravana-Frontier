@@ -310,11 +310,11 @@
       </div>
     </div>
 
-    <!-- Contenedor 2 Columnas -->
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; align-items: start;">
+    <!-- Contenedor Deslizable Horizontal estilo Fortnite (Rueda o barra lateral) -->
+    <div id="carrusel-tienda-og" onwheel="if(event.deltaY !== 0) { this.scrollLeft += event.deltaY; event.preventDefault(); }" style="display: flex; gap: 20px; overflow-x: auto; padding-bottom: 12px; align-items: start; scroll-behavior: smooth;">
       
-      <!-- Columna Izquierda: ESTRELLAS DEL DÍA -->
-      <div>
+      <!-- Columna 1: ESTRELLAS DEL DÍA -->
+      <div style="flex: 0 0 360px;">
         <div style="background: rgba(30, 58, 138, 0.5); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; border-left: 4px solid #f59e0b;">
           <span style="font-weight: bold; font-size: 13px; letter-spacing: 1px; color: #fbbf24;">★ ESTRELLAS DEL DÍA</span>
         </div>
@@ -322,22 +322,23 @@
         <div id="grid-tienda-epicos" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;"></div>
       </div>
 
-      <!-- Columna Derecha: PLANTILLA DEL DÍA -->
-      <div>
+      <!-- Columna 2: PLANTILLA DEL DÍA -->
+      <div style="flex: 0 0 360px;">
         <div style="background: rgba(30, 58, 138, 0.5); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; border-left: 4px solid #38bdf8;">
           <span style="font-weight: bold; font-size: 13px; letter-spacing: 1px; color: #7dd3fc;">⚽ PLANTILLA DEL DÍA</span>
         </div>
         <div id="grid-tienda-diarios" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;"></div>
       </div>
 
-    </div>
+      <!-- Columna 3 (Deslizando a la derecha): FONDOS DE ENTRENADOR -->
+      <div style="flex: 0 0 380px;">
+        <div style="background: rgba(30, 58, 138, 0.5); padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; border-left: 4px solid #a855f7;">
+          <span style="font-weight: bold; font-size: 13px; letter-spacing: 1px; color: #e9d5ff;">🎨 FONDOS DE ENTRENADOR</span>
+        </div>
+        <div id="grid-tienda-fondos" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;"></div>
+      </div>
 
-
-    <div style="margin-top: 18px; text-align: center; font-size: 11px; color: #64748b; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
-      Los avatares son estéticos para tu Ficha de Entrenador. La tienda cambia cada día a las 00:00.
     </div>
-  </div>
-</div>
 
 
 
@@ -663,51 +664,48 @@ const hostFb = ["www", "gstatic", "com"].join(".");
 
 
 
- // CONFIGURACIÓN DE FONDOS Y MARCOS POR LOGROS
 const FONDOS_LOGROS = [
-    { id: "default", nombre: "Caravana Clásico", modo: "libre", req: 0, textoReq: "Desbloqueado", img: "" },
-    { id: "fondo_15", nombre: "Aura Relámpago", modo: "facil", req: 10, textoReq: "10 niveles en Modo Fácil", img: "fondo_15.png" },
-    { id: "fondo_30", nombre: "Tormenta de Fuego", modo: "facil", req: 25, textoReq: "25 niveles en Modo Fácil", img: "fondo_30.png" },
-    { id: "fondo_45", nombre: "Energía Alius", modo: "medio", req: 10, textoReq: "10 niveles en Modo Medio", img: "fondo_45.png" },
-    { id: "fondo_60", nombre: "Ventisca Eterna", modo: "medio", req: 20, textoReq: "20 niveles en Modo Medio", img: "fondo_60.png" },
-    { id: "fondo_75", nombre: "Mano Celestial", modo: "dificil", req: 10, textoReq: "10 niveles en Modo Difícil (Próximamente)", img: "fondo_75.png" }
+  { id: "default", nombre: "Caravana Clásico", precio: 0, rareza: "comun", img: "" },
+  { id: "fondo_15", nombre: "Aura Relámpago", precio: 250, rareza: "epica", img: "fondo_15.png" },
+  { id: "fondo_30", nombre: "Tormenta de Fuego", precio: 250, rareza: "epica", img: "fondo_30.png" },
+  { id: "fondo_45", nombre: "Energía Alius", precio: 400, rareza: "legendaria", img: "fondo_45.png" },
+  { id: "fondo_60", nombre: "Ventisca Eterna", precio: 400, rareza: "legendaria", img: "fondo_60.png" },
+  { id: "fondo_75", nombre: "Mano Celestial", precio: 500, rareza: "legendaria", img: "fondo_75.png" }
 ];
 
 const MARCOS_LOGROS = [
-    { id: "default", nombre: "Marco Raimon", req: 0, claseCss: "marco-estilo-raimon", borde: "3px solid #ffb703", sombra: "0 0 8px rgba(255, 183, 3, 0.5)" }
+  { id: "default", nombre: "Marco Raimon", req: 0, claseCss: "marco-estilo-raimon", borde: "3px solid #ffb703", sombra: "0 0 8px rgba(255, 183, 3, 0.5)" }
 ];
 
-
 function esFondoDesbloqueado(fondoObj, datosPerfil) {
-    if (!fondoObj) return false;
-    if (fondoObj.modo === "libre") return true;
-    if (fondoObj.modo === "facil") return (datosPerfil.nivelesCompletados || []).length >= fondoObj.req;
-    if (fondoObj.modo === "medio") return (datosPerfil.nivelesCompletadosMedio || []).length >= fondoObj.req;
-    if (fondoObj.modo === "dificil") return false;
-    return false;
+  if (!fondoObj) return false;
+  if (fondoObj.id === "default" || fondoObj.precio === 0) return true;
+  const comprados = datosPerfil.fondosComprados || ["default"];
+  return comprados.includes(fondoObj.id);
 }
 
 function esMarcoDesbloqueado(marcoObj, datosPerfil) {
-    if (!marcoObj) return false;
-    if (marcoObj.req === 0) return true;
-    return false;
+  if (!marcoObj) return false;
+  if (marcoObj.req === 0) return true;
+  return false;
 }
 
 function obtenerDatosPerfil() {
-    return {
-        apodo: localStorage.getItem("caravana_apodo_fijo") || "",
-        avatar: localStorage.getItem("caravana_avatar_actual") || "mark.webp",
-        fondo: localStorage.getItem("caravana_fondo_actual") || "default",
-        marco: localStorage.getItem("caravana_marco_actual") || "default",
-        monedas: parseInt(localStorage.getItem("caravana_monedas") || "0", 10),
-        avataresComprados: JSON.parse(localStorage.getItem("caravana_avatares_comprados") || '["mark.webp"]'),
+  return {
+    apodo: localStorage.getItem("caravana_apodo_fijo") || "",
+    avatar: localStorage.getItem("caravana_avatar_actual") || "mark.webp",
+    fondo: localStorage.getItem("caravana_fondo_actual") || "default",
+    marco: localStorage.getItem("caravana_marco_actual") || "default",
+    monedas: parseInt(localStorage.getItem("caravana_monedas") || "0", 10),
+    avataresComprados: JSON.parse(localStorage.getItem("caravana_avatares_comprados") || '["mark.webp"]'),
+    fondosComprados: JSON.parse(localStorage.getItem("caravana_fondos_comprados") || '["default"]'),
 
-        coleccion: JSON.parse(localStorage.getItem("caravana_coleccion_adivinados")) || [],
-        nivelesCompletados: JSON.parse(localStorage.getItem("caravanaDiasCompletados")) || [],
-        historialNiveles: JSON.parse(localStorage.getItem("caravanaHistorialDias")) || {},
-        nivelesCompletadosMedio: JSON.parse(localStorage.getItem("caravanaDiasCompletados_medio")) || [],
-        historialNivelesMedio: JSON.parse(localStorage.getItem("caravanaHistorialDias_medio")) || {}
-    };
+    coleccion: JSON.parse(localStorage.getItem("caravana_coleccion_adivinados")) || [],
+    nivelesCompletados: JSON.parse(localStorage.getItem("caravanaDiasCompletados")) || [],
+    historialNiveles: JSON.parse(localStorage.getItem("caravanaHistorialDias")) || {},
+    nivelesCompletadosMedio: JSON.parse(localStorage.getItem("caravanaDiasCompletados_medio")) || [],
+    historialNivelesMedio: JSON.parse(localStorage.getItem("caravanaHistorialDias_medio")) || {}
+  };
 }
 
 
@@ -819,23 +817,13 @@ function renderizarAvataresYFondos() {
         const desbloqueado = esFondoDesbloqueado(f, p);
         const activo = p.fondo === f.id;
 
-        let textoEstado = "Desbloqueado";
-        if (!desbloqueado) {
-            if (f.modo === "dificil") {
-                textoEstado = "Modo Difícil (Próximamente)";
-            } else {
-                const actual = f.modo === "medio"
-                    ? (p.nivelesCompletadosMedio || []).length
-                    : (p.nivelesCompletados || []).length;
-                const faltan = Math.max(0, f.req - actual);
-                const nombreModo = f.modo === "medio" ? "Medio" : "Fácil";
-                textoEstado = faltan === 1
-                    ? `Adivina 1 jugador más en ${nombreModo} (${actual}/${f.req})`
-                    : `Adivina ${faltan} jugadores más en ${nombreModo} (${actual}/${f.req})`;
-            }
-        } else if (activo) {
-            textoEstado = "✅ Equipado";
-        }
+         let textoEstado = "Desbloqueado";
+    if (!desbloqueado) {
+      textoEstado = `🔒 En Tienda (${f.precio} ⚡)`;
+    } else if (activo) {
+      textoEstado = "✅ Equipado";
+    }
+
 
         const card = document.createElement("div");
         card.onclick = () => { if (desbloqueado) elegirFondoPerfil(f.id); };
@@ -1354,10 +1342,12 @@ function renderizarTienda() {
     const gridLeg = document.getElementById("grid-tienda-legendario");
     const gridEp = document.getElementById("grid-tienda-epicos");
     const gridCom = document.getElementById("grid-tienda-diarios");
+    const gridFondos = document.getElementById("grid-tienda-fondos");
     if (!gridLeg || !gridEp || !gridCom) return;
 
     const p = obtenerDatosPerfil();
     const comprados = new Set(["mark.webp", ...(p.avataresComprados || [])]);
+    const fondosComprados = new Set(["default", ...(p.fondosComprados || [])]);
     const { legendario, epicos, comunes } = obtenerRotacionDiariaTienda();
 
     gridLeg.innerHTML = "";
@@ -1368,7 +1358,63 @@ function renderizarTienda() {
 
     gridCom.innerHTML = "";
     comunes.forEach(j => gridCom.appendChild(crearTarjetaOG(j, "pequena", comprados, p.monedas)));
+
+    if (gridFondos) {
+        gridFondos.innerHTML = "";
+        FONDOS_LOGROS.filter(f => f.id !== "default").forEach(f => {
+            const yaLoTiene = fondosComprados.has(f.id);
+            const puedePagar = p.monedas >= f.precio;
+            const esLeg = f.rareza === "legendaria";
+
+            const fondoCard = esLeg
+                ? "radial-gradient(circle at top, #f97316 0%, #b45309 70%, #78350f 100%)"
+                : "radial-gradient(circle at top, #9333ea 0%, #581c87 75%, #3b0764 100%)";
+            const bordeCard = yaLoTiene
+                ? "3px solid #4ade80"
+                : (esLeg ? "2px solid #fde047" : "2px solid #d8b4fe");
+
+            const card = document.createElement("div");
+            card.style.cssText = `background: ${fondoCard}; border: ${bordeCard}; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 5px 14px rgba(0,0,0,0.5);`;
+
+            let pieHtml = "";
+            if (yaLoTiene) {
+                pieHtml = `<div style="background: #14532d; color: #86efac; padding: 7px 4px; font-weight: bold; font-size: 11px; text-align: center; border-top: 1px solid rgba(255,255,255,0.15);">✔ ADQUIRIDO</div>`;
+            } else if (puedePagar) {
+                pieHtml = `<button onclick="comprarFondoTienda('${f.id}', '${f.nombre}', ${f.precio})" style="width: 100%; border: none; background: #0f172a; color: #fbbf24; padding: 8px 4px; font-weight: bold; font-size: 12px; cursor: pointer; border-top: 1px solid rgba(255,255,255,0.15);">⚡ ${f.precio}</button>`;
+            } else {
+                pieHtml = `<button disabled style="width: 100%; border: none; background: #0f172a; color: #64748b; padding: 8px 4px; font-weight: bold; font-size: 12px; cursor: not-allowed; border-top: 1px solid rgba(255,255,255,0.1);">⚡ ${f.precio}</button>`;
+            }
+
+            card.innerHTML = `
+                <div style="padding: 8px; text-align: center;">
+                    <div style="width: 100%; height: 64px; border-radius: 7px; background: url('${f.img}') center/cover no-repeat; border: 1px solid rgba(255,255,255,0.25);"></div>
+                    <div style="margin-top: 7px; font-weight: 800; font-size: 12px; text-transform: uppercase; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">${f.nombre}</div>
+                    <div style="font-size: 9px; font-weight: bold; color: rgba(255,255,255,0.85); margin-top: 2px;">FONDO ${esLeg ? "LEGENDARIO" : "ÉPICO"}</div>
+                </div>
+                ${pieHtml}
+            `;
+            gridFondos.appendChild(card);
+        });
+    }
 }
+
+async function comprarFondoTienda(idFondo, nombre, precio) {
+    const p = obtenerDatosPerfil();
+    if (p.monedas < precio) return;
+    if (!confirm(`¿Comprar el fondo "${nombre}" por ${precio} ⚡?`)) return;
+
+    const nuevosFondos = Array.from(new Set([...(p.fondosComprados || ["default"]), idFondo]));
+    const nuevoSaldo = p.monedas - precio;
+
+    localStorage.setItem("caravana_monedas", String(nuevoSaldo));
+    localStorage.setItem("caravana_fondos_comprados", JSON.stringify(nuevosFondos));
+    localStorage.setItem("caravana_fondo_actual", idFondo);
+
+    aplicarEsteticaPerfil();
+    renderizarTienda();
+    await guardarProgresoNube();
+}
+
 
 async function comprarAvatarTienda(foto, nombre, precio) {
     const p = obtenerDatosPerfil();

@@ -305,10 +305,16 @@
           Cambia cada 24h &bull; Próxima rotación en <span id="timer-tienda-general" style="color: #fbbf24; font-family: monospace; font-weight: bold;">--:--:--</span>
         </p>
       </div>
+         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <button id="btn-reiniciar-tienda" onclick="reiniciarTiendaPersonal()" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: 2px solid #60a5fa; padding: 8px 14px; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 12px rgba(37,99,235,0.35);">
+        🔄 Reiniciar (50 ⚡)
+      </button>
       <div style="background: #0f172a; border: 2px solid #fbbf24; padding: 8px 16px; border-radius: 10px; font-weight: bold; font-size: 16px; color: #fbbf24;">
         Saldo: <span id="saldo-tienda-modal">0</span> ⚡
       </div>
     </div>
+  </div>
+
 
     <!-- Contenedor Deslizable Horizontal estilo Fortnite (Rueda o barra lateral) -->
     <div id="carrusel-tienda-og" onwheel="if(event.deltaY !== 0) { this.scrollLeft += event.deltaY; event.preventDefault(); }" style="display: flex; gap: 20px; overflow-x: auto; padding-bottom: 12px; align-items: start; scroll-behavior: smooth;">
@@ -1269,8 +1275,14 @@ function obtenerCalidadJugador(nombre) {
 function obtenerRotacionDiariaTienda() {
     if (typeof jugadores === "undefined") return { legendario: null, epicos: [], comunes: [] };
 
-    const hoy = new Date();
-    const semillaBase = hoy.getFullYear() * 10000 + (hoy.getMonth() + 1) * 100 + hoy.getDate();
+   const hoy = new Date();
+  const claveReroll = "caravana_rerolls_" + hoy.toISOString().slice(0, 10);
+  const rerollsHoy = parseInt(localStorage.getItem(claveReroll) || "0", 10);
+  const semillaBase = hoy.getFullYear() * 10000 + (hoy.getMonth() + 1) * 100 + hoy.getDate() + (rerollsHoy * 97);
+
+  const rerollsHoy = parseInt(localStorage.getItem(claveReroll) || "0", 10);
+  const semillaBase = hoy.getFullYear() * 10000 + (hoy.getMonth() + 1) * 100 + hoy.getDate() + (rerollsHoy * 97);
+
 
     const vistos = new Set();
     const poolLegendarios = [];
@@ -1365,8 +1377,8 @@ function crearTarjetaOG(j, tamano, comprados, saldoActual) {
             <div style="margin-top: 6px; font-weight: 800; font-size: ${tamanoNombre}; text-transform: uppercase; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.8); line-height: 1.15;">${j.nombre}</div>
             <div style="font-size: 9px; font-weight: bold; color: rgba(255,255,255,0.85); letter-spacing: 0.5px; margin-top: 2px;">${etiquetaRareza}</div>
         </div>
-        ${pieHtml}
-    `;
+        ${pieHtmSSSSSl}
+    `;S
     return card;
 }
 
@@ -1375,9 +1387,11 @@ function obtenerFondosDelDia() {
     const legendarios = FONDOS_LOGROS.filter(f => f.rareza === "legendaria");
     const epicos = FONDOS_LOGROS.filter(f => f.rareza === "epica");
     if (legendarios.length === 0 || epicos.length === 0) return [];
-
+S
     const msPorDia = 86400000;
-    const diaAbsoluto = Math.floor(Date.now() / msPorDia);
+      const claveReroll = "caravana_rerolls_" + new Date().toISOString().slice(0, 10);
+  const rerollsHoy = parseInt(localStorage.getItem(claveReroll) || "0", 10);
+  const diaAbsoluto = Math.floor(Date.now() / msPorDia) + rerollsHoy;
     const totalDiasCiclo = Math.min(legendarios.length, epicos.length); // 5 días sin repetir
     const cicloActual = Math.floor(diaAbsoluto / totalDiasCiclo);
     const indiceDia = diaAbsoluto % totalDiasCiclo;
@@ -1397,6 +1411,33 @@ function obtenerFondosDelDia() {
     const epHoy = barajar(epicos, 53)[indiceDia];
 
     return [legHoy, epHoy].filter(Boolean);
+}
+async function reiniciarTiendaPersonal() {
+  const saldoActual = parseInt(localStorage.getItem("caravana_monedas") || "0", 10);
+  if (saldoActual < 50) {
+    return alert("❌ Necesitas al menos 50 ⚡ para reiniciar tu tienda.");
+  }
+
+  if (!confirm("¿Gastar 50 ⚡ para generar una nueva rotación en tu tienda ahora mismo? (Solo cambiará para ti)")) {
+    return;
+  }
+
+  const nuevoSaldo = saldoActual - 50;
+  localStorage.setItem("caravana_monedas", String(nuevoSaldo));
+
+  const elBtn = document.getElementById("saldo-tienda-btn");
+  const elMod = document.getElementById("saldo-tienda-modal");
+  if (elBtn) elBtn.innerText = nuevoSaldo;
+  if (elMod) elMod.innerText = nuevoSaldo;
+
+  const claveReroll = "caravana_rerolls_" + new Date().toISOString().slice(0, 10);
+  const rerollsActuales = parseInt(localStorage.getItem(claveReroll) || "0", 10);
+  localStorage.setItem(claveReroll, String(rerollsActuales + 1));
+
+  renderizarTienda();
+  if (typeof guardarProgresoNube === "function") {
+    await guardarProgresoNube();
+  }
 }
 
 function renderizarTienda() {

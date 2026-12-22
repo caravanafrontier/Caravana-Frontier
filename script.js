@@ -1279,10 +1279,19 @@ function comprobarJugador(jugador) {
             diasCompletados.push(diaSeleccionado);
             localStorage.setItem(claveDias, JSON.stringify(diasCompletados));
             
-            // Sumar monedas por completar un nivel nuevo
-            const premio = dificultadActual === "medio" ? 100 : 50;
-            if (typeof sumarMonedas === "function") sumarMonedas(premio);
-        }
+                         // Sumar monedas de forma protegida al completar nivel nuevo
+                    const premio = dificultadActual === "medio" ? 100 : 50;
+                    const saldoActual = parseInt(localStorage.getItem("caravana_monedas") || "0", 10);
+                    const nuevoSaldo = saldoActual + premio;
+                    localStorage.setItem("caravana_monedas", String(nuevoSaldo));
+                    const elBtn = document.getElementById("saldo-tienda-btn");
+                    const elMod = document.getElementById("saldo-tienda-modal");
+                    if (elBtn) elBtn.innerText = nuevoSaldo;
+                    if (elMod) elMod.innerText = nuevoSaldo;
+                    if (typeof window.guardarProgresoNube === "function") {
+                        window.guardarProgresoNube();
+                    }
+
 
              historialPorDia[diaSeleccionado] = [...jugadoresIntentados];
         localStorage.setItem(claveHist, JSON.stringify(historialPorDia));

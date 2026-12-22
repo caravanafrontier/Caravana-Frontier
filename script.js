@@ -1288,12 +1288,12 @@ function comprobarJugador(jugador) {
                     const elMod = document.getElementById("saldo-tienda-modal");
                     if (elBtn) elBtn.innerText = nuevoSaldo;
                     if (elMod) elMod.innerText = nuevoSaldo;
-                    if (typeof window.guardarProgresoNube === "function") {
-                        window.guardarProgresoNube();
-                    }
+                           if (typeof window.guardarProgresoNube === "function") {
+            window.guardarProgresoNube();
+        }
+    }
 
-
-             historialPorDia[diaSeleccionado] = [...jugadoresIntentados];
+      historialPorDia[diaSeleccionado] = [...jugadoresIntentados];
         localStorage.setItem(claveHist, JSON.stringify(historialPorDia));
     }
 }

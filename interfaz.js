@@ -1255,7 +1255,7 @@ async function comprobarGrupoConexiones() {
     }
 
     if (vidasConexiones <= 0) {
-      gruposResueltosConexiones =;
+    gruposResueltosConexiones = new Array(0, 1, 2, 3, 4);
       fichasConexiones = [];
       seleccionadasConexiones = [];
       if (msg) msg.textContent = "💀 Sin intentos. Pulsa en el número de nivel arriba para reintentar.";

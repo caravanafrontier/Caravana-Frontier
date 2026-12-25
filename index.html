@@ -1384,7 +1384,7 @@ function obtenerFondosDelDia() {
     const legendarios = FONDOS_LOGROS.filter(f => f.rareza === "legendaria");
     const epicos = FONDOS_LOGROS.filter(f => f.rareza === "epica");
     if (legendarios.length === 0 || epicos.length === 0) return [];
-S
+
     const msPorDia = 86400000;
       const claveReroll = "caravana_rerolls_" + new Date().toISOString().slice(0, 10);
   const rerollsHoy = parseInt(localStorage.getItem(claveReroll) || "0", 10);

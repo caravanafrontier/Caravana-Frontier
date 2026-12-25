@@ -1190,56 +1190,7 @@ function cargarNivelConexiones(numNivel) {
   renderizarEstadoConexiones();
 }
 
-}
 
-function buscarJugadorEnBD(nombre) {
-  if (typeof jugadores === "undefined") return { nombre, foto: "mark.webp" };
-  const exacto = jugadores.find(j => j.nombre.toLowerCase() === nombre.toLowerCase());
-  return exacto || { nombre, foto: "mark.webp" };
-}
-
-function cargarNivelConexiones(numNivel) {
-  const completados = obtenerNivelesCompletadosConexiones();
-  const maxDesbloqueado = Math.min(NIVELES_CONEXIONES.length, completados.length + 1);
-  if (numNivel > maxDesbloqueado) return;
-
-  nivelConexionesActual = numNivel;
-  const data = NIVELES_CONEXIONES.find(n => n.nivel === numNivel) || NIVELES_CONEXIONES[0];
-
-  vidasConexiones = 4;
-  seleccionadasConexiones = new Array();
-  gruposResueltosConexiones = new Array();
-  fichasConexiones = new Array();
-
-  data.grupos.forEach((g, idxGrupo) => {
-    g.jugadores.slice(0, 4).forEach(nom => {
-      const info = buscarJugadorEnBD(nom);
-      fichasConexiones.push({
-        id: `${idxGrupo}_${info.nombre}`,
-        nombre: info.nombre,
-        foto: info.foto,
-        grupoIdx: idxGrupo
-      });
-    });
-  });
-
-  fichasConexiones.sort(() => Math.random() - 0.5);
-
-  const msg = document.getElementById("conexiones-mensaje");
-  if (msg) {
-    msg.style.color = "#e2e8f0";
-    msg.textContent = `Nivel ${numNivel}: Encuentra los 4 grupos de 4 jugadores que comparten algo en común.`;
-  }
-
-  renderizarSelectorNivelesConexiones();
-  renderizarEstadoConexiones();
-}
-function renderizarEstadoConexiones() {
-  const data = NIVELES_CONEXIONES.find(n => n.nivel === nivelConexionesActual);
-  const elVidas = document.getElementById("conexiones-vidas");
-  if (elVidas) {
-    elVidas.textContent = `Intentos: ${"❤️".repeat(Math.max(0, vidasConexiones))}${"🖤".repeat(Math.max(0, 3 - vidasConexiones))}`;
-  }
 
   const elRes = document.getElementById("conexiones-resueltos");
   if (elRes) {

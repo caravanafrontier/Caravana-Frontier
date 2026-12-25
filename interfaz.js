@@ -14,9 +14,9 @@ function mostrarModo(modo) {
         document.getElementById("pantalla-creador-equipo").style.display = "block";
         actualizarFotoEntrenador();
         cambiarFormacionCampo();
-    } else if (modo === 'adivinar-tecnica') {
-        document.getElementById("pantalla-tecnicas").style.display = "block";
- 
+   } else if (modo === 'conexiones') {
+    document.getElementById("pantalla-conexiones").style.display = "block";
+    cargarNivelConexiones(nivelConexionesActual);
     }
 }
 
@@ -25,6 +25,7 @@ function mostrarMenu() {
     document.getElementById("pantalla-creador-equipo").style.display = "none";
     document.getElementById("pantalla-tecnicas").style.display = "none";
     document.getElementById("pantalla-menu").style.display = "grid";
+    const pCon = document.getElementById("pantalla-conexiones"); if (pCon) pCon.style.display = "none";
 }
 
 function actualizarFotoEntrenador() {
@@ -958,4 +959,309 @@ window.cambiarDificultad = function(nivel) {
     }
 };
 
+// ==========================================
+// MODO CONEXIONES 5x5 (10 NIVELES)
+// ==========================================
+const NIVELES_CONEXIONES = [
+  {
+    nivel: 1,
+    recompensa: 60,
+    grupos: [
+      { categoria: "Jugadores del Instituto Raimon (IE1)", color: "#15803d", jugadores: ["Mark Evans", "Axel Blaze", "Jude Sharp", "Nathan Swift", "Jack Wallside"] },
+      { categoria: "Jugadores de la Royal Academy", color: "#1d4ed8", jugadores: ["Joseph King", "David Samford", "Daniel Hatch", "Derek Swing", "Herman Waldon"] },
+      { categoria: "Jugadores del Instituto Zeus", color: "#b45309", jugadores: ["Byron Love", "Paul Siddon", "Apollo Light", "Jeff Iron", "Lane War"] },
+      { categoria: "Jugadores de la Academia Alius (Tormenta de Géminis / Épsilon)", color: "#7e22ce", jugadores: ["Janus", "Dvalin", "Zell", "Metron", "Kayson"] },
+      { categoria: "Jugadores del Raimon (GO)", color: "#be123c", jugadores: ["Arion Sherwind", "Victor Blade", "Riccardo Di Rigo", "Jean-Pierre Lapin", "Gabriel García"] }
+    ]
+  },
+  {
+    nivel: 2,
+    recompensa: 70,
+    grupos: [
+      { categoria: "Porteros de Elemento Montaña", color: "#b45309", jugadores: ["Mark Evans", "Thomas Feldt", "Albert Green", "Hector Helio", "Nero"] },
+      { categoria: "Delanteros de Elemento Fuego", color: "#be123c", jugadores: ["Axel Blaze", "Torch", "Xavier Foster", "Austin Hobbes", "Sol Daystar"] },
+      { categoria: "Defensas de Elemento Bosque", color: "#15803d", jugadores: ["Bobby Shearer", "Gabriel García", "Scott Banyan", "Wanli Changcheng", "Aitor Cazador"] },
+      { categoria: "Mediocampistas de Elemento Aire", color: "#1d4ed8", jugadores: ["Jude Sharp", "Erik Eagle", "Nathan Swift", "Jordan Greenway", "Arion Sherwind"] },
+      { categoria: "Jugadoras Chicas", color: "#7e22ce", jugadores: ["Victoria Vanguard", "Suzette Hartland", "Bellatrix", "Goldie Lemmon", "Beta"] }
+    ]
+  },
+  {
+    nivel: 3,
+    recompensa: 80,
+    grupos: [
+      { categoria: "Jugadores de Inazuma Japón (IE3)", color: "#1d4ed8", jugadores: ["Shawn Froste", "Caleb Stonewall", "Archer Hawkins", "Thor Stoutberg", "Darren LaChance"] },
+      { categoria: "Jugadores de Orfeo (Italia)", color: "#15803d", jugadores: ["Paolo Bianchi", "Gigi Blasi", "Gianluca Zanardi", "Angelo Gabrini", "Marco Maseratti"] },
+      { categoria: "Jugadores de Los Emperadores (Argentina)", color: "#0369a1", jugadores: ["Thiago Torres", "Diego Oro", "Leone Batigo", "Roberto Tormenta", "Pablo Castillo"] },
+      { categoria: "Jugadores de Unicorn (EE.UU.)", color: "#be123c", jugadores: ["Mark Krueger", "Dylan Keats", "Billy Rapid", "Shane Pierce", "Ted Bryan"] },
+      { categoria: "Jugadores de Los Peques Gigantes", color: "#b45309", jugadores: ["Drago Hill", "Maximino Cruz", "Keenan DiFortune", "Walter Mountain", "Gocker"] }
+    ]
+  },
+  {
+    nivel: 4,
+    recompensa: 90,
+    grupos: [
+      { categoria: "Pelo Blanco o Plateado", color: "#475569", jugadores: ["Shawn Froste", "Gazelle", "Bai Long", "Fei Rune", "Simeon Ayp"] },
+      { categoria: "Pelo Rosa o Rojizo", color: "#be123c", jugadores: ["Xavier Foster", "Kevin Dragonfly", "Bellatrix", "Aitor Cazador", "Goldie Lemmon"] },
+      { categoria: "Pelo Verde", color: "#15803d", jugadores: ["Jordan Greenway", "Janus", "Gabriel García", "Kayson", "Midori Seto"] },
+      { categoria: "Pelo Rubio / Dorado", color: "#b45309", jugadores: ["Axel Blaze", "Byron Love", "Paul Peabody", "Edgar Partinus", "Beta"] },
+      { categoria: "Pelo Azul", color: "#1d4ed8", jugadores: ["Nathan Swift", "Victor Blade", "Darren LaChance", "Lucian Dark", "Vladimir Blade"] }
+    ]
+  },
+  {
+    nivel: 5,
+    recompensa: 100,
+    grupos: [
+      { categoria: "Saga Chrono Stones: Protocolo Omega (1.0 / 2.0 / 3.0)", color: "#7e22ce", jugadores: ["Alfa", "Beta", "Gamma", "Hotel", "Romeo"] },
+      { categoria: "Saga Chrono Stones: Nu-Gen (Ragnah / Gir / Gar / Zan)", color: "#be123c", jugadores: ["Simeon Ayp", "Mehr", "Ghiris", "Yurkeh", "Feduhm"] },
+      { categoria: "Saga Chrono Stones: Aullido Lunar y Nosfanáticos", color: "#1e3a8a", jugadores: ["Wolfram Vulpeen", "Leo Canthrup", "Desmodus Drakul", "Vince Sizor", "Nora Flexion"] },
+      { categoria: "Saga Chrono Stones: Zanark Domain", color: "#b45309", jugadores: ["Zanark Avalonic", "Eka", "Dva", "Navan", "Dasan"] },
+      { categoria: "Saga Chrono Stones: Desesperdidos", color: "#15803d", jugadores: ["Flora", "Aster", "Lotus", "Gentian", "Sterne"] }
+    ]
+  },
+  {
+    nivel: 6,
+    recompensa: 110,
+    grupos: [
+      { categoria: "Jugadores del Instituto Kirkwood", color: "#b45309", jugadores: ["Marvin Murdock", "Thomas Murdock", "Tyler Murdock", "Malcolm Night", "John Neville"] },
+      { categoria: "Jugadores del Instituto Occult", color: "#7e22ce", jugadores: ["Johan Tassman", "Nathan Jones", "Talisman", "Wolfy", "Franky"] },
+      { categoria: "Jugadores del Instituto Wild", color: "#15803d", jugadores: ["Adrian Speed", "Hugo Tallgeese", "Steve Eagle", "Bruce Monkey", "Gary Links"] },
+      { categoria: "Jugadores de la Secundaria Farm", color: "#0369a1", jugadores: ["Albert Green", "Herb Sherman", "Stuart Racoon", "Daniel Dawson", "Mark Hillvalley"] },
+      { categoria: "Jugadores del Instituto Brain", color: "#1d4ed8", jugadores: ["Thomas Feldt", "Neil Turner", "Harry Snake", "Reg Underwood", "Patrick Stiller"] }
+    ]
+  },
+  {
+    nivel: 7,
+    recompensa: 120,
+    grupos: [
+      { categoria: "Equipo Ogro (IE3)", color: "#be123c", jugadores: ["Bash Lancer", "Mystral Callous", "Escavan Malice", "Lump Trungus", "Bump Trungus"] },
+      { categoria: "Ángeles y Demonios (Sky Team / Dark Team)", color: "#7e22ce", jugadores: ["Sael", "Guel", "Destra", "Astaroth", "Ines"] },
+      { categoria: "Dragones de Fuego (Corea)", color: "#b45309", jugadores: ["Changsu Choi", "Claude Beacons", "Bryce Whittingale", "Park Baek-Yeol", "Cha Jung-Woo"] },
+      { categoria: "Knights of Queen (Inglaterra)", color: "#1d4ed8", jugadores: ["Edgar Partinus", "Philip Owen", "Freddie McQueen", "Peter Cole", "Lance Rotten"] },
+      { categoria: "Os Reis (Brasil)", color: "#15803d", jugadores: ["Mac Robingo", "Carlos Lagarto", "Leonardo Almeida", "Falcao Da Silva", "Gato"] }
+    ]
+  },
+  {
+    nivel: 8,
+    recompensa: 130,
+    grupos: [
+      { categoria: "Jugadores del Equipo Cero / Luz Eterna / Oscuridad Ancestral", color: "#1e3a8a", jugadores: ["Bai Long", "Tezcat", "Infinity Beyond", "Aum Nirvana", "Cronus Fourseasons"] },
+      { categoria: "Academia Militar Mar de Luna", color: "#0369a1", jugadores: ["Doug McArthur", "Alessandro Il Grande", "Jimmy Kyrk", "Flying Fish", "Submarine"] },
+      { categoria: "Instituto Miragem", color: "#7e22ce", jugadores: ["Harrold Houdini", "Abram Cadabra", "Presto Turn", "Locus", "Mirage"] },
+      { categoria: "Colegio Universal", color: "#b45309", jugadores: ["Sol Daystar", "Jimmy Mach", "Apollo", "Mercury", "Mars"] },
+      { categoria: "Instituto Dragonlink", color: "#be123c", jugadores: ["Quentin Cinquedea", "Lancer", "Drake", "Knight", "Bishop"] }
+    ]
+  },
+  {
+    nivel: 9,
+    recompensa: 140,
+    grupos: [
+      { categoria: "Jugadores del Instituto Alpino (IE2)", color: "#0369a1", jugadores: ["Shawn Froste", "Maddie Moonlight", "Joaquine Downtown", "Kerry Bootgaiter", "Adam Ropes"] },
+      { categoria: "Jugadores del Claustro Sagrado", color: "#15803d", jugadores: ["Scott Banyan", "Wilbur Watkins", "Isabelle Trick", "Simon Calier", "Gareth Flare"] },
+      { categoria: "Jugadores de Fauxshore", color: "#b45309", jugadores: ["Darren LaChance", "Toby Damian", "Chucky", "Gabe", "Albert"] },
+      { categoria: "Jugadores de Mary Times Memorial", color: "#1d4ed8", jugadores: ["Hurley Kane", "Cadence Soundtown", "Grant Cook", "Bonnie Sparks", "Ben Blowton"] },
+      { categoria: "Servicio Secreto", color: "#7e22ce", jugadores: ["Victoria Vanguard", "Gordon Star", "Rhona Countdown", "Dylan Bluemoon", "Agent M"] }
+    ]
+  },
+  {
+    nivel: 10,
+    recompensa: 150,
+    grupos: [
+      { categoria: "Los Arions (Chrono Stones)", color: "#15803d", jugadores: ["Fei Rune", "Biggsy", "Smiley", "Skinny", "Smarty"] },
+      { categoria: "Banda del Ciervo Blanco", color: "#b45309", jugadores: ["Norimaru Gazen", "Taian Inaba", "Sokichi Kitagami", "Ikkatsu Kano", "Korin Maebayashi"] },
+      { categoria: "Equipo Excelente", color: "#1d4ed8", jugadores: ["Vee Wai", "Zed Kyu", "Em Tee", "Ough Cee", "Ar Ecks"] },
+      { categoria: "Raimon (CS) + Nu-Gen", color: "#be123c", jugadores: ["Goldie Lemmon", "Sor", "Vladimir Blade", "Bhufa", "Chitoh"] },
+      { categoria: "Protocolo Omega (Alfabético)", color: "#7e22ce", jugadores: ["Charlie", "Lima", "Bravo", "India", "Julieta"] }
+    ]
+  }
+];
+let nivelConexionesActual = 1;
+let fichasConexiones = [];
+let seleccionadasConexiones = [];
+let gruposResueltosConexiones = [];
+let vidasConexiones = 4;
+
+function obtenerNivelesCompletadosConexiones() {
+  return JSON.parse(localStorage.getItem("caravana_conexiones_completados") || "[]");
+}
+
+function abrirConexiones() {
+  seleccionarModo("conexiones");
+}
+
+function renderizarSelectorNivelesConexiones() {
+  const cont = document.getElementById("conexiones-selector-niveles");
+  if (!cont) return;
+
+  const completados = obtenerNivelesCompletadosConexiones();
+  cont.innerHTML = "";
+
+  NIVELES_CONEXIONES.forEach(n => {
+    const activo = n.nivel === nivelConexionesActual;
+    const hecho = completados.includes(n.nivel);
+    const btn = document.createElement("button");
+    btn.onclick = () => cargarNivelConexiones(n.nivel);
+    btn.style.cssText = `padding: 6px 12px; border-radius: 8px; font-weight: 800; font-size: 12px; cursor: pointer; border: ${activo ? "2px solid #fbbf24" : "1px solid #475569"}; background: ${hecho ? "#15803d" : (activo ? "#1d4ed8" : "#1e293b")}; color: #fff;`;
+    btn.textContent = hecho ? `Nivel ${n.nivel} ✓` : `Nivel ${n.nivel}`;
+    cont.appendChild(btn);
+  });
+}
+
+function buscarJugadorEnBD(nombre) {
+  if (typeof jugadores === "undefined") return { nombre, foto: "mark.webp" };
+  const exacto = jugadores.find(j => j.nombre.toLowerCase() === nombre.toLowerCase());
+  if (exacto) return exacto;
+  const parcial = jugadores.find(j => j.nombre.toLowerCase().includes(nombre.toLowerCase()));
+  return parcial || { nombre, foto: "mark.webp" };
+}
+
+function cargarNivelConexiones(numNivel) {
+  nivelConexionesActual = numNivel;
+  const data = NIVELES_CONEXIONES.find(n => n.nivel === numNivel) || NIVELES_CONEXIONES[0];
+
+  vidasConexiones = 4;
+  seleccionadasConexiones = [];
+  gruposResueltosConexiones = [];
+  fichasConexiones = [];
+
+  data.grupos.forEach((g, idxGrupo) => {
+    g.jugadores.slice(0, 5).forEach(nom => {
+      const info = buscarJugadorEnBD(nom);
+      fichasConexiones.push({
+        id: `${idxGrupo}_${info.nombre}`,
+        nombre: info.nombre,
+        foto: info.foto,
+        grupoIdx: idxGrupo
+      });
+    });
+  });
+
+  fichasConexiones.sort(() => Math.random() - 0.5);
+
+  const msg = document.getElementById("conexiones-mensaje");
+  if (msg) {
+    msg.style.color = "#cbd5e1";
+    msg.textContent = "Encuentra los 5 grupos de 5 jugadores que comparten algo en común.";
+  }
+
+  renderizarSelectorNivelesConexiones();
+  renderizarEstadoConexiones();
+}
+
+function renderizarEstadoConexiones() {
+  const data = NIVELES_CONEXIONES.find(n => n.nivel === nivelConexionesActual);
+  const elVidas = document.getElementById("conexiones-vidas");
+  if (elVidas) {
+    elVidas.textContent = `Intentos: ${"❤️".repeat(Math.max(0, vidasConexiones))}${"🖤".repeat(Math.max(0, 4 - vidasConexiones))}`;
+  }
+
+  const elRes = document.getElementById("conexiones-resueltos");
+  if (elRes) {
+    elRes.innerHTML = "";
+    gruposResueltosConexiones.forEach(idx => {
+      const g = data.grupos[idx];
+      const div = document.createElement("div");
+      div.style.cssText = `background: ${g.color}; border-radius: 10px; padding: 10px 14px; text-align: center; border: 1px solid rgba(255,255,255,0.25);`;
+      div.innerHTML = `<div style="font-weight: 900; font-size: 13px; text-transform: uppercase;">${g.categoria}</div><div style="font-size: 12px; opacity: 0.92; margin-top: 2px;">${g.jugadores.join(" • ")}</div>`;
+      elRes.appendChild(div);
+    });
+  }
+
+  const tablero = document.getElementById("conexiones-tablero");
+  if (tablero) {
+    tablero.innerHTML = "";
+    fichasConexiones.forEach(f => {
+      const sel = seleccionadasConexiones.includes(f.id);
+      const card = document.createElement("div");
+      card.onclick = () => toggleFichaConexiones(f.id);
+      card.style.cssText = `background: ${sel ? "#2563eb" : "#1e293b"}; border: 2px solid ${sel ? "#fbbf24" : "#334155"}; border-radius: 10px; padding: 6px 4px; text-align: center; cursor: pointer; user-select: none; transition: transform 0.1s; transform: ${sel ? "scale(0.96)" : "scale(1)"};`;
+      card.innerHTML = `<img src="${f.foto}" onerror="this.src='mark.webp'" style="width: 48px; height: 48px; object-fit: cover; border-radius: 8px; background: #0f172a;"><div style="font-size: 11px; font-weight: 800; margin-top: 4px; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${f.nombre}">${f.nombre}</div>`;
+      tablero.appendChild(card);
+    });
+  }
+
+  const btnComp = document.getElementById("btn-comprobar-conexiones");
+  if (btnComp) {
+    btnComp.textContent = `✔ Comprobar (${seleccionadasConexiones.length}/5)`;
+  }
+}
+
+function toggleFichaConexiones(id) {
+  if (vidasConexiones <= 0) return;
+  const idx = seleccionadasConexiones.indexOf(id);
+  if (idx !== -1) {
+    seleccionadasConexiones.splice(idx, 1);
+  } else if (seleccionadasConexiones.length < 5) {
+    seleccionadasConexiones.push(id);
+  }
+  renderizarEstadoConexiones();
+}
+
+function limpiarSeleccionConexiones() {
+  seleccionadasConexiones = [];
+  renderizarEstadoConexiones();
+}
+
+function mezclarTableroConexiones() {
+  fichasConexiones.sort(() => Math.random() - 0.5);
+  renderizarEstadoConexiones();
+}
+
+async function comprobarGrupoConexiones() {
+  if (seleccionadasConexiones.length !== 5 || vidasConexiones <= 0) return;
+
+  const data = NIVELES_CONEXIONES.find(n => n.nivel === nivelConexionesActual);
+  const elegidas = fichasConexiones.filter(f => seleccionadasConexiones.includes(f.id));
+  const conteoGrupos = {};
+  elegidas.forEach(f => { conteoGrupos[f.grupoIdx] = (conteoGrupos[f.grupoIdx] || 0) + 1; });
+
+  const maxCoincidencias = Math.max(...Object.values(conteoGrupos));
+  const msg = document.getElementById("conexiones-mensaje");
+
+  if (maxCoincidencias === 5) {
+    const grupoGanado = elegidas[0].grupoIdx;
+    gruposResueltosConexiones.push(grupoGanado);
+    fichasConexiones = fichasConexiones.filter(f => f.grupoIdx !== grupoGanado);
+    seleccionadasConexiones = [];
+    if (msg) {
+      msg.style.color = "#4ade80";
+      msg.textContent = `✅ ¡Correcto! Has descubierto: ${data.grupos[grupoGanado].categoria}`;
+    }
+
+    if (gruposResueltosConexiones.length === 5) {
+      const completados = obtenerNivelesCompletadosConexiones();
+      if (!completados.includes(nivelConexionesActual)) {
+        completados.push(nivelConexionesActual);
+        localStorage.setItem("caravana_conexiones_completados", JSON.stringify(completados));
+
+        const saldo = parseInt(localStorage.getItem("caravana_monedas") || "0", 10) + data.recompensa;
+        localStorage.setItem("caravana_monedas", String(saldo));
+        const elBtn = document.getElementById("saldo-tienda-btn");
+        if (elBtn) elBtn.innerText = saldo;
+        if (typeof guardarProgresoNube === "function") await guardarProgresoNube();
+
+        if (msg) msg.textContent = `🏆 ¡NIVEL ${nivelConexionesActual} COMPLETADO! Has ganado +${data.recompensa} ⚡`;
+      } else if (msg) {
+        msg.textContent = `🏆 ¡Nivel ${nivelConexionesActual} completado de nuevo!`;
+      }
+      renderizarSelectorNivelesConexiones();
+    }
+  } else {
+    vidasConexiones--;
+    if (msg) {
+      msg.style.color = "#f87171";
+      msg.textContent = maxCoincidencias === 4
+        ? `🔥 ¡A 1 jugador de acertar! Te quedan ${vidasConexiones} intentos.`
+        : `❌ Esos 5 no forman un grupo. Te quedan ${vidasConexiones} intentos.`;
+    }
+
+    if (vidasConexiones <= 0) {
+      gruposResueltosConexiones =;
+      fichasConexiones = [];
+      seleccionadasConexiones = [];
+      if (msg) msg.textContent = "💀 Sin intentos. Pulsa en el número de nivel arriba para reintentar.";
+    }
+  }
+
+  renderizarEstadoConexiones();
+}
 

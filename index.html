@@ -991,7 +991,7 @@ function filtrarListaEntrenadores() {
         item.style.cssText = "display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; cursor: pointer;";
         item.innerHTML = `
             <div style="display: flex; align-items: center; gap: 12px;">
-                <img src="${u.avatar || 'mark.webp'}" style="width: 44px; height: 44px; border-radius: 50%; border: 2px solid #ffb703; object-fit: cover; background: ${bgAvatar};">
+<img src="mark.webp" onload="if(this.dataset.ok)return;this.dataset.ok=1;this.src='${u.avatar || 'mark.webp'}'"
                 <div>
                     <div style="font-weight: bold; font-size: 15px; color: #fff;">${u.apodo}</div>
                     <div style="font-size: 11px; color: #94a3b8;">📘 Colección: ${totalCol} jugadores</div>
@@ -1352,7 +1352,7 @@ function crearTarjetaOG(j, tamano, comprados, saldoActual) {
 
     card.innerHTML = `
         <div style="padding: ${esGrande ? "12px 10px 8px" : "7px 5px 5px"}; display: flex; flex-direction: column; align-items: center; text-align: center;">
-        <img src="${j.foto}" alt="${j.nombre}" onerror="this.style.display='none'" style="width: ${alturaImg}; height: ${alturaImg}; object-fit: cover; border-radius: ${esGrande ? '12px' : '8px'}; background: rgba(0,0,0,0.3); box-shadow: 0 4px 10px rgba(0,0,0,0.4);">
+       <img src="mark.webp" onload="if(this.dataset.ok)return;this.dataset.ok=1;this.src='${j.foto}'"
 
             <div style="margin-top: 6px; font-weight: 800; font-size: ${tamanoNombre}; text-transform: uppercase; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.8); line-height: 1.15;">${j.nombre}</div>
             <div style="font-size: 9px; font-weight: bold; color: rgba(255,255,255,0.85); letter-spacing: 0.5px; margin-top: 2px;">${etiquetaRareza}</div>

@@ -348,6 +348,19 @@ function mostrarFichaJugador(j) {
 // ------------------------------------------------------------------
 // ÁLBUM DE COLECCIÓN POR EQUIPOS (CON SILUETAS NEGRAS)
 // ------------------------------------------------------------------
+function obtenerAdivinadosGuardados() {
+    return JSON.parse(localStorage.getItem("caravana_coleccion_adivinados")) || [];
+}
+
+function registrarJugadorAdivinado(nombreJugador) {
+    if (!nombreJugador) return;
+    let adivinados = obtenerAdivinadosGuardados();
+    if (!adivinados.includes(nombreJugador)) {
+        adivinados.push(nombreJugador);
+        localStorage.setItem("caravana_coleccion_adivinados", JSON.stringify(adivinados));
+        if (typeof guardarProgresoNube === "function") guardarProgresoNube();
+    }
+}
 function filtrarAlbumPorSaga(saga) {
     sagaSeleccionadaAlbum = saga;
     listaEquiposColeccion = saga === "TODAS"

@@ -1068,7 +1068,7 @@ let nivelConexionesActual = 1;
 let fichasConexiones = new Array();
 let seleccionadasConexiones = new Array();
 let gruposResueltosConexiones = new Array();
-let vidasConexiones = 4;
+let vidasConexiones = 3;
 
 function obtenerNivelesCompletadosConexiones() {
   return JSON.parse(localStorage.getItem("caravana_conexiones_completados") || "[]");
@@ -1081,11 +1081,31 @@ function abrirConexiones() {
   if (cont) cont.style.display = "block";
 
   const completados = obtenerNivelesCompletadosConexiones();
-  const maxDesbloqueado = Math.min(NIVELES_CONEXIONES.length, completados.length + 1);
-  if (nivelConexionesActual > maxDesbloqueado) {
-    nivelConexionesActual = maxDesbloqueado;
+  const siguientePendiente = NIVELES_CONEXIONES.find(n => !completados.includes(n.nivel));
+
+  if (!siguientePendiente) {
+    nivelConexionesActual = NIVELES_CONEXIONES.length;
+    mostrarPantallaTodosCompletados();
+    return;
   }
+
+  nivelConexionesActual = siguientePendiente.nivel;
   cargarNivelConexiones(nivelConexionesActual);
+}
+
+function mostrarPantallaTodosCompletados() {
+  renderizarSelectorNivelesConexiones();
+  const elVidas = document.getElementById("conexiones-vidas");
+  if (elVidas) elVidas.textContent = "🏆 10/10";
+  const elRes = document.getElementById("conexiones-resueltos");
+  if (elRes) elRes.innerHTML = "";
+  const tablero = document.getElementById("conexiones-tablero");
+  if (tablero) tablero.innerHTML = "";
+  const msg = document.getElementById("conexiones-mensaje");
+  if (msg) {
+    msg.style.color = "#4ade80";
+    msg.textContent = "🏆 ¡Has completado todos los niveles de Conexiones!";
+  }
 }
 
 function renderizarSelectorNivelesConexiones() {
@@ -1099,13 +1119,72 @@ function renderizarSelectorNivelesConexiones() {
   NIVELES_CONEXIONES.forEach(n => {
     const activo = n.nivel === nivelConexionesActual;
     const hecho = completados.includes(n.nivel);
-    const desbloqueado = n.nivel <= maxDesbloqueado;
+    const jugable = !hecho && n.nivel <= maxDesbloqueado;
 
     const btn = document.createElement("button");
-    btn.disabled = !desbloqueado;
-    if (desbloqueado) {
+    btn.disabled = !jugable;
+    if (jugable) {
       btn.onclick = () => cargarNivelConexiones(n.nivel);
     }
+
+    btn.style.cssText = `
+      padding: 7px 13px; border-radius: 10px; font-weight: 800; font-size: 12px;
+      cursor: ${jugable ? "pointer" : "not-allowed"};
+      opacity: ${hecho ? "0.75" : (jugable ? "1" : "0.4")};
+      border: ${activo && jugable ? "2px solid #fbbf24" : "1px solid #475569"};
+      background: ${hecho ? "linear-gradient(135deg, #16a34a, #15803d)" : (jugable ? "linear-gradient(135deg, #2563eb, #1d4ed8)" : "#1e293b")};
+      color: #fff;
+    `;
+    btn.textContent = hecho ? `Nivel ${n.nivel} ✓` : (!jugable ? `🔒 ${n.nivel}` : `Nivel ${n.nivel}`);
+    cont.appendChild(btn);
+  });
+}
+
+function buscarJugadorEnBD(nombre) {
+  if (typeof jugadores === "undefined") return { nombre, foto: "mark.webp" };
+  const exacto = jugadores.find(j => j.nombre.toLowerCase() === nombre.toLowerCase());
+  return exacto || { nombre, foto: "mark.webp" };
+}
+
+function cargarNivelConexiones(numNivel) {
+  const completados = obtenerNivelesCompletadosConexiones();
+  if (completados.includes(numNivel)) return;
+
+  const maxDesbloqueado = Math.min(NIVELES_CONEXIONES.length, completados.length + 1);
+  if (numNivel > maxDesbloqueado) return;
+
+  nivelConexionesActual = numNivel;
+  const data = NIVELES_CONEXIONES.find(n => n.nivel === numNivel) || NIVELES_CONEXIONES[0];
+
+  vidasConexiones = 3;
+  seleccionadasConexiones = new Array();
+  gruposResueltosConexiones = new Array();
+  fichasConexiones = new Array();
+
+  data.grupos.forEach((g, idxGrupo) => {
+    g.jugadores.slice(0, 4).forEach(nom => {
+      const info = buscarJugadorEnBD(nom);
+      fichasConexiones.push({
+        id: `${idxGrupo}_${info.nombre}`,
+        nombre: info.nombre,
+        foto: info.foto,
+        grupoIdx: idxGrupo
+      });
+    });
+  });
+
+  fichasConexiones.sort(() => Math.random() - 0.5);
+
+  const msg = document.getElementById("conexiones-mensaje");
+  if (msg) {
+    msg.style.color = "#e2e8f0";
+    msg.textContent = `Nivel ${numNivel}: Encuentra los 4 grupos de 4 jugadores que comparten algo en común.`;
+  }
+
+  renderizarSelectorNivelesConexiones();
+  renderizarEstadoConexiones();
+}
+
 
     btn.style.cssText = `
       padding: 7px 13px; border-radius: 10px; font-weight: 800; font-size: 12px;
@@ -1166,7 +1245,7 @@ function renderizarEstadoConexiones() {
   const data = NIVELES_CONEXIONES.find(n => n.nivel === nivelConexionesActual);
   const elVidas = document.getElementById("conexiones-vidas");
   if (elVidas) {
-    elVidas.textContent = `Intentos: ${"❤️".repeat(Math.max(0, vidasConexiones))}${"🖤".repeat(Math.max(0, 4 - vidasConexiones))}`;
+    elVidas.textContent = `Intentos: ${"❤️".repeat(Math.max(0, vidasConexiones))}${"🖤".repeat(Math.max(0, 3 - vidasConexiones))}`;
   }
 
   const elRes = document.getElementById("conexiones-resueltos");

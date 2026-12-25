@@ -1144,12 +1144,16 @@ function buscarJugadorEnBD(nombre) {
   if (typeof jugadores === "undefined") return { nombre, foto: "mark.webp" };
   const exacto = jugadores.find(j => j.nombre.toLowerCase() === nombre.toLowerCase());
   if (exacto) return exacto;
-  if (typeof coincideConAlias === "function") {
-    const porAlias = jugadores.find(j => coincideConAlias(j, nombre));
+  if (typeof ALIASES_JUGADORES !== "undefined") {
+    const porAlias = jugadores.find(j => {
+      const lista = ALIASES_JUGADORES[j.nombre.toLowerCase()] || [];
+      return lista.some(a => a.toLowerCase() === nombre.toLowerCase());
+    });
     if (porAlias) return porAlias;
   }
   return { nombre, foto: "mark.webp" };
 }
+
 
 function cargarNivelConexiones(numNivel) {
   const completados = obtenerNivelesCompletadosConexiones();

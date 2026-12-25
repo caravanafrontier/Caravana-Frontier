@@ -348,25 +348,6 @@ function mostrarFichaJugador(j) {
 // ------------------------------------------------------------------
 // ÁLBUM DE COLECCIÓN POR EQUIPOS (CON SILUETAS NEGRAS)
 // ------------------------------------------------------------------
-let todosEquiposColeccion = [];
-let listaEquiposColeccion = [];
-let paginaActualColeccion = 0;
-let sagaSeleccionadaAlbum = "TODAS";
-
-function obtenerAdivinadosGuardados() {
-    return JSON.parse(localStorage.getItem("caravana_coleccion_adivinado")) || [];
-}
-
-function registrarJugadorAdivinadoS(nombreJugador) {
-    if (!nombreJugador) return;
-    let adivinado = obtenerAdivinadosGuardados();
-    if (!adivinado.includes(nombreJugador)) {
-        adivinado.push(nombreJugador);
-        localStorage.setItem("caravana_coleccion_adivinado", JSON.stringify(adivinado));
-        if (typeof guardarProgresoNube === "function") guardarProgresoNube();
-    }
-}
-
 function filtrarAlbumPorSaga(saga) {
     sagaSeleccionadaAlbum = saga;
     listaEquiposColeccion = saga === "TODAS"
@@ -406,7 +387,7 @@ function renderizarBarraSagasAlbum() {
         const sagaId = (!eq.saga || eq.saga === "TODAS" || eq.saga === "Otros") ? "IE1" : eq.saga;
         if (!sagasUnicas.some(s => s.id === sagaId)) {
             let logoCorregido = eq.logoSaga || "";
-            if (sagaId === "IE1" && !logoCorregido) logoCorregido = "logo_ie1.webp";
+            if (sagaId === "IE1") logoCorregido = "aaaa.webp";
             if (logoCorregido === "logo_ie2.webp") logoCorregido = "saga_ie2.webp";
             sagasUnicas.push({ id: sagaId, nombre: sagaId, logo: logoCorregido });
         }
@@ -430,6 +411,7 @@ function renderizarBarraSagasAlbum() {
         barraSagas.appendChild(btn);
     });
 }
+
 
 
 function abrirColeccion() {

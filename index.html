@@ -1280,9 +1280,6 @@ function obtenerRotacionDiariaTienda() {
   const rerollsHoy = parseInt(localStorage.getItem(claveReroll) || "0", 10);
   const semillaBase = hoy.getFullYear() * 10000 + (hoy.getMonth() + 1) * 100 + hoy.getDate() + (rerollsHoy * 97);
 
-  const rerollsHoy = parseInt(localStorage.getItem(claveReroll) || "0", 10);
-  const semillaBase = hoy.getFullYear() * 10000 + (hoy.getMonth() + 1) * 100 + hoy.getDate() + (rerollsHoy * 97);
-
 
     const vistos = new Set();
     const poolLegendarios = [];

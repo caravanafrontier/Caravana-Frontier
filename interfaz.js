@@ -1190,6 +1190,12 @@ function cargarNivelConexiones(numNivel) {
   renderizarEstadoConexiones();
 }
 
+function renderizarEstadoConexiones() {
+  const data = NIVELES_CONEXIONES.find(n => n.nivel === nivelConexionesActual);
+  const elVidas = document.getElementById("conexiones-vidas");
+  if (elVidas) {
+    elVidas.textContent = `Intentos: ${"❤️".repeat(Math.max(0, vidasConexiones))}${"🖤".repeat(Math.max(0, 3 - vidasConexiones))}`;
+  }
 
 
   const elRes = document.getElementById("conexiones-resueltos");

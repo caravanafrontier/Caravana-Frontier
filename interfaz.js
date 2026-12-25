@@ -1143,7 +1143,12 @@ function renderizarSelectorNivelesConexiones() {
 function buscarJugadorEnBD(nombre) {
   if (typeof jugadores === "undefined") return { nombre, foto: "mark.webp" };
   const exacto = jugadores.find(j => j.nombre.toLowerCase() === nombre.toLowerCase());
-  return exacto || { nombre, foto: "mark.webp" };
+  if (exacto) return exacto;
+  if (typeof coincideConAlias === "function") {
+    const porAlias = jugadores.find(j => coincideConAlias(j, nombre));
+    if (porAlias) return porAlias;
+  }
+  return { nombre, foto: "mark.webp" };
 }
 
 function cargarNivelConexiones(numNivel) {
@@ -1165,7 +1170,7 @@ function cargarNivelConexiones(numNivel) {
     g.jugadores.slice(0, 4).forEach(nom => {
       const info = buscarJugadorEnBD(nom);
       fichasConexiones.push({
-        id: `${idxGrupo}_${info.nombre}`,
+        id: `${idxGrupo}_${info.nombre}_${nom}`,
         nombre: info.nombre,
         foto: info.foto,
         grupoIdx: idxGrupo
@@ -1185,18 +1190,6 @@ function cargarNivelConexiones(numNivel) {
   renderizarEstadoConexiones();
 }
 
-
-    btn.style.cssText = `
-      padding: 7px 13px; border-radius: 10px; font-weight: 800; font-size: 12px;
-      cursor: ${desbloqueado ? "pointer" : "not-allowed"};
-      opacity: ${desbloqueado ? "1" : "0.45"};
-      border: ${activo ? "2px solid #fbbf24" : "1px solid #475569"};
-      background: ${hecho ? "linear-gradient(135deg, #16a34a, #15803d)" : (activo ? "linear-gradient(135deg, #2563eb, #1d4ed8)" : "#1e293b")};
-      color: #fff; box-shadow: ${activo ? "0 0 12px rgba(251, 191, 36, 0.5)" : "none"};
-    `;
-    btn.textContent = !desbloqueado ? `🔒 ${n.nivel}` : (hecho ? `Nivel ${n.nivel} ✓` : `Nivel ${n.nivel}`);
-    cont.appendChild(btn);
-  });
 }
 
 function buscarJugadorEnBD(nombre) {

@@ -349,8 +349,11 @@ function mostrarFichaJugador(j) {
 // ÁLBUM DE COLECCIÓN POR EQUIPOS (CON SILUETAS NEGRAS)
 // ------------------------------------------------------------------
 function obtenerAdivinadosGuardados() {
-    return JSON.parse(localStorage.getItem("caravana_coleccion_adivinados")) || [];
+    const lista = JSON.parse(localStorage.getItem("caravana_coleccion_adivinados")) || [];
+    if (!lista.includes("Mark Evans")) lista.push("Mark Evans");
+    return lista;
 }
+
 
 function registrarJugadorAdivinado(nombreJugador) {
     if (!nombreJugador) return;

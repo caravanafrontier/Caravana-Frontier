@@ -1085,7 +1085,11 @@ function obtenerNivelesCompletadosConexiones() {
 }
 
 function abrirConexiones() {
-  seleccionarModo("conexiones");
+  const menu = document.getElementById("pantalla-menu");
+  if (menu) menu.style.display = "none";
+  const cont = document.getElementById("pantalla-conexiones");
+  if (cont) cont.style.display = "block";
+  cargarNivelConexiones(nivelConexionesActual);
 }
 
 function renderizarSelectorNivelesConexiones() {

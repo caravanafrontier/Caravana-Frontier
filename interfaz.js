@@ -348,21 +348,80 @@ function mostrarFichaJugador(j) {
 // ------------------------------------------------------------------
 // ÁLBUM DE COLECCIÓN POR EQUIPOS (CON SILUETAS NEGRAS)
 // ------------------------------------------------------------------
+let todosEquiposColeccion = [];
 let listaEquiposColeccion = [];
 let paginaActualColeccion = 0;
+let sagaSeleccionadaAlbum = "TODAS";
 
 function obtenerAdivinadosGuardados() {
-    return JSON.parse(localStorage.getItem("caravana_coleccion_adivinados")) || [];
+    return JSON.parse(localStorage.getItem("caravana_coleccion_adivinado")) || [];
 }
 
-function registrarJugadorAdivinado(nombreJugador) {
+function registrarJugadorAdivinadoS(nombreJugador) {
     if (!nombreJugador) return;
-    let adivinados = obtenerAdivinadosGuardados();
-    if (!adivinados.includes(nombreJugador)) {
-        adivinados.push(nombreJugador);
-        localStorage.setItem("caravana_coleccion_adivinados", JSON.stringify(adivinados));
-             if (typeof guardarProgresoNube === "function") guardarProgresoNube();
+    let adivinado = obtenerAdivinadosGuardados();
+    if (!adivinado.includes(nombreJugador)) {
+        adivinado.push(nombreJugador);
+        localStorage.setItem("caravana_coleccion_adivinado", JSON.stringify(adivinado));
+        if (typeof guardarProgresoNube === "function") guardarProgresoNube();
     }
+}
+
+function filtrarAlbumPorSaga(saga) {
+    sagaSeleccionadaAlbum = saga;
+    listaEquiposColeccion = saga === "TODAS"
+        ? [...todosEquiposColeccion]
+        : todosEquiposColeccion.filter(e => e.saga === saga);
+
+    paginaActualColeccion = 0;
+    const inputBusq = document.getElementById("buscador-album-unificado");
+    if (inputBusq) inputBusq.value = "";
+    const btnLimpiar = document.getElementById("btn-limpiar-album");
+    if (btnLimpiar) btnLimpiar.style.display = "none";
+
+    renderizarBarraSagasAlbum();
+    renderizarBarraLogosEquipos();
+    renderizarPaginaColeccion();
+}
+
+function renderizarBarraSagasAlbum() {
+    const barraEquipos = document.getElementById("barra-logos-equipos");
+    if (!barraEquipos) return;
+
+    let barraSagas = document.getElementById("barra-sagas-album");
+    if (!barraSagas) {
+        barraSagas = document.createElement("div");
+        barraSagas.id = "barra-sagas-album";
+        barraSagas.style.cssText = "display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 10px; padding: 6px; background: rgba(15, 23, 42, 0.75); border-radius: 10px; border: 1px solid #334155;";
+        barraEquipos.parentNode.insertBefore(barraSagas, barraEquipos);
+    }
+
+    barraSagas.innerHTML = "";
+
+    const sagasUnicas = [{ nombre: "TODAS", logo: "" }];
+    todosEquiposColeccion.forEach(eq => {
+        if (eq.saga && !sagasUnicas.some(s => s.nombre === eq.saga)) {
+            sagasUnicas.push({ nombre: eq.saga, logo: eq.logoSaga || "" });
+        }
+    });
+
+    sagasUnicas.forEach(s => {
+        const activa = sagaSeleccionadaAlbum === s.nombre;
+        const btn = document.createElement("button");
+        btn.onclick = () => filtrarAlbumPorSaga(s.nombre);
+        btn.style.cssText = `
+            display: flex; align-items: center; gap: 6px;
+            padding: 6px 12px; border-radius: 8px; cursor: pointer;
+            font-weight: 800; font-size: 12px; color: #fff;
+            border: ${activa ? "2px solid #ffb703" : "1px solid #475569"};
+            background: ${activa ? "rgba(255, 183, 3, 0.25)" : "rgba(30, 41, 59, 0.9)"};
+            transition: all 0.15s ease;
+        `;
+        btn.innerHTML = s.logo
+            ? `<img src="${s.logo}" alt="${s.nombre}" style="height: 22px; width: auto; object-fit: contain;"><span>${s.nombre}</span>`
+            : `<span>🌟 Todas las Series</span>`;
+        barraSagas.appendChild(btn);
+    });
 }
 
 function abrirColeccion() {
@@ -371,11 +430,18 @@ function abrirColeccion() {
     const equiposUnicos = [];
     jugadores.forEach(j => {
         if (j.equipo && !equiposUnicos.some(e => e.nombre === j.equipo)) {
-            equiposUnicos.push({ nombre: j.equipo, logo: j.logoEquipo || "" });
+            equiposUnicos.push({
+                nombre: j.equipo,
+                logo: j.logoEquipo || "",
+                saga: j.saga || "Otros",
+                logoSaga: j.logoSaga || ""
+            });
         }
     });
 
-    listaEquiposColeccion = equiposUnicos;
+    todosEquiposColeccion = equiposUnicos;
+    sagaSeleccionadaAlbum = "TODAS";
+    listaEquiposColeccion = [...todosEquiposColeccion];
     paginaActualColeccion = 0;
 
     const inputBusq = document.getElementById("buscador-album-unificado");
@@ -386,6 +452,7 @@ function abrirColeccion() {
     if (ficha) ficha.style.display = "none";
 
     document.getElementById("modal-coleccion").style.display = "flex";
+    renderizarBarraSagasAlbum();
     renderizarBarraLogosEquipos();
     renderizarPaginaColeccion();
 }

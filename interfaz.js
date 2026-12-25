@@ -371,7 +371,10 @@ function filtrarAlbumPorSaga(saga) {
     sagaSeleccionadaAlbum = saga;
     listaEquiposColeccion = saga === "TODAS"
         ? [...todosEquiposColeccion]
-        : todosEquiposColeccion.filter(e => e.saga === saga);
+        : todosEquiposColeccion.filter(e => {
+            const sEquipo = (!e.saga || e.saga === "TODAS" || e.saga === "Otros") ? "IE1" : e.saga;
+            return sEquipo === saga;
+        });
 
     paginaActualColeccion = 0;
     const inputBusq = document.getElementById("buscador-album-unificado");
@@ -398,17 +401,21 @@ function renderizarBarraSagasAlbum() {
 
     barraSagas.innerHTML = "";
 
-    const sagasUnicas = [{ nombre: "TODAS", logo: "" }];
+    const sagasUnicas = [{ id: "TODAS", nombre: "Todas las Series", logo: "" }];
     todosEquiposColeccion.forEach(eq => {
-        if (eq.saga && !sagasUnicas.some(s => s.nombre === eq.saga)) {
-            sagasUnicas.push({ nombre: eq.saga, logo: eq.logoSaga || "" });
+        const sagaId = (!eq.saga || eq.saga === "TODAS" || eq.saga === "Otros") ? "IE1" : eq.saga;
+        if (!sagasUnicas.some(s => s.id === sagaId)) {
+            let logoCorregido = eq.logoSaga || "";
+            if (sagaId === "IE1" && !logoCorregido) logoCorregido = "logo_ie1.webp";
+            if (logoCorregido === "logo_ie2.webp") logoCorregido = "saga_ie2.webp";
+            sagasUnicas.push({ id: sagaId, nombre: sagaId, logo: logoCorregido });
         }
     });
 
     sagasUnicas.forEach(s => {
-        const activa = sagaSeleccionadaAlbum === s.nombre;
+        const activa = sagaSeleccionadaAlbum === s.id;
         const btn = document.createElement("button");
-        btn.onclick = () => filtrarAlbumPorSaga(s.nombre);
+        btn.onclick = () => filtrarAlbumPorSaga(s.id);
         btn.style.cssText = `
             display: flex; align-items: center; gap: 6px;
             padding: 6px 12px; border-radius: 8px; cursor: pointer;
@@ -418,11 +425,12 @@ function renderizarBarraSagasAlbum() {
             transition: all 0.15s ease;
         `;
         btn.innerHTML = s.logo
-            ? `<img src="${s.logo}" alt="${s.nombre}" style="height: 22px; width: auto; object-fit: contain;"><span>${s.nombre}</span>`
-            : `<span>🌟 Todas las Series</span>`;
+            ? `<img src="${s.logo}" alt="${s.nombre}" onerror="this.style.display='none'" style="height: 22px; width: auto; object-fit: contain;"><span>${s.nombre}</span>`
+            : `<span>🌟 ${s.nombre}</span>`;
         barraSagas.appendChild(btn);
     });
 }
+
 
 function abrirColeccion() {
     if (typeof jugadores === "undefined" || !Array.isArray(jugadores)) return;
